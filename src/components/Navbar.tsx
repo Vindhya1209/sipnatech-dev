@@ -44,9 +44,9 @@ const Navbar = () => {
             <a href="#certifications" className="text-foreground hover:text-primary transition-colors font-medium">
               Certifications
             </a>
-            <a href="#contact" className="text-foreground hover:text-primary transition-colors font-medium">
+            <Link to="/contact" className="text-foreground hover:text-primary transition-colors font-medium">
               Contact
-            </a>
+            </Link>
             <Button variant="outline" size="sm">
               Login/Register
             </Button>
@@ -84,9 +84,9 @@ const Navbar = () => {
               <a href="#certifications" className="text-foreground hover:text-primary transition-colors py-2">
                 Certifications
               </a>
-              <a href="#contact" className="text-foreground hover:text-primary transition-colors py-2">
+              <Link to="/contact" className="text-foreground hover:text-primary transition-colors py-2">
                 Contact
-              </a>
+              </Link>
               <Button variant="outline" className="w-full">
                 Login/Register
               </Button>

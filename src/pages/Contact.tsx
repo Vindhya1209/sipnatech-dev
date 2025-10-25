@@ -1,0 +1,222 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { MapPin, Mail, Phone, Clock } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { z } from "zod";
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
+  email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
+  subject: z.string().trim().min(1, "Subject is required").max(200, "Subject must be less than 200 characters"),
+  message: z.string().trim().min(1, "Message is required").max(1000, "Message must be less than 1000 characters"),
+  acceptTerms: z.boolean().refine((val) => val === true, "You must accept the terms and privacy policy"),
+});
+
+const Contact = () => {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    acceptTerms: false,
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrors({});
+    setIsSubmitting(true);
+
+    try {
+      const validated = contactSchema.parse(formData);
+      
+      // In a real application, you would send this to a backend API
+      // For now, we'll just show a success message
+      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
+      
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for contacting us. We'll get back to you soon.",
+      });
+
+      // Reset form
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+        acceptTerms: false,
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        const fieldErrors: Record<string, string> = {};
+        error.errors.forEach((err) => {
+          if (err.path) {
+            fieldErrors[err.path[0]] = err.message;
+          }
+        });
+        setErrors(fieldErrors);
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const contactInfo = [
+    {
+      icon: MapPin,
+      title: "Our Address",
+      content: "# 40-7-12/A, 3rd Floor, Datta Lords House, Beside PVP Square Mall, Moghalrajpuram Road, Vijayawada - 520010.",
+    },
+    {
+      icon: Mail,
+      title: "E-mail",
+      content: "info@sipnatech.com",
+    },
+    {
+      icon: Phone,
+      title: "Contact",
+      content: "Mobile: +91 9121114555",
+    },
+    {
+      icon: Clock,
+      title: "Hours of Operation",
+      content: "Monday - Friday: 09.00 - 20.00\nSunday & Saturday: 10.30 - 22.30",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+      
+      {/* Page Header */}
+      <section className="bg-muted py-16 text-center">
+        <div className="container mx-auto px-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Contact</h1>
+          <p className="text-muted-foreground">
+            <Link to="/" className="text-primary hover:underline">Home</Link> » Contact
+          </p>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Contact Details */}
+            <div>
+              <p className="text-primary font-semibold mb-4 uppercase tracking-wide">CONTACT DETAILS</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">Get in Touch</h2>
+              
+              <div className="space-y-8">
+                {contactInfo.map((info, index) => (
+                  <div key={index} className="flex gap-4">
+                    <div className="flex-shrink-0">
+                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                        <info.icon className="w-6 h-6 text-primary" />
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-foreground mb-2">{info.title}</h3>
+                      <p className="text-muted-foreground whitespace-pre-line">{info.content}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Contact Form */}
+            <Card className="shadow-[var(--card-shadow-hover)]">
+              <CardContent className="p-8">
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Ready to Get Started?</h2>
+                <p className="text-sm text-muted-foreground mb-6">
+                  Your email address will not be published. Required fields are marked *
+                </p>
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <Input
+                      placeholder="Your name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className={errors.name ? "border-destructive" : ""}
+                    />
+                    {errors.name && <p className="text-destructive text-sm mt-1">{errors.name}</p>}
+                  </div>
+
+                  <div>
+                    <Input
+                      type="email"
+                      placeholder="Your email address"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className={errors.email ? "border-destructive" : ""}
+                    />
+                    {errors.email && <p className="text-destructive text-sm mt-1">{errors.email}</p>}
+                  </div>
+
+                  <div>
+                    <Input
+                      placeholder="Your subject"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className={errors.subject ? "border-destructive" : ""}
+                    />
+                    {errors.subject && <p className="text-destructive text-sm mt-1">{errors.subject}</p>}
+                  </div>
+
+                  <div>
+                    <Textarea
+                      placeholder="Write your message..."
+                      rows={6}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className={errors.message ? "border-destructive" : ""}
+                    />
+                    {errors.message && <p className="text-destructive text-sm mt-1">{errors.message}</p>}
+                  </div>
+
+                  <div className="flex items-start gap-2">
+                    <Checkbox
+                      id="terms"
+                      checked={formData.acceptTerms}
+                      onCheckedChange={(checked) => 
+                        setFormData({ ...formData, acceptTerms: checked as boolean })
+                      }
+                    />
+                    <label htmlFor="terms" className="text-sm text-muted-foreground cursor-pointer">
+                      Accept terms and privacy policy.
+                    </label>
+                  </div>
+                  {errors.acceptTerms && <p className="text-destructive text-sm">{errors.acceptTerms}</p>}
+
+                  <Button 
+                    type="submit" 
+                    size="lg" 
+                    className="w-full bg-primary hover:bg-primary/90"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? "Sending..." : "Send Message"}
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Contact;
