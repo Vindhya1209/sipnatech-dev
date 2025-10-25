@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -31,12 +32,12 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
-            <a href="#home" className="text-foreground hover:text-primary transition-colors font-medium">
+            <Link to="/" className="text-foreground hover:text-primary transition-colors font-medium">
               Home
-            </a>
-            <a href="#about" className="text-foreground hover:text-primary transition-colors font-medium">
+            </Link>
+            <Link to="/about-us" className="text-foreground hover:text-primary transition-colors font-medium">
               About Us
-            </a>
+            </Link>
             <a href="#courses" className="text-foreground hover:text-primary transition-colors font-medium">
               Courses
             </a>
@@ -71,12 +72,12 @@ const Navbar = () => {
                   className="pl-10 bg-muted border-0"
                 />
               </div>
-              <a href="#home" className="text-foreground hover:text-primary transition-colors py-2">
+              <Link to="/" className="text-foreground hover:text-primary transition-colors py-2">
                 Home
-              </a>
-              <a href="#about" className="text-foreground hover:text-primary transition-colors py-2">
+              </Link>
+              <Link to="/about-us" className="text-foreground hover:text-primary transition-colors py-2">
                 About Us
-              </a>
+              </Link>
               <a href="#courses" className="text-foreground hover:text-primary transition-colors py-2">
                 Courses
               </a>
