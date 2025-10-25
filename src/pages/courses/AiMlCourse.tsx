@@ -4,6 +4,7 @@ import { Separator } from "@/components/ui/separator";
 import { Clock, BookOpen, Users, Award, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PopularCourses from "@/components/PopularCourses";
 import courseAiMl from "@/assets/course-ai-ml.jpg";
 import { Helmet } from "react-helmet";
 
@@ -144,6 +145,94 @@ const AiMlCourse = () => {
           </div>
         </section>
 
+        {/* Curriculum */}
+        <section className="py-16 lg:py-24 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+                Course Curriculum
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Master AI and Machine Learning with our comprehensive modules
+              </p>
+            </div>
+
+            <div className="max-w-4xl mx-auto space-y-4">
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 1: Python for AI & ML</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Advanced Python programming</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> NumPy and Pandas for data manipulation</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Matplotlib and Seaborn visualization</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Python libraries for ML</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 2: Machine Learning Fundamentals</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Supervised learning algorithms</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Unsupervised learning and clustering</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Model evaluation and validation</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Scikit-learn implementation</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 3: Deep Learning & Neural Networks</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Neural network architecture</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Convolutional Neural Networks (CNN)</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Recurrent Neural Networks (RNN)</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> TensorFlow and PyTorch</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 4: Natural Language Processing</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Text preprocessing and tokenization</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Sentiment analysis techniques</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Language models and transformers</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Named entity recognition</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 5: Computer Vision</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Image processing fundamentals</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Object detection and recognition</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Image segmentation techniques</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> OpenCV and advanced CV applications</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 6: AI Model Deployment</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Model deployment strategies</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> MLOps best practices</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Cloud deployment (AWS, Azure, GCP)</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Production model monitoring</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
         {/* Learning Outcomes */}
         <section className="py-16 lg:py-24 bg-muted/30">
           <div className="container mx-auto px-4">
@@ -185,6 +274,9 @@ const AiMlCourse = () => {
             </div>
           </div>
         </section>
+
+        {/* Related Courses */}
+        <PopularCourses />
       </main>
 
       <Footer />

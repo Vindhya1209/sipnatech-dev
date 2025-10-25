@@ -4,6 +4,7 @@ import { Separator } from "@/components/ui/separator";
 import { Clock, BookOpen, Users, Award, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PopularCourses from "@/components/PopularCourses";
 import courseDigitalMarketing from "@/assets/course-digital-marketing.jpg";
 import { Helmet } from "react-helmet";
 
@@ -144,6 +145,94 @@ const DigitalMarketingCourse = () => {
           </div>
         </section>
 
+        {/* Curriculum */}
+        <section className="py-16 lg:py-24 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+                Course Curriculum
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Comprehensive digital marketing training with AI tools
+              </p>
+            </div>
+
+            <div className="max-w-4xl mx-auto space-y-4">
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 1: SEO & SEM Mastery</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> On-page and off-page SEO</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Keyword research and analysis</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Google Ads and PPC campaigns</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Search engine ranking strategies</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 2: Social Media Marketing</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Platform-specific strategies (Facebook, Instagram, LinkedIn)</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Social media advertising</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Community management</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Social media analytics</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 3: AI-Powered Marketing Tools</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> AI content generation tools</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Marketing automation platforms</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> AI-driven customer insights</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Chatbots and conversational marketing</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 4: Content Marketing Strategy</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Content planning and strategy</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Blogging and copywriting</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Video marketing</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Content distribution channels</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 5: Email Marketing & Automation</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Email campaign design</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Marketing automation workflows</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Lead nurturing strategies</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> A/B testing and optimization</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 6: Analytics & ROI Measurement</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Google Analytics mastery</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Conversion tracking and attribution</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> ROI calculation and reporting</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Data-driven decision making</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
         {/* Learning Outcomes */}
         <section className="py-16 lg:py-24 bg-muted/30">
           <div className="container mx-auto px-4">
@@ -185,6 +274,9 @@ const DigitalMarketingCourse = () => {
             </div>
           </div>
         </section>
+
+        {/* Related Courses */}
+        <PopularCourses />
       </main>
 
       <Footer />

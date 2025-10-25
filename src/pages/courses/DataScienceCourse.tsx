@@ -4,6 +4,7 @@ import { Separator } from "@/components/ui/separator";
 import { Clock, BookOpen, Users, Award, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PopularCourses from "@/components/PopularCourses";
 import courseDataScience from "@/assets/course-data-science.jpg";
 import { Helmet } from "react-helmet";
 
@@ -144,6 +145,94 @@ const DataScienceCourse = () => {
           </div>
         </section>
 
+        {/* Curriculum */}
+        <section className="py-16 lg:py-24 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+                Course Curriculum
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Detailed course modules covering all aspects of data science
+              </p>
+            </div>
+
+            <div className="max-w-4xl mx-auto space-y-4">
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 1: Python Foundation</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Python syntax and data structures</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Working with Pandas, NumPy, Matplotlib, Seaborn</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> File handling and Jupyter Notebooks</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Error handling and debugging</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 2: Data Science Foundation</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Data exploration and preprocessing</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Statistical concepts and analysis</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Feature engineering and data wrangling</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Basic predictive modeling</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 3: Machine Learning Introduction</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Supervised and unsupervised learning</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Linear and logistic regression</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Decision trees, KNN, SVM algorithms</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Model evaluation metrics</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 4: Machine Learning Expert</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Ensemble methods (Random Forest, Gradient Boosting)</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Neural networks and deep learning (CNN, RNN)</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Hyperparameter tuning and optimization</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Real-world project implementation</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 5: SQL & NoSQL</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> SQL queries and database management</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> NoSQL databases for unstructured data</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Data manipulation and optimization</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Working with large datasets</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 6: Power BI & Tableau</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Creating interactive dashboards in Power BI</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Advanced visualizations with Tableau</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Data blending and storytelling</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Business intelligence reporting</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
         {/* Learning Outcomes */}
         <section className="py-16 lg:py-24 bg-muted/30">
           <div className="container mx-auto px-4">
@@ -185,6 +274,9 @@ const DataScienceCourse = () => {
             </div>
           </div>
         </section>
+
+        {/* Related Courses */}
+        <PopularCourses />
       </main>
 
       <Footer />

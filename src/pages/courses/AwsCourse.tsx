@@ -4,6 +4,7 @@ import { Separator } from "@/components/ui/separator";
 import { Clock, BookOpen, Users, Award, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PopularCourses from "@/components/PopularCourses";
 import courseAws from "@/assets/course-aws.jpg";
 import { Helmet } from "react-helmet";
 
@@ -144,6 +145,94 @@ const AwsCourse = () => {
           </div>
         </section>
 
+        {/* Curriculum */}
+        <section className="py-16 lg:py-24 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+                Course Curriculum
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Complete AWS Solutions Architect training path
+              </p>
+            </div>
+
+            <div className="max-w-4xl mx-auto space-y-4">
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 1: AWS Cloud Fundamentals</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Introduction to AWS cloud computing</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> AWS Global Infrastructure</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Core AWS services (EC2, S3, VPC, IAM)</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> AWS Management Console</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 2: Architecture Design</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Designing scalable architectures</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Load balancing and auto-scaling</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Microservices architecture</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Cost-effective design patterns</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 3: Security & Compliance</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> AWS security best practices</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Identity and Access Management (IAM)</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Encryption and key management</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Compliance frameworks</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 4: High Availability & Disaster Recovery</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Fault-tolerant system design</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Backup and recovery strategies</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Multi-region deployments</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Business continuity planning</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 5: Cloud Migration</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Migration planning and strategies</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> AWS Migration Hub</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Database migration services</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Application modernization</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground mb-4">Module 6: Cost Optimization</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> AWS pricing models</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Cost monitoring and reporting</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Reserved instances and savings plans</li>
+                    <li className="flex gap-2"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0" /> Resource optimization techniques</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
         {/* Learning Outcomes */}
         <section className="py-16 lg:py-24 bg-muted/30">
           <div className="container mx-auto px-4">
@@ -185,6 +274,9 @@ const AwsCourse = () => {
             </div>
           </div>
         </section>
+
+        {/* Related Courses */}
+        <PopularCourses />
       </main>
 
       <Footer />
