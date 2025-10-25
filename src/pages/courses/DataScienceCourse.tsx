@@ -1,0 +1,195 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Clock, BookOpen, Users, Award, CheckCircle } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import courseDataScience from "@/assets/course-data-science.jpg";
+import { Helmet } from "react-helmet";
+
+const DataScienceCourse = () => {
+  const highlights = [
+    {
+      title: "Python Foundation",
+      description: "Master Python programming with focus on data science essentials including Pandas, NumPy, Matplotlib, and Seaborn."
+    },
+    {
+      title: "Data Science Foundation",
+      description: "Learn data exploration, preprocessing, and visualization using Python libraries with hands-on projects."
+    },
+    {
+      title: "Machine Learning Introduction",
+      description: "Understand supervised and unsupervised learning, key algorithms, and model evaluation metrics."
+    },
+    {
+      title: "Machine Learning Expert",
+      description: "Deep dive into advanced algorithms, neural networks, deep learning techniques, and model optimization."
+    },
+    {
+      title: "SQL & NoSQL",
+      description: "Master data management with SQL for relational databases and NoSQL for unstructured data."
+    },
+    {
+      title: "Power BI & Tableau",
+      description: "Create interactive dashboards and advanced visualizations to communicate data insights effectively."
+    }
+  ];
+
+  const outcomes = [
+    "Essential skills in Python, data analysis, machine learning, and AI",
+    "Proficiency in SQL, NoSQL, Power BI, and Tableau",
+    "Ability to create data-driven models with actionable insights",
+    "Hands-on experience with real-world data science projects",
+    "Strong foundation for data-focused career roles"
+  ];
+
+  return (
+    <>
+      <Helmet>
+        <title>Best Data Science Course | Training Institute in Vijayawada - Sipnatech</title>
+        <meta name="description" content="Comprehensive data science training in Vijayawada. Learn Python, Machine Learning, AI, SQL, Power BI, and Tableau. Get certified and job-ready with hands-on projects." />
+      </Helmet>
+
+      <Navbar />
+      
+      <main>
+        {/* Hero Section */}
+        <section className="relative py-16 lg:py-24 bg-gradient-to-br from-primary/5 via-background to-background">
+          <div className="container mx-auto px-4">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <div className="inline-block px-4 py-2 bg-primary/10 rounded-full mb-4">
+                  <span className="text-primary font-semibold">Professional Certification</span>
+                </div>
+                <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-6">
+                  Certified Data Science with AI
+                </h1>
+                <p className="text-lg text-muted-foreground mb-8">
+                  Comprehensive foundation in data science, equipping you with essential skills to analyze and interpret complex data. Perfect for diving into data analytics, predictive modeling, and machine learning.
+                </p>
+                
+                <div className="flex flex-wrap gap-6 mb-8">
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-5 h-5 text-primary" />
+                    <span className="text-foreground">15 Weeks</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="w-5 h-5 text-primary" />
+                    <span className="text-foreground">32 Lessons</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Users className="w-5 h-5 text-primary" />
+                    <span className="text-foreground">527 Students</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Award className="w-5 h-5 text-primary" />
+                    <span className="text-foreground">All Levels</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 mb-8">
+                  <div>
+                    <span className="text-3xl font-bold text-primary">₹39,999</span>
+                    <span className="text-xl text-muted-foreground line-through ml-3">₹49,999</span>
+                  </div>
+                </div>
+
+                <Button size="lg" className="text-lg px-8">
+                  Enroll Now
+                </Button>
+              </div>
+
+              <div className="relative">
+                <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
+                  <img 
+                    src={courseDataScience}
+                    alt="Data Science Course"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Course Highlights */}
+        <section className="py-16 lg:py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+                Course Highlights
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                A comprehensive curriculum designed to transform you into a skilled data scientist
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {highlights.map((highlight, index) => (
+                <Card key={index} className="border-border hover:shadow-lg transition-shadow">
+                  <CardContent className="p-6">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                      <CheckCircle className="w-6 h-6 text-primary" />
+                    </div>
+                    <h3 className="text-xl font-bold text-foreground mb-3">
+                      {highlight.title}
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {highlight.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Learning Outcomes */}
+        <section className="py-16 lg:py-24 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-8 text-center">
+                Learning Outcomes
+              </h2>
+              
+              <Card className="border-border">
+                <CardContent className="p-8">
+                  <p className="text-muted-foreground mb-6">
+                    By completing the Certified Data Scientist program, you will gain:
+                  </p>
+                  
+                  <div className="space-y-4">
+                    {outcomes.map((outcome, index) => (
+                      <div key={index} className="flex gap-3">
+                        <CheckCircle className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                        <p className="text-foreground">{outcome}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Separator className="my-8" />
+
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold text-foreground mb-4">
+                      Take Charge of Your Career
+                    </h3>
+                    <p className="text-muted-foreground mb-6">
+                      Enroll in the Certified Data Scientist program today and unlock your potential in the world of data science
+                    </p>
+                    <Button size="lg" className="text-lg px-8">
+                      Enroll Now
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </>
+  );
+};
+
+export default DataScienceCourse;

@@ -8,6 +8,10 @@ import AboutUs from "./pages/AboutUs";
 import Contact from "./pages/Contact";
 import IBMCertification from "./pages/IBMCertification";
 import MicrosoftCertification from "./pages/MicrosoftCertification";
+import DataScienceCourse from "./pages/courses/DataScienceCourse";
+import AiMlCourse from "./pages/courses/AiMlCourse";
+import AwsCourse from "./pages/courses/AwsCourse";
+import DigitalMarketingCourse from "./pages/courses/DigitalMarketingCourse";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +28,10 @@ const App = () => (
           <Route path="/contact" element={<Contact />} />
           <Route path="/ibm-certification" element={<IBMCertification />} />
           <Route path="/microsoft-certification" element={<MicrosoftCertification />} />
+          <Route path="/courses/data-science" element={<DataScienceCourse />} />
+          <Route path="/courses/ai-ml" element={<AiMlCourse />} />
+          <Route path="/courses/aws" element={<AwsCourse />} />
+          <Route path="/courses/digital-marketing" element={<DigitalMarketingCourse />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
