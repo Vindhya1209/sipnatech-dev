@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -5,10 +6,12 @@ import { Clock, BookOpen, Users, Award, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PopularCourses from "@/components/PopularCourses";
+import EnrollmentDialog from "@/components/EnrollmentDialog";
 import courseAiMl from "@/assets/course-ai-ml.jpg";
 import { Helmet } from "react-helmet";
 
 const AiMlCourse = () => {
+  const [enrollDialogOpen, setEnrollDialogOpen] = useState(false);
   const highlights = [
     {
       title: "Python for AI & ML",
@@ -95,7 +98,7 @@ const AiMlCourse = () => {
                   </div>
                 </div>
 
-                <Button size="lg" className="text-lg px-8">
+                <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
                   Enroll Now
                 </Button>
               </div>
@@ -265,7 +268,7 @@ const AiMlCourse = () => {
                     <p className="text-muted-foreground mb-6">
                       Join hundreds of students mastering AI and Machine Learning
                     </p>
-                    <Button size="lg" className="text-lg px-8">
+                    <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
                       Enroll Now
                     </Button>
                   </div>
@@ -280,6 +283,13 @@ const AiMlCourse = () => {
       </main>
 
       <Footer />
+      
+      <EnrollmentDialog 
+        open={enrollDialogOpen} 
+        onOpenChange={setEnrollDialogOpen}
+        courseName="AI & Machine Learning"
+        coursePrice="₹32,999"
+      />
     </>
   );
 };

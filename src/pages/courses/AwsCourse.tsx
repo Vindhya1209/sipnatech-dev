@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -5,10 +6,12 @@ import { Clock, BookOpen, Users, Award, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PopularCourses from "@/components/PopularCourses";
+import EnrollmentDialog from "@/components/EnrollmentDialog";
 import courseAws from "@/assets/course-aws.jpg";
 import { Helmet } from "react-helmet";
 
 const AwsCourse = () => {
+  const [enrollDialogOpen, setEnrollDialogOpen] = useState(false);
   const highlights = [
     {
       title: "AWS Cloud Fundamentals",
@@ -95,7 +98,7 @@ const AwsCourse = () => {
                   </div>
                 </div>
 
-                <Button size="lg" className="text-lg px-8">
+                <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
                   Enroll Now
                 </Button>
               </div>
@@ -265,7 +268,7 @@ const AwsCourse = () => {
                     <p className="text-muted-foreground mb-6">
                       Master AWS and become a certified solutions architect
                     </p>
-                    <Button size="lg" className="text-lg px-8">
+                    <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
                       Enroll Now
                     </Button>
                   </div>
@@ -280,6 +283,13 @@ const AwsCourse = () => {
       </main>
 
       <Footer />
+      
+      <EnrollmentDialog 
+        open={enrollDialogOpen} 
+        onOpenChange={setEnrollDialogOpen}
+        courseName="AWS Solution Architect"
+        coursePrice="₹14,999"
+      />
     </>
   );
 };

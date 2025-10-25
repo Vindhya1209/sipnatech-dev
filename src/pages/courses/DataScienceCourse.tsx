@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -5,10 +6,12 @@ import { Clock, BookOpen, Users, Award, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PopularCourses from "@/components/PopularCourses";
+import EnrollmentDialog from "@/components/EnrollmentDialog";
 import courseDataScience from "@/assets/course-data-science.jpg";
 import { Helmet } from "react-helmet";
 
 const DataScienceCourse = () => {
+  const [enrollDialogOpen, setEnrollDialogOpen] = useState(false);
   const highlights = [
     {
       title: "Python Foundation",
@@ -95,7 +98,7 @@ const DataScienceCourse = () => {
                   </div>
                 </div>
 
-                <Button size="lg" className="text-lg px-8">
+                <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
                   Enroll Now
                 </Button>
               </div>
@@ -265,7 +268,7 @@ const DataScienceCourse = () => {
                     <p className="text-muted-foreground mb-6">
                       Enroll in the Certified Data Scientist program today and unlock your potential in the world of data science
                     </p>
-                    <Button size="lg" className="text-lg px-8">
+                    <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
                       Enroll Now
                     </Button>
                   </div>
@@ -280,6 +283,13 @@ const DataScienceCourse = () => {
       </main>
 
       <Footer />
+      
+      <EnrollmentDialog 
+        open={enrollDialogOpen} 
+        onOpenChange={setEnrollDialogOpen}
+        courseName="Certified Data Science with AI"
+        coursePrice="₹39,999"
+      />
     </>
   );
 };
