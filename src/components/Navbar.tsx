@@ -44,9 +44,34 @@ const Navbar = () => {
             <Link to="/about-us" className="text-foreground hover:text-primary transition-colors font-medium">
               About Us
             </Link>
-            <a href="#courses" className="text-foreground hover:text-primary transition-colors font-medium">
-              Courses
-            </a>
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-foreground hover:text-primary transition-colors font-medium outline-none">
+                Courses
+                <ChevronDown className="h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem asChild>
+                  <Link to="/courses/ai-ml" className="cursor-pointer">
+                    AI & ML
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/courses/aws" className="cursor-pointer">
+                    AWS Solution Architect
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/courses/data-science" className="cursor-pointer">
+                    Certified Data Science with AI
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/courses/digital-marketing" className="cursor-pointer">
+                    Digital Marketing With AI Tools
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 text-foreground hover:text-primary transition-colors font-medium outline-none">
                 Certifications
@@ -99,9 +124,23 @@ const Navbar = () => {
               <Link to="/about-us" className="text-foreground hover:text-primary transition-colors py-2">
                 About Us
               </Link>
-              <a href="#courses" className="text-foreground hover:text-primary transition-colors py-2">
-                Courses
-              </a>
+              <div className="py-2">
+                <div className="text-foreground font-medium mb-2">Courses</div>
+                <div className="pl-4 flex flex-col gap-2">
+                  <Link to="/courses/ai-ml" className="text-foreground hover:text-primary transition-colors">
+                    AI & ML
+                  </Link>
+                  <Link to="/courses/aws" className="text-foreground hover:text-primary transition-colors">
+                    AWS Solution Architect
+                  </Link>
+                  <Link to="/courses/data-science" className="text-foreground hover:text-primary transition-colors">
+                    Certified Data Science with AI
+                  </Link>
+                  <Link to="/courses/digital-marketing" className="text-foreground hover:text-primary transition-colors">
+                    Digital Marketing With AI Tools
+                  </Link>
+                </div>
+              </div>
               <div className="py-2">
                 <div className="text-foreground font-medium mb-2">Certifications</div>
                 <div className="pl-4 flex flex-col gap-2">
