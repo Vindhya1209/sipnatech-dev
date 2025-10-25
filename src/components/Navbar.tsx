@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Search } from "lucide-react";
+import { Menu, X, Search, ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -41,9 +47,24 @@ const Navbar = () => {
             <a href="#courses" className="text-foreground hover:text-primary transition-colors font-medium">
               Courses
             </a>
-            <Link to="/ibm-certification" className="text-foreground hover:text-primary transition-colors font-medium">
-              IBM Certification
-            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-foreground hover:text-primary transition-colors font-medium outline-none">
+                Certifications
+                <ChevronDown className="h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem asChild>
+                  <Link to="/ibm-certification" className="cursor-pointer">
+                    IBM Certification
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/microsoft-certification" className="cursor-pointer">
+                    Microsoft Certification
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Link to="/contact" className="text-foreground hover:text-primary transition-colors font-medium">
               Contact
             </Link>
@@ -81,9 +102,17 @@ const Navbar = () => {
               <a href="#courses" className="text-foreground hover:text-primary transition-colors py-2">
                 Courses
               </a>
-              <Link to="/ibm-certification" className="text-foreground hover:text-primary transition-colors py-2">
-                IBM Certification
-              </Link>
+              <div className="py-2">
+                <div className="text-foreground font-medium mb-2">Certifications</div>
+                <div className="pl-4 flex flex-col gap-2">
+                  <Link to="/ibm-certification" className="text-foreground hover:text-primary transition-colors">
+                    IBM Certification
+                  </Link>
+                  <Link to="/microsoft-certification" className="text-foreground hover:text-primary transition-colors">
+                    Microsoft Certification
+                  </Link>
+                </div>
+              </div>
               <Link to="/contact" className="text-foreground hover:text-primary transition-colors py-2">
                 Contact
               </Link>
