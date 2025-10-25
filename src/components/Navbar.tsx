@@ -93,8 +93,8 @@ const Navbar = () => {
             <Link to="/contact" className="text-foreground hover:text-primary transition-colors font-medium">
               Contact
             </Link>
-            <Button variant="outline" size="sm">
-              Login/Register
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/contact">Login/Register</Link>
             </Button>
           </div>
 
@@ -155,8 +155,8 @@ const Navbar = () => {
               <Link to="/contact" className="text-foreground hover:text-primary transition-colors py-2">
                 Contact
               </Link>
-              <Button variant="outline" className="w-full">
-                Login/Register
+              <Button variant="outline" className="w-full" asChild>
+                <Link to="/contact">Login/Register</Link>
               </Button>
             </div>
           </div>
