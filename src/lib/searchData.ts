@@ -32,9 +32,23 @@ export const searchData = [
   {
     type: "course",
     title: "Python Foundations",
-    description: "Learn Python programming from scratch",
-    link: "/courses/ai-ml",
-    keywords: ["python", "programming", "coding", "beginner"]
+    description: "Learn Python programming from scratch with comprehensive training covering basics to advanced concepts",
+    link: "/courses/python-foundations",
+    keywords: ["python", "programming", "coding", "beginner", "oop", "functions", "data structures"]
+  },
+  {
+    type: "course",
+    title: "ML with Python",
+    description: "Master Machine Learning with Python - learn algorithms, deep learning, and build real-world ML models",
+    link: "/courses/ml-python",
+    keywords: ["machine learning", "python", "ml", "scikit-learn", "tensorflow", "keras", "deep learning", "neural networks"]
+  },
+  {
+    type: "course",
+    title: "Advanced Python",
+    description: "Master advanced Python concepts including decorators, async programming, and design patterns",
+    link: "/courses/advanced-python",
+    keywords: ["advanced python", "decorators", "generators", "asyncio", "design patterns", "metaprogramming"]
   },
   {
     type: "course",
@@ -46,23 +60,30 @@ export const searchData = [
   {
     type: "course",
     title: "Power BI",
-    description: "Master Microsoft Power BI for business intelligence",
-    link: "/courses/data-science",
-    keywords: ["power bi", "microsoft", "business intelligence", "dashboards", "reporting"]
+    description: "Master Microsoft Power BI - learn DAX, data modeling, and create interactive dashboards",
+    link: "/courses/power-bi",
+    keywords: ["power bi", "microsoft", "business intelligence", "dashboards", "reporting", "dax", "data modeling"]
   },
   {
     type: "course",
     title: "Tableau",
-    description: "Create stunning data visualizations with Tableau",
-    link: "/courses/data-science",
-    keywords: ["tableau", "visualization", "data viz", "dashboards"]
+    description: "Create stunning data visualizations and interactive dashboards with Tableau",
+    link: "/courses/tableau",
+    keywords: ["tableau", "visualization", "data viz", "dashboards", "analytics", "reporting"]
   },
   {
     type: "course",
     title: "Business Analytics",
-    description: "Learn business intelligence and analytics",
-    link: "/courses/data-science",
-    keywords: ["business analytics", "bi", "intelligence", "analysis"]
+    description: "Transform data into actionable business insights with predictive analytics and visualization",
+    link: "/courses/business-analytics",
+    keywords: ["business analytics", "bi", "intelligence", "analysis", "predictive analytics", "dashboard design"]
+  },
+  {
+    type: "course",
+    title: "Project Management",
+    description: "Master project management methodologies including Agile, Scrum, and PMP preparation",
+    link: "/courses/project-management",
+    keywords: ["project management", "pmp", "agile", "scrum", "planning", "risk management", "stakeholder management"]
   },
   {
     type: "course",

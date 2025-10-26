@@ -15,6 +15,13 @@ import DataScienceCourse from "./pages/courses/DataScienceCourse";
 import AiMlCourse from "./pages/courses/AiMlCourse";
 import AwsCourse from "./pages/courses/AwsCourse";
 import DigitalMarketingCourse from "./pages/courses/DigitalMarketingCourse";
+import TableauCourse from "./pages/courses/TableauCourse";
+import PowerBICourse from "./pages/courses/PowerBICourse";
+import PythonFoundationsCourse from "./pages/courses/PythonFoundationsCourse";
+import MLPythonCourse from "./pages/courses/MLPythonCourse";
+import AdvancedPythonCourse from "./pages/courses/AdvancedPythonCourse";
+import BusinessAnalyticsCourse from "./pages/courses/BusinessAnalyticsCourse";
+import ProjectManagementCourse from "./pages/courses/ProjectManagementCourse";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +45,13 @@ const App = () => (
           <Route path="/courses/ai-ml" element={<AiMlCourse />} />
           <Route path="/courses/aws" element={<AwsCourse />} />
           <Route path="/courses/digital-marketing" element={<DigitalMarketingCourse />} />
+          <Route path="/courses/tableau" element={<TableauCourse />} />
+          <Route path="/courses/power-bi" element={<PowerBICourse />} />
+          <Route path="/courses/python-foundations" element={<PythonFoundationsCourse />} />
+          <Route path="/courses/ml-python" element={<MLPythonCourse />} />
+          <Route path="/courses/advanced-python" element={<AdvancedPythonCourse />} />
+          <Route path="/courses/business-analytics" element={<BusinessAnalyticsCourse />} />
+          <Route path="/courses/project-management" element={<ProjectManagementCourse />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

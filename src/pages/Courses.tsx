@@ -55,7 +55,7 @@ const Courses = () => {
           students: "300+",
           rating: 4.6,
           description: "Master Microsoft Power BI for business intelligence",
-          link: "/courses/data-science"
+          link: "/courses/power-bi"
         },
         {
           name: "Tableau",
@@ -63,7 +63,7 @@ const Courses = () => {
           students: "280+",
           rating: 4.7,
           description: "Create stunning data visualizations with Tableau",
-          link: "/courses/data-science"
+          link: "/courses/tableau"
         }
       ]
     },
@@ -76,7 +76,7 @@ const Courses = () => {
           students: "800+",
           rating: 4.8,
           description: "Learn Python programming from scratch",
-          link: "/courses/ai-ml"
+          link: "/courses/python-foundations"
         },
         {
           name: "ML with Python",
@@ -84,7 +84,7 @@ const Courses = () => {
           students: "550+",
           rating: 4.9,
           description: "Implement machine learning algorithms using Python",
-          link: "/courses/ai-ml"
+          link: "/courses/ml-python"
         },
         {
           name: "Advanced Python",
@@ -92,7 +92,7 @@ const Courses = () => {
           students: "350+",
           rating: 4.8,
           description: "Master advanced Python concepts and frameworks",
-          link: "/courses/ai-ml"
+          link: "/courses/advanced-python"
         }
       ]
     },
@@ -105,7 +105,7 @@ const Courses = () => {
           students: "320+",
           rating: 4.7,
           description: "Learn business intelligence and analytics",
-          link: "/courses/data-science"
+          link: "/courses/business-analytics"
         },
         {
           name: "Project Management",
@@ -113,7 +113,7 @@ const Courses = () => {
           students: "400+",
           rating: 4.6,
           description: "Master project management methodologies",
-          link: "/courses/data-science"
+          link: "/courses/project-management"
         }
       ]
     },
