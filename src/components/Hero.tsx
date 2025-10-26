@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import heroBanner from "@/assets/hero-banner.jpg";
 
 const Hero = () => {
@@ -19,8 +20,8 @@ const Hero = () => {
             Sipnatech is now official Certificate partner with{" "}
             <span className="text-primary">IBM, Microsoft</span>
           </h1>
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg">
-            View All Courses
+          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg" asChild>
+            <Link to="/courses">View All Courses</Link>
           </Button>
         </div>
       </div>
