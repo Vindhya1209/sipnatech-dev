@@ -39,7 +39,7 @@ const AboutUs = () => {
       
       {/* Page Header */}
       <section className="bg-muted py-16 text-center">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 animate-fade-in">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">About Us</h1>
           <p className="text-muted-foreground">
             <Link to="/" className="text-primary hover:underline">Home</Link> » About Us
@@ -51,7 +51,7 @@ const AboutUs = () => {
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="animate-fade-in">
               <p className="text-primary font-semibold mb-4 uppercase tracking-wide">SIPNATECH</p>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">Why Choose us?</h2>
               <p className="text-muted-foreground mb-6">
@@ -61,16 +61,16 @@ const AboutUs = () => {
                 Grow your knowledge and your opportunities with thought leadership, training and tools.
               </p>
               <Link to="/">
-                <Button size="lg" className="bg-primary hover:bg-primary/90">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 hover-scale">
                   Explore Learning
                 </Button>
               </Link>
             </div>
-            <div className="relative">
+            <div className="relative animate-fade-in" style={{ animationDelay: '200ms' }}>
               <img 
                 src={aboutHero} 
                 alt="About SIPNATECH" 
-                className="rounded-lg shadow-[var(--card-shadow-hover)] w-full"
+                className="rounded-lg shadow-[var(--card-shadow-hover)] w-full hover-scale transition-transform duration-300"
               />
             </div>
           </div>
@@ -82,7 +82,7 @@ const AboutUs = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <div key={index} className="text-center">
+              <div key={index} className="text-center animate-fade-in hover-scale" style={{ animationDelay: `${index * 100}ms` }}>
                 <h3 className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.value}</h3>
                 <p className="text-foreground uppercase tracking-wide text-sm">{stat.label}</p>
               </div>
@@ -95,14 +95,14 @@ const AboutUs = () => {
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-start">
-            <div>
+            <div className="animate-fade-in">
               <img 
                 src={aboutCompany} 
                 alt="SIPNATECH Company" 
-                className="rounded-lg shadow-[var(--card-shadow-hover)] w-full mb-8"
+                className="rounded-lg shadow-[var(--card-shadow-hover)] w-full mb-8 hover-scale transition-transform duration-300"
               />
             </div>
-            <div className="space-y-8">
+            <div className="space-y-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
               <div>
                 <h2 className="text-3xl font-bold text-foreground mb-4">The Company and What We Do</h2>
                 <p className="text-muted-foreground">
@@ -131,14 +131,14 @@ const AboutUs = () => {
       {/* Testimonials Section */}
       <section className="py-16 md:py-24 bg-muted">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 animate-fade-in">
             <p className="text-primary font-semibold mb-2 uppercase tracking-wide">Testimonials</p>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground">What People Say About SIPNATECH</h2>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-shadow">
+              <Card key={index} className="shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all hover-scale animate-fade-in" style={{ animationDelay: `${index * 150}ms` }}>
                 <CardContent className="p-6">
                   <p className="text-muted-foreground mb-6 italic">"{testimonial.quote}"</p>
                   <div className="border-t border-border pt-4">

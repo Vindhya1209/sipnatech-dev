@@ -15,12 +15,12 @@ const Hero = () => {
 
       {/* Content */}
       <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-2xl">
+        <div className="max-w-2xl animate-fade-in">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-secondary-foreground mb-6 leading-tight">
             Sipnatech is now official Certificate partner with{" "}
             <span className="text-primary">IBM, Microsoft</span>
           </h1>
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg" asChild>
+          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover-scale" asChild>
             <Link to="/courses">View All Courses</Link>
           </Button>
         </div>

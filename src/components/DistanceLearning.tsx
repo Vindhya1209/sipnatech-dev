@@ -4,7 +4,7 @@ const DistanceLearning = () => {
   return (
     <section className="py-16 lg:py-24 bg-muted">
       <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-3xl mx-auto text-center animate-fade-in">
           <p className="text-primary font-semibold mb-2 uppercase tracking-wide">Distance Learning</p>
           <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-6">
             Build Your Skills Online, Anytime
@@ -15,7 +15,7 @@ const DistanceLearning = () => {
           <p className="text-foreground font-semibold mb-8">
             Grow your knowledge and your opportunities with thought leadership, training and tools.
           </p>
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground hover-scale">
             View All Courses
           </Button>
         </div>

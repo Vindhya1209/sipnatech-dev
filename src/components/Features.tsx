@@ -28,7 +28,8 @@ const Features = () => {
           {features.map((feature, index) => (
             <div 
               key={index}
-              className="bg-card p-8 rounded-lg border hover:shadow-lg transition-shadow duration-300"
+              className="bg-card p-8 rounded-lg border hover:shadow-lg transition-all duration-300 animate-fade-in hover-scale"
+              style={{ animationDelay: `${index * 150}ms` }}
             >
               <div className="mb-6">
                 <img 

@@ -6,7 +6,7 @@ const CertificationSection = () => {
   return (
     <section className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 animate-fade-in">
           <p className="text-primary font-semibold mb-4 uppercase tracking-wide">
             Affordable Certification
           </p>
@@ -17,16 +17,16 @@ const CertificationSection = () => {
             Students friendly pricing for the certificate programs helps individuals to get their skill
             certificate easier than ever!
           </p>
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground" asChild>
+          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground hover-scale" asChild>
             <Link to="/courses">Get Started Now</Link>
           </Button>
         </div>
         
-        <div className="mt-16">
+        <div className="mt-16 animate-fade-in">
           <img 
             src={certificationImage} 
             alt="Sipnatech Certification Programs - Internship Certificate and Microsoft Certified Educator"
-            className="w-full max-w-6xl mx-auto rounded-lg shadow-lg"
+            className="w-full max-w-6xl mx-auto rounded-lg shadow-lg hover-scale transition-transform duration-300"
           />
         </div>
       </div>
