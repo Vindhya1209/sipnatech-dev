@@ -84,6 +84,16 @@ Message: ${formData.message || 'N/A'}`;
   };
 
   const handleEmailClick = () => {
+    // Validate before sending
+    if (!formData.name || !formData.email || !formData.phone) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields",
+        variant: "destructive"
+      });
+      return;
+    }
+
     const emailBody = `New Course Enrollment Request
 
 Course: ${courseName}
@@ -96,13 +106,25 @@ Phone: ${formData.phone}
 
 Message: ${formData.message || 'N/A'}`;
 
-    window.location.href = `mailto:${ownerEmail}?subject=Enrollment Request - ${encodeURIComponent(courseName)}&body=${encodeURIComponent(emailBody)}`;
+    const mailtoLink = `mailto:${ownerEmail}?subject=${encodeURIComponent('Enrollment Request - ' + courseName)}&body=${encodeURIComponent(emailBody)}`;
+    window.location.href = mailtoLink;
   };
 
   const handleWhatsAppClick = () => {
-    const whatsappMessage = `*New Enrollment Request*%0A%0A*Course:* ${encodeURIComponent(courseName)}%0A*Price:* ${encodeURIComponent(coursePrice)}%0A%0A*Student Details:*%0AName: ${encodeURIComponent(formData.name)}%0AEmail: ${encodeURIComponent(formData.email)}%0APhone: ${encodeURIComponent(formData.phone)}${formData.message ? `%0A%0AMessage: ${encodeURIComponent(formData.message)}` : ''}`;
+    // Validate before sending
+    if (!formData.name || !formData.email || !formData.phone) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields",
+        variant: "destructive"
+      });
+      return;
+    }
 
-    window.open(`https://web.whatsapp.com/send?phone=${ownerPhone.replace(/[\s+-]/g, '')}&text=${whatsappMessage}`, '_blank');
+    const whatsappMessage = `*New Enrollment Request*%0A%0A*Course:* ${courseName}%0A*Price:* ${coursePrice}%0A%0A*Student Details:*%0AName: ${formData.name}%0AEmail: ${formData.email}%0APhone: ${formData.phone}${formData.message ? `%0A%0AMessage: ${formData.message}` : ''}`;
+
+    const whatsappUrl = `https://web.whatsapp.com/send?phone=${ownerPhone}&text=${whatsappMessage}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
