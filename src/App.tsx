@@ -42,6 +42,8 @@ import IoTCourse from "./pages/courses/IoTCourse";
 import PCBDesignCourse from "./pages/courses/PCBDesignCourse";
 import EmbeddedSystemsCourse from "./pages/courses/EmbeddedSystemsCourse";
 import RoboticsMLCourse from "./pages/courses/RoboticsMLCourse";
+import SixSigmaGreenBeltCourse from "./pages/courses/SixSigmaGreenBeltCourse";
+import SixSigmaBlackBeltCourse from "./pages/courses/SixSigmaBlackBeltCourse";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -92,6 +94,8 @@ const App = () => (
           <Route path="/courses/pcb-design" element={<PCBDesignCourse />} />
           <Route path="/courses/embedded-systems" element={<EmbeddedSystemsCourse />} />
           <Route path="/courses/robotics-ml" element={<RoboticsMLCourse />} />
+          <Route path="/courses/six-sigma-green-belt" element={<SixSigmaGreenBeltCourse />} />
+          <Route path="/courses/six-sigma-black-belt" element={<SixSigmaBlackBeltCourse />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

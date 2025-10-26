@@ -218,6 +218,20 @@ export const searchData = [
     link: "/courses/robotics-ml",
     keywords: ["robotics", "ros", "machine learning", "autonomous", "computer vision", "slam", "navigation"]
   },
+  {
+    type: "course",
+    title: "Six Sigma Green Belt",
+    description: "Master DMAIC methodology and Minitab for process improvement and quality excellence",
+    link: "/courses/six-sigma-green-belt",
+    keywords: ["six sigma", "green belt", "dmaic", "minitab", "quality", "process improvement", "lean", "iassc"]
+  },
+  {
+    type: "course",
+    title: "Six Sigma Black Belt",
+    description: "Advanced Six Sigma with DMAIC, DFSS methodologies, and statistical analysis for organizational transformation",
+    link: "/courses/six-sigma-black-belt",
+    keywords: ["six sigma", "black belt", "dmaic", "dfss", "dmadv", "minitab", "quality", "lean", "iassc", "tuv"]
+  },
   // Services
   {
     type: "service",

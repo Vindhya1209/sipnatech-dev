@@ -298,19 +298,19 @@ const Courses = () => {
       courses: [
         {
           name: "Six Sigma Green Belt",
-          duration: "3 months",
-          students: "280+",
-          rating: 4.7,
-          description: "Learn Six Sigma methodology and tools",
-          link: "/courses/data-science"
+          duration: "12 weeks",
+          students: "88+",
+          rating: 4.8,
+          description: "Master DMAIC methodology and Minitab for process improvement",
+          link: "/courses/six-sigma-green-belt"
         },
         {
           name: "Six Sigma Black Belt",
-          duration: "6 months",
-          students: "210+",
-          rating: 4.8,
-          description: "Advanced Six Sigma certification",
-          link: "/courses/data-science"
+          duration: "12 weeks",
+          students: "78+",
+          rating: 4.9,
+          description: "Advanced Six Sigma with DMAIC and DFSS methodologies",
+          link: "/courses/six-sigma-black-belt"
         }
       ]
     },
