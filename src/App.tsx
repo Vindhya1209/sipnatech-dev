@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import AboutUs from "./pages/AboutUs";
 import Contact from "./pages/Contact";
+import Courses from "./pages/Courses";
 import IBMCertification from "./pages/IBMCertification";
 import MicrosoftCertification from "./pages/MicrosoftCertification";
 import DataScienceCourse from "./pages/courses/DataScienceCourse";
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/courses" element={<Courses />} />
           <Route path="/ibm-certification" element={<IBMCertification />} />
           <Route path="/microsoft-certification" element={<MicrosoftCertification />} />
           <Route path="/courses/data-science" element={<DataScienceCourse />} />

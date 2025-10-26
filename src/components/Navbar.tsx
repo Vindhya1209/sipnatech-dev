@@ -51,6 +51,11 @@ const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem asChild>
+                  <Link to="/courses" className="cursor-pointer font-semibold">
+                    View All Courses
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <Link to="/courses/ai-ml" className="cursor-pointer">
                     AI & ML
                   </Link>
@@ -127,6 +132,9 @@ const Navbar = () => {
               <div className="py-2">
                 <div className="text-foreground font-medium mb-2">Courses</div>
                 <div className="pl-4 flex flex-col gap-2">
+                  <Link to="/courses" className="text-foreground hover:text-primary transition-colors font-semibold">
+                    View All Courses
+                  </Link>
                   <Link to="/courses/ai-ml" className="text-foreground hover:text-primary transition-colors">
                     AI & ML
                   </Link>
