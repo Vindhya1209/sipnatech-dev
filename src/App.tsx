@@ -22,6 +22,11 @@ import MLPythonCourse from "./pages/courses/MLPythonCourse";
 import AdvancedPythonCourse from "./pages/courses/AdvancedPythonCourse";
 import BusinessAnalyticsCourse from "./pages/courses/BusinessAnalyticsCourse";
 import ProjectManagementCourse from "./pages/courses/ProjectManagementCourse";
+import AzureCourse from "./pages/courses/AzureCourse";
+import FullStackCourse from "./pages/courses/FullStackCourse";
+import TestingCourse from "./pages/courses/TestingCourse";
+import SalesforceCourse from "./pages/courses/SalesforceCourse";
+import CyberSecurityCourse from "./pages/courses/CyberSecurityCourse";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -52,6 +57,11 @@ const App = () => (
           <Route path="/courses/advanced-python" element={<AdvancedPythonCourse />} />
           <Route path="/courses/business-analytics" element={<BusinessAnalyticsCourse />} />
           <Route path="/courses/project-management" element={<ProjectManagementCourse />} />
+          <Route path="/courses/azure" element={<AzureCourse />} />
+          <Route path="/courses/full-stack" element={<FullStackCourse />} />
+          <Route path="/courses/testing" element={<TestingCourse />} />
+          <Route path="/courses/salesforce" element={<SalesforceCourse />} />
+          <Route path="/courses/cyber-security" element={<CyberSecurityCourse />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

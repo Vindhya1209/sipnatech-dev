@@ -87,52 +87,38 @@ export const searchData = [
   },
   {
     type: "course",
-    title: "Azure Courses",
-    description: "Learn Azure cloud platform basics and DevOps",
-    link: "/courses/aws",
-    keywords: ["azure", "microsoft", "cloud", "devops"]
+    title: "Microsoft Azure Cloud",
+    description: "Master Microsoft Azure cloud platform including compute, storage, networking, and DevOps",
+    link: "/courses/azure",
+    keywords: ["azure", "microsoft", "cloud", "devops", "virtual machines", "app services"]
   },
   {
     type: "course",
     title: "Full Stack Development",
     description: "Become a full stack developer with modern frameworks including MERN stack",
-    link: "/courses/ai-ml",
+    link: "/courses/full-stack",
     keywords: ["full stack", "mern", "mongodb", "express", "react", "node", "web development"]
   },
   {
     type: "course",
     title: "Testing Automation",
     description: "Automated and manual testing with Selenium and QA techniques",
-    link: "/courses/ai-ml",
+    link: "/courses/testing",
     keywords: ["testing", "selenium", "qa", "automation", "manual testing"]
   },
   {
     type: "course",
     title: "Salesforce",
     description: "Become a certified Salesforce administrator and developer",
-    link: "/courses/data-science",
+    link: "/courses/salesforce",
     keywords: ["salesforce", "crm", "administrator", "developer"]
   },
   {
     type: "course",
-    title: "C, C++, Java Programming",
-    description: "Master C, C++, and Java programming languages",
-    link: "/courses/ai-ml",
-    keywords: ["c", "c++", "java", "programming", "oop", "object oriented"]
-  },
-  {
-    type: "course",
     title: "Cyber Security & Ethical Hacking",
-    description: "Learn ethical hacking and penetration testing",
-    link: "/courses/ai-ml",
+    description: "Master ethical hacking and penetration testing techniques",
+    link: "/courses/cyber-security",
     keywords: ["cybersecurity", "ethical hacking", "penetration testing", "security", "hacking"]
-  },
-  {
-    type: "course",
-    title: "Six Sigma",
-    description: "Learn Six Sigma methodology and tools",
-    link: "/courses/data-science",
-    keywords: ["six sigma", "quality", "process improvement", "green belt", "black belt"]
   },
   // Services
   {

@@ -1,0 +1,166 @@
+import { Helmet } from "react-helmet";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CheckCircle2, Clock, Award, Users } from "lucide-react";
+import EnrollmentDialog from "@/components/EnrollmentDialog";
+import { useState } from "react";
+
+const TestingCourse = () => {
+  const [enrollOpen, setEnrollOpen] = useState(false);
+  const coursePrice = "₹30,000";
+
+  return (
+    <>
+      <Helmet>
+        <title>Software Testing Automation with Selenium | Sipnatech</title>
+        <meta name="description" content="Master software testing with Selenium automation. Learn manual and automated testing, quality assurance, and test frameworks." />
+      </Helmet>
+      
+      <div className="min-h-screen bg-gradient-to-b from-background to-secondary/10">
+        <Navbar />
+        
+        <main className="container mx-auto px-4 py-24">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12 animate-fade-in">
+              <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+                Software Testing Automation
+              </h1>
+              <p className="text-xl text-muted-foreground mb-6">
+                Master manual and automated testing with Selenium and QA best practices
+              </p>
+              <div className="flex flex-wrap justify-center gap-4 mb-8">
+                <div className="flex items-center gap-2">
+                  <Clock className="h-5 w-5 text-primary" />
+                  <span>90 Hours</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Users className="h-5 w-5 text-primary" />
+                  <span>Online & Offline</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Award className="h-5 w-5 text-primary" />
+                  <span>Certificate</span>
+                </div>
+              </div>
+              <Button size="lg" onClick={() => setEnrollOpen(true)} className="hover-scale">
+                Enroll Now - {coursePrice}
+              </Button>
+            </div>
+
+            <Card className="mb-8 animate-fade-in">
+              <CardHeader>
+                <CardTitle>Course Overview</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">
+                  Comprehensive software testing course covering both manual and automated testing techniques. Master Selenium WebDriver for automation, learn testing frameworks, and understand quality assurance processes. Gain hands-on experience with real-world testing scenarios and industry-standard tools.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="mb-8 animate-fade-in">
+              <CardHeader>
+                <CardTitle>What You'll Learn</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Software Testing Fundamentals and SDLC</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Manual Testing Techniques and Test Case Design</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Selenium WebDriver with Java/Python</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Test Automation Frameworks (TestNG, JUnit)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span>API Testing with Postman and REST Assured</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Performance Testing with JMeter</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span>CI/CD Integration and Jenkins</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Bug Tracking and Test Management Tools</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="mb-8 animate-fade-in">
+              <CardHeader>
+                <CardTitle>Course Curriculum</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h3 className="font-semibold mb-2">Module 1: Testing Fundamentals</h3>
+                  <p className="text-muted-foreground text-sm">SDLC, STLC, testing types, defect life cycle</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-2">Module 2: Manual Testing</h3>
+                  <p className="text-muted-foreground text-sm">Test case design, execution, reporting, tools</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-2">Module 3: Selenium WebDriver</h3>
+                  <p className="text-muted-foreground text-sm">Locators, assertions, waits, page object model</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-2">Module 4: Test Frameworks</h3>
+                  <p className="text-muted-foreground text-sm">TestNG, data-driven testing, parameterization</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-2">Module 5: API Testing</h3>
+                  <p className="text-muted-foreground text-sm">REST API, Postman, REST Assured automation</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-2">Module 6: Advanced Topics</h3>
+                  <p className="text-muted-foreground text-sm">BDD with Cucumber, mobile testing, performance testing</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="animate-fade-in">
+              <CardHeader>
+                <CardTitle>Who Should Enroll</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li>• Aspiring QA Engineers and Test Automation Engineers</li>
+                  <li>• Manual testers wanting to learn automation</li>
+                  <li>• Developers interested in test automation</li>
+                  <li>• IT graduates seeking career in software testing</li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </main>
+
+        <Footer />
+      </div>
+
+      <EnrollmentDialog 
+        open={enrollOpen}
+        onOpenChange={setEnrollOpen}
+        courseName="Software Testing Automation"
+        coursePrice={coursePrice}
+      />
+    </>
+  );
+};
+
+export default TestingCourse;

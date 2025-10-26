@@ -147,7 +147,7 @@ const Courses = () => {
           students: "380+",
           rating: 4.7,
           description: "Learn Azure cloud platform basics",
-          link: "/courses/aws"
+          link: "/courses/azure"
         },
         {
           name: "Azure DevOps Engineer",
@@ -155,7 +155,7 @@ const Courses = () => {
           students: "320+",
           rating: 4.8,
           description: "Master Azure DevOps and CI/CD",
-          link: "/courses/aws"
+          link: "/courses/azure"
         }
       ]
     },
@@ -168,7 +168,7 @@ const Courses = () => {
           students: "650+",
           rating: 4.9,
           description: "Become a full stack developer with modern frameworks",
-          link: "/courses/ai-ml"
+          link: "/courses/full-stack"
         },
         {
           name: "MERN Stack Development",
@@ -176,7 +176,7 @@ const Courses = () => {
           students: "520+",
           rating: 4.8,
           description: "Master MongoDB, Express, React, and Node.js",
-          link: "/courses/ai-ml"
+          link: "/courses/full-stack"
         }
       ]
     },
@@ -189,7 +189,7 @@ const Courses = () => {
           students: "420+",
           rating: 4.7,
           description: "Automated testing with Selenium",
-          link: "/courses/ai-ml"
+          link: "/courses/testing"
         },
         {
           name: "Manual Testing & QA",
@@ -197,7 +197,7 @@ const Courses = () => {
           students: "380+",
           rating: 4.6,
           description: "Comprehensive manual testing techniques",
-          link: "/courses/ai-ml"
+          link: "/courses/testing"
         }
       ]
     },
@@ -210,7 +210,7 @@ const Courses = () => {
           students: "350+",
           rating: 4.7,
           description: "Become a certified Salesforce administrator",
-          link: "/courses/data-science"
+          link: "/courses/salesforce"
         },
         {
           name: "Salesforce Developer",
@@ -218,7 +218,7 @@ const Courses = () => {
           students: "280+",
           rating: 4.8,
           description: "Master Salesforce development",
-          link: "/courses/data-science"
+          link: "/courses/salesforce"
         }
       ]
     },
@@ -281,7 +281,7 @@ const Courses = () => {
           students: "520+",
           rating: 4.9,
           description: "Learn ethical hacking and penetration testing",
-          link: "/courses/ai-ml"
+          link: "/courses/cyber-security"
         },
         {
           name: "Cyber Security Fundamentals",
@@ -289,7 +289,7 @@ const Courses = () => {
           students: "480+",
           rating: 4.8,
           description: "Master cybersecurity principles and practices",
-          link: "/courses/ai-ml"
+          link: "/courses/cyber-security"
         }
       ]
     },
