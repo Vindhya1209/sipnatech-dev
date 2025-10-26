@@ -82,13 +82,13 @@ const Services = () => {
         
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16">
+          <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16 animate-fade-in">
             <div className="container mx-auto px-4">
               <div className="max-w-3xl mx-auto text-center">
-                <h1 className="text-4xl md:text-5xl font-bold mb-4">
+                <h1 className="text-4xl md:text-5xl font-bold mb-4 animate-scale-in">
                   Our Services
                 </h1>
-                <p className="text-lg text-muted-foreground">
+                <p className="text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: "0.1s" }}>
                   Transform your business with our comprehensive software development services. 
                   From web applications to mobile apps, we deliver cutting-edge solutions.
                 </p>
@@ -103,12 +103,17 @@ const Services = () => {
                 {services.map((service, index) => {
                   const IconComponent = service.icon;
                   return (
-                    <div key={index} className="max-w-6xl mx-auto">
-                      <Card className="overflow-hidden">
+                    <div 
+                      key={index} 
+                      className="max-w-6xl mx-auto animate-fade-in hover-scale"
+                      style={{ animationDelay: `${index * 0.1}s` }}
+                    >
+                      <Card className="overflow-hidden transition-all duration-300 hover:shadow-2xl border-2 hover:border-primary/20"
+                      >
                         <CardHeader className="bg-primary/5">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                              <IconComponent className="w-6 h-6 text-primary" />
+                            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0 transition-all duration-300 hover:scale-110 hover:bg-primary/20">
+                              <IconComponent className="w-6 h-6 text-primary transition-transform duration-300 hover:rotate-12" />
                             </div>
                             <div>
                               <CardTitle className="text-2xl mb-2">{service.title}</CardTitle>
@@ -125,9 +130,13 @@ const Services = () => {
 
                           {/* Technologies */}
                           {service.technologies && (
-                            <div className="grid md:grid-cols-3 gap-6">
+                            <div className="grid md:grid-cols-3 gap-6 animate-fade-in"
+                            >
                               {service.technologies.map((tech, techIndex) => (
-                                <Card key={techIndex} className="border-2">
+                                <Card 
+                                  key={techIndex} 
+                                  className="border-2 transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1"
+                                >
                                   <CardHeader>
                                     <CardTitle className="text-lg">{tech.name}</CardTitle>
                                   </CardHeader>
@@ -143,9 +152,13 @@ const Services = () => {
 
                           {/* Platforms */}
                           {service.platforms && (
-                            <div className="grid md:grid-cols-2 gap-6">
+                            <div className="grid md:grid-cols-2 gap-6 animate-fade-in"
+                            >
                               {service.platforms.map((platform, platformIndex) => (
-                                <Card key={platformIndex} className="border-2">
+                                <Card 
+                                  key={platformIndex} 
+                                  className="border-2 transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1"
+                                >
                                   <CardHeader>
                                     <CardTitle className="text-lg">{platform.name}</CardTitle>
                                   </CardHeader>
@@ -168,15 +181,16 @@ const Services = () => {
           </section>
 
           {/* CTA Section */}
-          <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16">
+          <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16 animate-fade-in">
             <div className="container mx-auto px-4 text-center">
-              <h2 className="text-3xl font-bold mb-4">Ready to Start Your Project?</h2>
-              <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
+              <h2 className="text-3xl font-bold mb-4 animate-scale-in">Ready to Start Your Project?</h2>
+              <p className="text-muted-foreground mb-8 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.1s" }}>
                 Let's discuss how our services can help transform your business and achieve your goals.
               </p>
               <a 
                 href="/contact" 
-                className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8"
+                className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 h-11 px-8 animate-fade-in shadow-lg hover:shadow-xl"
+                style={{ animationDelay: "0.2s" }}
               >
                 Contact Us
               </a>
