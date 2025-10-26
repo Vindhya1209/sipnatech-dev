@@ -334,6 +334,43 @@ const Courses = () => {
           link: "/courses/sas-clinical"
         }
       ]
+    },
+    artificialIntelligence: {
+      title: "Artificial Intelligence",
+      courses: [
+        {
+          name: "AI",
+          duration: "6 months",
+          students: "520+",
+          rating: 4.9,
+          description: "Master AI fundamentals, Machine Learning, and Deep Learning",
+          link: "/courses/ai"
+        },
+        {
+          name: "Gen AI",
+          duration: "4 months",
+          students: "480+",
+          rating: 4.9,
+          description: "Master LLMs, GPT models, and build cutting-edge AI applications",
+          link: "/courses/gen-ai"
+        },
+        {
+          name: "Prompt Engineering",
+          duration: "2 months",
+          students: "390+",
+          rating: 4.8,
+          description: "Master the art of crafting effective prompts for AI models",
+          link: "/courses/prompt-engineering"
+        },
+        {
+          name: "ChatGPT",
+          duration: "2 months",
+          students: "450+",
+          rating: 4.8,
+          description: "Master ChatGPT for business automation and content creation",
+          link: "/courses/chatgpt"
+        }
+      ]
     }
   };
 
@@ -572,6 +609,19 @@ const Courses = () => {
                 </AccordionTrigger>
                 <AccordionContent>
                   {renderCourseCards(coursesData.medical.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Artificial Intelligence */}
+              <AccordionItem value="artificial-intelligence" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.artificialIntelligence.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.artificialIntelligence.courses)}
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

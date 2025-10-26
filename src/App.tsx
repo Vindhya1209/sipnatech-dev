@@ -29,6 +29,10 @@ import SalesforceCourse from "./pages/courses/SalesforceCourse";
 import CyberSecurityCourse from "./pages/courses/CyberSecurityCourse";
 import CPCMedicalCodingCourse from "./pages/courses/CPCMedicalCodingCourse";
 import SASClinicalCourse from "./pages/courses/SASClinicalCourse";
+import AICourse from "./pages/courses/AICourse";
+import GenAICourse from "./pages/courses/GenAICourse";
+import PromptEngineeringCourse from "./pages/courses/PromptEngineeringCourse";
+import ChatGPTCourse from "./pages/courses/ChatGPTCourse";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -66,6 +70,10 @@ const App = () => (
           <Route path="/courses/cyber-security" element={<CyberSecurityCourse />} />
           <Route path="/courses/cpc-medical-coding" element={<CPCMedicalCodingCourse />} />
           <Route path="/courses/sas-clinical" element={<SASClinicalCourse />} />
+          <Route path="/courses/ai" element={<AICourse />} />
+          <Route path="/courses/gen-ai" element={<GenAICourse />} />
+          <Route path="/courses/prompt-engineering" element={<PromptEngineeringCourse />} />
+          <Route path="/courses/chatgpt" element={<ChatGPTCourse />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

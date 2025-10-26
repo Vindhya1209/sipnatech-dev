@@ -134,6 +134,34 @@ export const searchData = [
     link: "/courses/sas-clinical",
     keywords: ["sas", "clinical trials", "pharmaceutical", "cdisc", "sdtm", "adam", "biostatistics", "clinical research"]
   },
+  {
+    type: "course",
+    title: "Artificial Intelligence",
+    description: "Master AI fundamentals, Machine Learning, Deep Learning, Computer Vision, and NLP with hands-on projects",
+    link: "/courses/ai",
+    keywords: ["ai", "artificial intelligence", "machine learning", "deep learning", "computer vision", "nlp", "neural networks"]
+  },
+  {
+    type: "course",
+    title: "Generative AI",
+    description: "Master LLMs, GPT models, Stable Diffusion, and build cutting-edge AI applications with RAG and prompt engineering",
+    link: "/courses/gen-ai",
+    keywords: ["generative ai", "gen ai", "llm", "gpt", "stable diffusion", "dall-e", "rag", "large language models"]
+  },
+  {
+    type: "course",
+    title: "Prompt Engineering",
+    description: "Master the art of crafting effective prompts for AI models including GPT-4, Claude, and advanced techniques",
+    link: "/courses/prompt-engineering",
+    keywords: ["prompt engineering", "prompting", "chain of thought", "few shot", "zero shot", "gpt-4", "claude"]
+  },
+  {
+    type: "course",
+    title: "ChatGPT Mastery",
+    description: "Master ChatGPT for business automation, content creation, API integration, and productivity enhancement",
+    link: "/courses/chatgpt",
+    keywords: ["chatgpt", "gpt", "openai", "ai chatbot", "content creation", "automation", "api"]
+  },
   // Services
   {
     type: "service",
