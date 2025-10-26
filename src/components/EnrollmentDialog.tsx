@@ -24,7 +24,7 @@ const EnrollmentDialog = ({ open, onOpenChange, courseName, coursePrice }: Enrol
   });
 
   const ownerEmail = "info@sipnatech.com";
-  const ownerPhone = "+919876543210"; // Replace with actual phone number
+  const ownerPhone = "919121114555";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
