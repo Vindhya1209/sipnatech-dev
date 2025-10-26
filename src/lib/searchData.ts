@@ -53,9 +53,23 @@ export const searchData = [
   {
     type: "course",
     title: "Data Analytics",
-    description: "Learn to analyze and visualize data effectively",
-    link: "/courses/data-science",
-    keywords: ["data analytics", "visualization", "analysis", "reporting"]
+    description: "Master data analysis, visualization, and statistical techniques with Excel, SQL, and Python",
+    link: "/courses/data-analytics",
+    keywords: ["data analytics", "data analysis", "visualization", "statistics", "excel", "sql", "reporting", "eda"]
+  },
+  {
+    type: "course",
+    title: "Business Intelligence",
+    description: "Transform data into strategic insights with Power BI, Tableau, data warehousing, and ETL processes",
+    link: "/courses/business-intelligence",
+    keywords: ["business intelligence", "bi", "power bi", "tableau", "etl", "data warehouse", "dashboards", "kpi"]
+  },
+  {
+    type: "course",
+    title: "Business Analysis",
+    description: "Bridge business needs and technology with requirements engineering, process modeling, and stakeholder management",
+    link: "/courses/business-analysis",
+    keywords: ["business analysis", "ba", "requirements", "bpmn", "use cases", "stakeholder management", "agile ba", "babok"]
   },
   {
     type: "course",

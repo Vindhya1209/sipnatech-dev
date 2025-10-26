@@ -33,6 +33,9 @@ import AICourse from "./pages/courses/AICourse";
 import GenAICourse from "./pages/courses/GenAICourse";
 import PromptEngineeringCourse from "./pages/courses/PromptEngineeringCourse";
 import ChatGPTCourse from "./pages/courses/ChatGPTCourse";
+import DataAnalyticsCourse from "./pages/courses/DataAnalyticsCourse";
+import BusinessIntelligenceCourse from "./pages/courses/BusinessIntelligenceCourse";
+import BusinessAnalysisCourse from "./pages/courses/BusinessAnalysisCourse";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -74,6 +77,9 @@ const App = () => (
           <Route path="/courses/gen-ai" element={<GenAICourse />} />
           <Route path="/courses/prompt-engineering" element={<PromptEngineeringCourse />} />
           <Route path="/courses/chatgpt" element={<ChatGPTCourse />} />
+          <Route path="/courses/data-analytics" element={<DataAnalyticsCourse />} />
+          <Route path="/courses/business-intelligence" element={<BusinessIntelligenceCourse />} />
+          <Route path="/courses/business-analysis" element={<BusinessAnalysisCourse />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

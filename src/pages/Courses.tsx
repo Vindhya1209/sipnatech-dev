@@ -371,6 +371,35 @@ const Courses = () => {
           link: "/courses/chatgpt"
         }
       ]
+    },
+    masterDataAnalytics: {
+      title: "Master Data Analytics",
+      courses: [
+        {
+          name: "Data Analytics",
+          duration: "4 months",
+          students: "420+",
+          rating: 4.8,
+          description: "Master data analysis, visualization, and statistical techniques",
+          link: "/courses/data-analytics"
+        },
+        {
+          name: "Business Intelligence",
+          duration: "5 months",
+          students: "380+",
+          rating: 4.9,
+          description: "Transform data into strategic insights with BI tools",
+          link: "/courses/business-intelligence"
+        },
+        {
+          name: "Business Analysis",
+          duration: "4 months",
+          students: "350+",
+          rating: 4.7,
+          description: "Bridge business needs and technology solutions",
+          link: "/courses/business-analysis"
+        }
+      ]
     }
   };
 
@@ -596,6 +625,19 @@ const Courses = () => {
                 </AccordionTrigger>
                 <AccordionContent>
                   {renderCourseCards(coursesData.sixSigma.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Master Data Analytics */}
+              <AccordionItem value="master-data-analytics" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.masterDataAnalytics.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.masterDataAnalytics.courses)}
                 </AccordionContent>
               </AccordionItem>
 
