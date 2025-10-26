@@ -47,6 +47,9 @@ const Navbar = () => {
             <Link to="/courses" className="text-foreground hover:text-primary transition-colors font-medium">
               Courses
             </Link>
+            <Link to="/services" className="text-foreground hover:text-primary transition-colors font-medium">
+              Services
+            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 text-foreground hover:text-primary transition-colors font-medium outline-none">
                 Certifications
@@ -101,6 +104,9 @@ const Navbar = () => {
               </Link>
               <Link to="/courses" className="text-foreground hover:text-primary transition-colors py-2">
                 Courses
+              </Link>
+              <Link to="/services" className="text-foreground hover:text-primary transition-colors py-2">
+                Services
               </Link>
               <div className="py-2">
                 <div className="text-foreground font-medium mb-2">Certifications</div>
