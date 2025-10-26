@@ -44,30 +44,28 @@ const Courses = () => {
           description: "Learn to analyze and visualize data effectively",
           link: "/courses/data-science"
         }
-      ],
-      subCategories: {
-        dataScienceTools: {
-          title: "Data Science Tools",
-          courses: [
-            {
-              name: "Power BI",
-              duration: "2 months",
-              students: "300+",
-              rating: 4.6,
-              description: "Master Microsoft Power BI for business intelligence",
-              link: "/courses/data-science"
-            },
-            {
-              name: "Tableau",
-              duration: "2 months",
-              students: "280+",
-              rating: 4.7,
-              description: "Create stunning data visualizations with Tableau",
-              link: "/courses/data-science"
-            }
-          ]
+      ]
+    },
+    dataScienceTools: {
+      title: "Data Science Tools",
+      courses: [
+        {
+          name: "Power BI",
+          duration: "2 months",
+          students: "300+",
+          rating: 4.6,
+          description: "Master Microsoft Power BI for business intelligence",
+          link: "/courses/data-science"
+        },
+        {
+          name: "Tableau",
+          duration: "2 months",
+          students: "280+",
+          rating: 4.7,
+          description: "Create stunning data visualizations with Tableau",
+          link: "/courses/data-science"
         }
-      }
+      ]
     },
     python: {
       title: "Python Courses",
@@ -98,8 +96,29 @@ const Courses = () => {
         }
       ]
     },
-    cloud: {
-      title: "Cloud Computing",
+    business: {
+      title: "Business Courses",
+      courses: [
+        {
+          name: "Business Analytics",
+          duration: "4 months",
+          students: "320+",
+          rating: 4.7,
+          description: "Learn business intelligence and analytics",
+          link: "/courses/data-science"
+        },
+        {
+          name: "Project Management",
+          duration: "3 months",
+          students: "400+",
+          rating: 4.6,
+          description: "Master project management methodologies",
+          link: "/courses/data-science"
+        }
+      ]
+    },
+    aws: {
+      title: "AWS",
       courses: [
         {
           name: "AWS Solution Architect",
@@ -108,11 +127,103 @@ const Courses = () => {
           rating: 4.9,
           description: "Become an AWS certified solution architect",
           link: "/courses/aws"
+        },
+        {
+          name: "AWS DevOps Engineer",
+          duration: "5 months",
+          students: "450+",
+          rating: 4.8,
+          description: "Master AWS DevOps practices and tools",
+          link: "/courses/aws"
+        }
+      ]
+    },
+    azure: {
+      title: "Azure Courses",
+      courses: [
+        {
+          name: "Microsoft Azure Fundamentals",
+          duration: "4 months",
+          students: "380+",
+          rating: 4.7,
+          description: "Learn Azure cloud platform basics",
+          link: "/courses/aws"
+        },
+        {
+          name: "Azure DevOps Engineer",
+          duration: "5 months",
+          students: "320+",
+          rating: 4.8,
+          description: "Master Azure DevOps and CI/CD",
+          link: "/courses/aws"
+        }
+      ]
+    },
+    fullStack: {
+      title: "Full Stack Courses",
+      courses: [
+        {
+          name: "Full Stack Web Development",
+          duration: "8 months",
+          students: "650+",
+          rating: 4.9,
+          description: "Become a full stack developer with modern frameworks",
+          link: "/courses/ai-ml"
+        },
+        {
+          name: "MERN Stack Development",
+          duration: "6 months",
+          students: "520+",
+          rating: 4.8,
+          description: "Master MongoDB, Express, React, and Node.js",
+          link: "/courses/ai-ml"
+        }
+      ]
+    },
+    testing: {
+      title: "Testing Automation/Manual",
+      courses: [
+        {
+          name: "Selenium Testing",
+          duration: "4 months",
+          students: "420+",
+          rating: 4.7,
+          description: "Automated testing with Selenium",
+          link: "/courses/ai-ml"
+        },
+        {
+          name: "Manual Testing & QA",
+          duration: "3 months",
+          students: "380+",
+          rating: 4.6,
+          description: "Comprehensive manual testing techniques",
+          link: "/courses/ai-ml"
+        }
+      ]
+    },
+    salesforce: {
+      title: "Salesforce",
+      courses: [
+        {
+          name: "Salesforce Administrator",
+          duration: "4 months",
+          students: "350+",
+          rating: 4.7,
+          description: "Become a certified Salesforce administrator",
+          link: "/courses/data-science"
+        },
+        {
+          name: "Salesforce Developer",
+          duration: "6 months",
+          students: "280+",
+          rating: 4.8,
+          description: "Master Salesforce development",
+          link: "/courses/data-science"
         }
       ]
     },
     marketing: {
-      title: "Digital Marketing",
+      title: "Digital Marketing with AI Tools",
       courses: [
         {
           name: "Digital Marketing with AI Tools",
@@ -121,10 +232,121 @@ const Courses = () => {
           rating: 4.8,
           description: "Modern digital marketing strategies with AI integration",
           link: "/courses/digital-marketing"
+        },
+        {
+          name: "SEO & Content Marketing",
+          duration: "3 months",
+          students: "390+",
+          rating: 4.7,
+          description: "Master SEO and content marketing strategies",
+          link: "/courses/digital-marketing"
+        }
+      ]
+    },
+    programming: {
+      title: "C, C++, and Java Programming Mastery",
+      courses: [
+        {
+          name: "C Programming",
+          duration: "3 months",
+          students: "480+",
+          rating: 4.6,
+          description: "Learn C programming from basics to advanced",
+          link: "/courses/ai-ml"
+        },
+        {
+          name: "C++ Programming",
+          duration: "4 months",
+          students: "420+",
+          rating: 4.7,
+          description: "Master object-oriented programming with C++",
+          link: "/courses/ai-ml"
+        },
+        {
+          name: "Java Programming",
+          duration: "5 months",
+          students: "650+",
+          rating: 4.8,
+          description: "Complete Java development course",
+          link: "/courses/ai-ml"
+        }
+      ]
+    },
+    cybersecurity: {
+      title: "Cyber Security & Ethical Hacking",
+      courses: [
+        {
+          name: "Ethical Hacking",
+          duration: "6 months",
+          students: "520+",
+          rating: 4.9,
+          description: "Learn ethical hacking and penetration testing",
+          link: "/courses/ai-ml"
+        },
+        {
+          name: "Cyber Security Fundamentals",
+          duration: "5 months",
+          students: "480+",
+          rating: 4.8,
+          description: "Master cybersecurity principles and practices",
+          link: "/courses/ai-ml"
+        }
+      ]
+    },
+    sixSigma: {
+      title: "Six Sigma",
+      courses: [
+        {
+          name: "Six Sigma Green Belt",
+          duration: "3 months",
+          students: "280+",
+          rating: 4.7,
+          description: "Learn Six Sigma methodology and tools",
+          link: "/courses/data-science"
+        },
+        {
+          name: "Six Sigma Black Belt",
+          duration: "6 months",
+          students: "210+",
+          rating: 4.8,
+          description: "Advanced Six Sigma certification",
+          link: "/courses/data-science"
         }
       ]
     }
   };
+
+  const renderCourseCards = (courses: typeof coursesData.dataScience.courses) => (
+    <div className="grid md:grid-cols-2 gap-4 pt-4">
+      {courses.map((course, index) => (
+        <Card key={index} className="hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <CardTitle className="text-lg">{course.name}</CardTitle>
+            <CardDescription>{course.description}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-2 text-sm text-muted-foreground mb-4">
+              <div className="flex items-center gap-2">
+                <Clock className="h-4 w-4" />
+                {course.duration}
+              </div>
+              <div className="flex items-center gap-2">
+                <Users className="h-4 w-4" />
+                {course.students} students
+              </div>
+              <div className="flex items-center gap-2">
+                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                {course.rating}
+              </div>
+            </div>
+            <Button asChild className="w-full">
+              <Link to={course.link}>Learn More</Link>
+            </Button>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -150,7 +372,7 @@ const Courses = () => {
         <section className="py-16">
           <div className="container mx-auto px-4">
             <Accordion type="multiple" className="max-w-5xl mx-auto space-y-4">
-              {/* Data Science Category */}
+              {/* Data Science */}
               <AccordionItem value="data-science" className="border rounded-lg px-6">
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline">
                   <div className="flex items-center gap-3">
@@ -159,79 +381,24 @@ const Courses = () => {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <div className="grid md:grid-cols-2 gap-4 pt-4">
-                    {coursesData.dataScience.courses.map((course, index) => (
-                      <Card key={index} className="hover:shadow-lg transition-shadow">
-                        <CardHeader>
-                          <CardTitle className="text-lg">{course.name}</CardTitle>
-                          <CardDescription>{course.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="space-y-2 text-sm text-muted-foreground mb-4">
-                            <div className="flex items-center gap-2">
-                              <Clock className="h-4 w-4" />
-                              {course.duration}
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Users className="h-4 w-4" />
-                              {course.students} students
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                              {course.rating}
-                            </div>
-                          </div>
-                          <Button asChild className="w-full">
-                            <Link to={course.link}>Learn More</Link>
-                          </Button>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-
-                  {/* Nested Accordion for Data Science Tools */}
-                  <Accordion type="multiple" className="mt-4">
-                    <AccordionItem value="tools" className="border-l-4 border-primary/30 pl-4">
-                      <AccordionTrigger className="text-lg font-medium">
-                        {coursesData.dataScience.subCategories.dataScienceTools.title}
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <div className="grid md:grid-cols-2 gap-4 pt-4">
-                          {coursesData.dataScience.subCategories.dataScienceTools.courses.map((course, index) => (
-                            <Card key={index} className="hover:shadow-lg transition-shadow">
-                              <CardHeader>
-                                <CardTitle className="text-lg">{course.name}</CardTitle>
-                                <CardDescription>{course.description}</CardDescription>
-                              </CardHeader>
-                              <CardContent>
-                                <div className="space-y-2 text-sm text-muted-foreground mb-4">
-                                  <div className="flex items-center gap-2">
-                                    <Clock className="h-4 w-4" />
-                                    {course.duration}
-                                  </div>
-                                  <div className="flex items-center gap-2">
-                                    <Users className="h-4 w-4" />
-                                    {course.students} students
-                                  </div>
-                                  <div className="flex items-center gap-2">
-                                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    {course.rating}
-                                  </div>
-                                </div>
-                                <Button asChild className="w-full">
-                                  <Link to={course.link}>Learn More</Link>
-                                </Button>
-                              </CardContent>
-                            </Card>
-                          ))}
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
+                  {renderCourseCards(coursesData.dataScience.courses)}
                 </AccordionContent>
               </AccordionItem>
 
-              {/* Python Category */}
+              {/* Data Science Tools */}
+              <AccordionItem value="data-science-tools" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.dataScienceTools.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.dataScienceTools.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Python Courses */}
               <AccordionItem value="python" className="border rounded-lg px-6">
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline">
                   <div className="flex items-center gap-3">
@@ -240,80 +407,89 @@ const Courses = () => {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <div className="grid md:grid-cols-2 gap-4 pt-4">
-                    {coursesData.python.courses.map((course, index) => (
-                      <Card key={index} className="hover:shadow-lg transition-shadow">
-                        <CardHeader>
-                          <CardTitle className="text-lg">{course.name}</CardTitle>
-                          <CardDescription>{course.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="space-y-2 text-sm text-muted-foreground mb-4">
-                            <div className="flex items-center gap-2">
-                              <Clock className="h-4 w-4" />
-                              {course.duration}
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Users className="h-4 w-4" />
-                              {course.students} students
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                              {course.rating}
-                            </div>
-                          </div>
-                          <Button asChild className="w-full">
-                            <Link to={course.link}>Learn More</Link>
-                          </Button>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
+                  {renderCourseCards(coursesData.python.courses)}
                 </AccordionContent>
               </AccordionItem>
 
-              {/* Cloud Computing Category */}
-              <AccordionItem value="cloud" className="border rounded-lg px-6">
+              {/* Business Courses */}
+              <AccordionItem value="business" className="border rounded-lg px-6">
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline">
                   <div className="flex items-center gap-3">
                     <GraduationCap className="h-6 w-6 text-primary" />
-                    {coursesData.cloud.title}
+                    {coursesData.business.title}
                   </div>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <div className="grid md:grid-cols-2 gap-4 pt-4">
-                    {coursesData.cloud.courses.map((course, index) => (
-                      <Card key={index} className="hover:shadow-lg transition-shadow">
-                        <CardHeader>
-                          <CardTitle className="text-lg">{course.name}</CardTitle>
-                          <CardDescription>{course.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="space-y-2 text-sm text-muted-foreground mb-4">
-                            <div className="flex items-center gap-2">
-                              <Clock className="h-4 w-4" />
-                              {course.duration}
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Users className="h-4 w-4" />
-                              {course.students} students
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                              {course.rating}
-                            </div>
-                          </div>
-                          <Button asChild className="w-full">
-                            <Link to={course.link}>Learn More</Link>
-                          </Button>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
+                  {renderCourseCards(coursesData.business.courses)}
                 </AccordionContent>
               </AccordionItem>
 
-              {/* Digital Marketing Category */}
+              {/* AWS */}
+              <AccordionItem value="aws" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.aws.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.aws.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Azure Courses */}
+              <AccordionItem value="azure" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.azure.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.azure.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Full Stack Courses */}
+              <AccordionItem value="fullstack" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.fullStack.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.fullStack.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Testing Automation/Manual */}
+              <AccordionItem value="testing" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.testing.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.testing.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Salesforce */}
+              <AccordionItem value="salesforce" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.salesforce.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.salesforce.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Digital Marketing with AI Tools */}
               <AccordionItem value="marketing" className="border rounded-lg px-6">
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline">
                   <div className="flex items-center gap-3">
@@ -322,35 +498,46 @@ const Courses = () => {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <div className="grid md:grid-cols-2 gap-4 pt-4">
-                    {coursesData.marketing.courses.map((course, index) => (
-                      <Card key={index} className="hover:shadow-lg transition-shadow">
-                        <CardHeader>
-                          <CardTitle className="text-lg">{course.name}</CardTitle>
-                          <CardDescription>{course.description}</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="space-y-2 text-sm text-muted-foreground mb-4">
-                            <div className="flex items-center gap-2">
-                              <Clock className="h-4 w-4" />
-                              {course.duration}
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Users className="h-4 w-4" />
-                              {course.students} students
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                              {course.rating}
-                            </div>
-                          </div>
-                          <Button asChild className="w-full">
-                            <Link to={course.link}>Learn More</Link>
-                          </Button>
-                        </CardContent>
-                      </Card>
-                    ))}
+                  {renderCourseCards(coursesData.marketing.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* C, C++, and Java Programming Mastery */}
+              <AccordionItem value="programming" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.programming.title}
                   </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.programming.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Cyber Security & Ethical Hacking */}
+              <AccordionItem value="cybersecurity" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.cybersecurity.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.cybersecurity.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Six Sigma */}
+              <AccordionItem value="sixsigma" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.sixSigma.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.sixSigma.courses)}
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
