@@ -6,6 +6,24 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, MessageSquare } from "lucide-react";
+import { z } from "zod";
+
+const enrollmentSchema = z.object({
+  name: z.string()
+    .trim()
+    .min(2, { message: "Name must be at least 2 characters" })
+    .max(100, { message: "Name must be less than 100 characters" }),
+  email: z.string()
+    .trim()
+    .email({ message: "Invalid email address" })
+    .max(255, { message: "Email must be less than 255 characters" }),
+  phone: z.string()
+    .trim()
+    .regex(/^[0-9]{10}$/, { message: "Phone must be a valid 10-digit number" }),
+  message: z.string()
+    .max(1000, { message: "Message must be less than 1000 characters" })
+    .optional()
+});
 
 interface EnrollmentDialogProps {
   open: boolean;
@@ -29,32 +47,19 @@ const EnrollmentDialog = ({ open, onOpenChange, courseName, coursePrice }: Enrol
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.name || !formData.email || !formData.phone) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields",
-        variant: "destructive"
-      });
-      return;
-    }
+    // Validate with Zod schema
+    const result = enrollmentSchema.safeParse({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone.replace(/[\s-]/g, ''),
+      message: formData.message
+    });
 
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (!result.success) {
+      const firstError = result.error.errors[0];
       toast({
-        title: "Invalid Email",
-        description: "Please enter a valid email address",
-        variant: "destructive"
-      });
-      return;
-    }
-
-    // Phone validation
-    const phoneRegex = /^[0-9]{10}$/;
-    if (!phoneRegex.test(formData.phone.replace(/[\s-]/g, ''))) {
-      toast({
-        title: "Invalid Phone",
-        description: "Please enter a valid 10-digit phone number",
+        title: "Validation Error",
+        description: firstError.message,
         variant: "destructive"
       });
       return;
@@ -84,11 +89,19 @@ Message: ${formData.message || 'N/A'}`;
   };
 
   const handleEmailClick = () => {
-    // Validate before sending
-    if (!formData.name || !formData.email || !formData.phone) {
+    // Validate with Zod schema
+    const result = enrollmentSchema.safeParse({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone.replace(/[\s-]/g, ''),
+      message: formData.message
+    });
+
+    if (!result.success) {
+      const firstError = result.error.errors[0];
       toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields",
+        title: "Validation Error",
+        description: firstError.message,
         variant: "destructive"
       });
       return;
@@ -111,11 +124,19 @@ Message: ${formData.message || 'N/A'}`;
   };
 
   const handleWhatsAppClick = () => {
-    // Validate before sending
-    if (!formData.name || !formData.email || !formData.phone) {
+    // Validate with Zod schema
+    const result = enrollmentSchema.safeParse({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone.replace(/[\s-]/g, ''),
+      message: formData.message
+    });
+
+    if (!result.success) {
+      const firstError = result.error.errors[0];
       toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields",
+        title: "Validation Error",
+        description: firstError.message,
         variant: "destructive"
       });
       return;
@@ -142,10 +163,14 @@ Message: ${formData.message || 'N/A'}`;
             <Label htmlFor="name">Full Name *</Label>
             <Input
               id="name"
+              name="name"
               placeholder="Enter your full name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               required
+              aria-required="true"
+              aria-label="Full Name"
+              maxLength={100}
             />
           </div>
 
@@ -153,11 +178,15 @@ Message: ${formData.message || 'N/A'}`;
             <Label htmlFor="email">Email *</Label>
             <Input
               id="email"
+              name="email"
               type="email"
               placeholder="your.email@example.com"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               required
+              aria-required="true"
+              aria-label="Email Address"
+              maxLength={255}
             />
           </div>
 
@@ -165,11 +194,16 @@ Message: ${formData.message || 'N/A'}`;
             <Label htmlFor="phone">Phone Number *</Label>
             <Input
               id="phone"
+              name="phone"
               type="tel"
               placeholder="10-digit phone number"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               required
+              aria-required="true"
+              aria-label="Phone Number"
+              pattern="[0-9]{10}"
+              maxLength={10}
             />
           </div>
 
@@ -177,10 +211,13 @@ Message: ${formData.message || 'N/A'}`;
             <Label htmlFor="message">Additional Message (Optional)</Label>
             <Textarea
               id="message"
+              name="message"
               placeholder="Any questions or special requirements?"
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               rows={3}
+              aria-label="Additional Message"
+              maxLength={1000}
             />
           </div>
 
@@ -191,8 +228,9 @@ Message: ${formData.message || 'N/A'}`;
               variant="outline"
               className="flex-1"
               disabled={!formData.name || !formData.email || !formData.phone}
+              aria-label="Send enrollment request via email"
             >
-              <Mail className="w-4 h-4 mr-2" />
+              <Mail className="w-4 h-4 mr-2" aria-hidden="true" />
               Send Email
             </Button>
             <Button
@@ -200,8 +238,9 @@ Message: ${formData.message || 'N/A'}`;
               onClick={handleWhatsAppClick}
               className="flex-1"
               disabled={!formData.name || !formData.email || !formData.phone}
+              aria-label="Send enrollment request via WhatsApp"
             >
-              <MessageSquare className="w-4 h-4 mr-2" />
+              <MessageSquare className="w-4 h-4 mr-2" aria-hidden="true" />
               WhatsApp
             </Button>
           </div>

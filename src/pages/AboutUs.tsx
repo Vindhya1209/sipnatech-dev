@@ -1,3 +1,4 @@
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
@@ -34,8 +35,14 @@ const AboutUs = () => {
   ];
 
   return (
-    <div className="min-h-screen">
-      <Navbar />
+    <>
+      <SEO 
+        title="About Us - Sipnatech | Leading IT Training & Consulting"
+        description="Learn about Sipnatech's mission to provide world-class IT training and consulting. Official IBM and Microsoft certification partner with global presence and 28,000+ successful students."
+        keywords="about sipnatech, IT training company, certification partner, IBM Microsoft partner, online training institute"
+      />
+      <div className="min-h-screen">
+        <Navbar />
       
       {/* Page Header */}
       <section className="bg-muted py-16 text-center">
@@ -155,6 +162,7 @@ const AboutUs = () => {
       <Footer />
       <WhatsAppButton />
     </div>
+    </>
   );
 };
 
