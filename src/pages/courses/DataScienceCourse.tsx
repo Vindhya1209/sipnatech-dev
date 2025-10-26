@@ -5,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { Clock, BookOpen, Users, Award, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CourseNavigation from "@/components/CourseNavigation";
 import PopularCourses from "@/components/PopularCourses";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
 import courseDataScience from "@/assets/course-data-science.jpg";
@@ -55,6 +56,7 @@ const DataScienceCourse = () => {
       </Helmet>
 
       <Navbar />
+      <CourseNavigation courseName="Certified Data Science with AI" />
       
       <main>
         {/* Hero Section */}
