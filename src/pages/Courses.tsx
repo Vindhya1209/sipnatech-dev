@@ -402,7 +402,7 @@ const Courses = () => {
       ]
     },
     individualCourses: {
-      title: "Individual Courses",
+      title: "Specialized Courses",
       courses: [
         {
           name: "Tally",
