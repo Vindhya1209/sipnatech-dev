@@ -252,7 +252,7 @@ const Courses = () => {
           students: "480+",
           rating: 4.6,
           description: "Learn C programming from basics to advanced",
-          link: "/courses/ai-ml"
+          link: "/courses/c-programming"
         },
         {
           name: "C++ Programming",
@@ -260,7 +260,7 @@ const Courses = () => {
           students: "420+",
           rating: 4.7,
           description: "Master object-oriented programming with C++",
-          link: "/courses/ai-ml"
+          link: "/courses/cpp-programming"
         },
         {
           name: "Java Programming",
@@ -268,7 +268,7 @@ const Courses = () => {
           students: "650+",
           rating: 4.8,
           description: "Complete Java development course",
-          link: "/courses/ai-ml"
+          link: "/courses/java-programming"
         }
       ]
     },

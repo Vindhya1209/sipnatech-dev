@@ -44,6 +44,9 @@ import EmbeddedSystemsCourse from "./pages/courses/EmbeddedSystemsCourse";
 import RoboticsMLCourse from "./pages/courses/RoboticsMLCourse";
 import SixSigmaGreenBeltCourse from "./pages/courses/SixSigmaGreenBeltCourse";
 import SixSigmaBlackBeltCourse from "./pages/courses/SixSigmaBlackBeltCourse";
+import CProgrammingCourse from "./pages/courses/CProgrammingCourse";
+import CppProgrammingCourse from "./pages/courses/CppProgrammingCourse";
+import JavaProgrammingCourse from "./pages/courses/JavaProgrammingCourse";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -94,10 +97,13 @@ const App = () => (
           <Route path="/courses/pcb-design" element={<PCBDesignCourse />} />
           <Route path="/courses/embedded-systems" element={<EmbeddedSystemsCourse />} />
           <Route path="/courses/robotics-ml" element={<RoboticsMLCourse />} />
-          <Route path="/courses/six-sigma-green-belt" element={<SixSigmaGreenBeltCourse />} />
-          <Route path="/courses/six-sigma-black-belt" element={<SixSigmaBlackBeltCourse />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
+              <Route path="/courses/six-sigma-green-belt" element={<SixSigmaGreenBeltCourse />} />
+              <Route path="/courses/six-sigma-black-belt" element={<SixSigmaBlackBeltCourse />} />
+              <Route path="/courses/c-programming" element={<CProgrammingCourse />} />
+              <Route path="/courses/cpp-programming" element={<CppProgrammingCourse />} />
+              <Route path="/courses/java-programming" element={<JavaProgrammingCourse />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

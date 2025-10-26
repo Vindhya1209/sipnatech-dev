@@ -232,6 +232,27 @@ export const searchData = [
     link: "/courses/six-sigma-black-belt",
     keywords: ["six sigma", "black belt", "dmaic", "dfss", "dmadv", "minitab", "quality", "lean", "iassc", "tuv"]
   },
+  {
+    type: "course",
+    title: "C Programming",
+    description: "Master C programming from basics to advanced. Learn data structures, pointers, memory management, and system programming.",
+    link: "/courses/c-programming",
+    keywords: ["c programming", "programming fundamentals", "data structures", "pointers", "memory management", "system programming", "coding"]
+  },
+  {
+    type: "course",
+    title: "C++ Programming",
+    description: "Master object-oriented programming with C++. Learn OOP concepts, STL, modern C++ features, and build high-performance applications.",
+    link: "/courses/cpp-programming",
+    keywords: ["c++", "cpp", "object oriented", "oop", "stl", "modern c++", "programming", "coding"]
+  },
+  {
+    type: "course",
+    title: "Java Programming",
+    description: "Complete Java programming from fundamentals to full-stack web development. Master OOP, collections, multi-threading, JDBC, and servlets.",
+    link: "/courses/java-programming",
+    keywords: ["java", "programming", "oop", "collections", "multi-threading", "jdbc", "servlets", "jsp", "web development"]
+  },
   // Services
   {
     type: "service",
