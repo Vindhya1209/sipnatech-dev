@@ -313,6 +313,27 @@ const Courses = () => {
           link: "/courses/data-science"
         }
       ]
+    },
+    medical: {
+      title: "Medical Courses",
+      courses: [
+        {
+          name: "CPC Medical Coding",
+          duration: "6 months",
+          students: "350+",
+          rating: 4.8,
+          description: "Certified Professional Coder certification preparation",
+          link: "/courses/cpc-medical-coding"
+        },
+        {
+          name: "SAS Clinical Trials",
+          duration: "6 months",
+          students: "280+",
+          rating: 4.9,
+          description: "SAS programming for clinical research and pharmaceutical data",
+          link: "/courses/sas-clinical"
+        }
+      ]
     }
   };
 
@@ -538,6 +559,19 @@ const Courses = () => {
                 </AccordionTrigger>
                 <AccordionContent>
                   {renderCourseCards(coursesData.sixSigma.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Medical Courses */}
+              <AccordionItem value="medical" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.medical.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.medical.courses)}
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

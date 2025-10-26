@@ -27,6 +27,8 @@ import FullStackCourse from "./pages/courses/FullStackCourse";
 import TestingCourse from "./pages/courses/TestingCourse";
 import SalesforceCourse from "./pages/courses/SalesforceCourse";
 import CyberSecurityCourse from "./pages/courses/CyberSecurityCourse";
+import CPCMedicalCodingCourse from "./pages/courses/CPCMedicalCodingCourse";
+import SASClinicalCourse from "./pages/courses/SASClinicalCourse";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -62,6 +64,8 @@ const App = () => (
           <Route path="/courses/testing" element={<TestingCourse />} />
           <Route path="/courses/salesforce" element={<SalesforceCourse />} />
           <Route path="/courses/cyber-security" element={<CyberSecurityCourse />} />
+          <Route path="/courses/cpc-medical-coding" element={<CPCMedicalCodingCourse />} />
+          <Route path="/courses/sas-clinical" element={<SASClinicalCourse />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

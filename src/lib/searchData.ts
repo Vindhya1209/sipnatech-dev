@@ -120,6 +120,20 @@ export const searchData = [
     link: "/courses/cyber-security",
     keywords: ["cybersecurity", "ethical hacking", "penetration testing", "security", "hacking"]
   },
+  {
+    type: "course",
+    title: "CPC Medical Coding",
+    description: "Certified Professional Coder certification preparation with ICD-10-CM, CPT, and HCPCS coding",
+    link: "/courses/cpc-medical-coding",
+    keywords: ["medical coding", "cpc", "icd-10", "cpt", "hcpcs", "healthcare", "billing", "medical terminology"]
+  },
+  {
+    type: "course",
+    title: "SAS Clinical Trials",
+    description: "SAS programming for clinical research and pharmaceutical data analysis with CDISC standards",
+    link: "/courses/sas-clinical",
+    keywords: ["sas", "clinical trials", "pharmaceutical", "cdisc", "sdtm", "adam", "biostatistics", "clinical research"]
+  },
   // Services
   {
     type: "service",
