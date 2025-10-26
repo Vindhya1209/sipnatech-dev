@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Code, Globe, Smartphone, ShoppingCart, Palette } from "lucide-react";
 import { Helmet } from "react-helmet";
@@ -199,6 +200,7 @@ const Services = () => {
         </main>
 
         <Footer />
+        <WhatsAppButton />
       </div>
     </>
   );

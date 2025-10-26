@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Award, BookOpen, Users, TrendingUp } from "lucide-react";
@@ -200,6 +201,7 @@ const MicrosoftCertification = () => {
       </section>
 
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 };

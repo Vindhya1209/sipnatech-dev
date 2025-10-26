@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { Card, CardContent } from "@/components/ui/card";
 import heroImage from "@/assets/ibm-certification-hero.jpg";
 
@@ -137,6 +138,7 @@ const IBMCertification = () => {
       </section>
 
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 };

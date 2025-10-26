@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Search, FileText, BookOpen, Award, Globe } from "lucide-react";
@@ -151,6 +152,7 @@ const SearchResults = () => {
         </main>
 
         <Footer />
+        <WhatsAppButton />
       </div>
     </>
   );
