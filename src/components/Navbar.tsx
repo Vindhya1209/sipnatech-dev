@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, Search, ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
+import sipnatechLogo from "@/assets/sipnatech-logo.png";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,12 +19,13 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xl">S</span>
-            </div>
-            <span className="text-2xl font-bold text-secondary">SIPNATECH</span>
-          </div>
+          <Link to="/" className="flex items-center gap-2">
+            <img 
+              src={sipnatechLogo} 
+              alt="Sipnatech IT Training & Consulting" 
+              className="h-12 w-auto"
+            />
+          </Link>
 
           {/* Desktop Search */}
           <div className="hidden lg:flex items-center flex-1 max-w-md mx-8">

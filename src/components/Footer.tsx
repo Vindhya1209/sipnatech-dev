@@ -1,4 +1,5 @@
 import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import sipnatechLogo from "@/assets/sipnatech-logo.png";
 
 const Footer = () => {
   return (
@@ -7,12 +8,11 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* About */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-primary rounded-md flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">S</span>
-              </div>
-              <span className="text-xl font-bold">SIPNATECH</span>
-            </div>
+            <img 
+              src={sipnatechLogo} 
+              alt="Sipnatech IT Training & Consulting" 
+              className="h-10 w-auto mb-4"
+            />
             <p className="text-secondary-foreground/80 mb-4">
               Leading software training institute offering expert courses in AI, AWS, Data Science, and more.
             </p>
