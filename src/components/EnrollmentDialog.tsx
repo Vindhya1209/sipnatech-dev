@@ -102,7 +102,7 @@ Message: ${formData.message || 'N/A'}`;
   const handleWhatsAppClick = () => {
     const whatsappMessage = `*New Enrollment Request*%0A%0A*Course:* ${encodeURIComponent(courseName)}%0A*Price:* ${encodeURIComponent(coursePrice)}%0A%0A*Student Details:*%0AName: ${encodeURIComponent(formData.name)}%0AEmail: ${encodeURIComponent(formData.email)}%0APhone: ${encodeURIComponent(formData.phone)}${formData.message ? `%0A%0AMessage: ${encodeURIComponent(formData.message)}` : ''}`;
 
-    window.open(`https://wa.me/${ownerPhone.replace(/[\s+-]/g, '')}?text=${whatsappMessage}`, '_blank');
+    window.open(`https://web.whatsapp.com/send?phone=${ownerPhone.replace(/[\s+-]/g, '')}&text=${whatsappMessage}`, '_blank');
   };
 
   return (
