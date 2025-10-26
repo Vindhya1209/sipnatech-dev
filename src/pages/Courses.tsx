@@ -400,6 +400,59 @@ const Courses = () => {
           link: "/courses/business-analysis"
         }
       ]
+    },
+    individualCourses: {
+      title: "Individual Courses",
+      courses: [
+        {
+          name: "Tally",
+          duration: "3 months",
+          students: "320+",
+          rating: 4.7,
+          description: "Master Tally ERP for accounting, GST, and financial reporting",
+          link: "/courses/tally"
+        },
+        {
+          name: "MATLAB",
+          duration: "4 months",
+          students: "280+",
+          rating: 4.8,
+          description: "Scientific computing and signal processing with MATLAB",
+          link: "/courses/matlab"
+        },
+        {
+          name: "IoT",
+          duration: "5 months",
+          students: "350+",
+          rating: 4.8,
+          description: "Build smart IoT solutions with Arduino and Raspberry Pi",
+          link: "/courses/iot"
+        },
+        {
+          name: "PCB Designing",
+          duration: "4 months",
+          students: "220+",
+          rating: 4.7,
+          description: "Professional PCB design with Altium and Eagle CAD",
+          link: "/courses/pcb-design"
+        },
+        {
+          name: "Embedded Systems",
+          duration: "6 months",
+          students: "300+",
+          rating: 4.9,
+          description: "Master microcontrollers, ARM, and RTOS",
+          link: "/courses/embedded-systems"
+        },
+        {
+          name: "Robotics with ML",
+          duration: "6 months",
+          students: "260+",
+          rating: 4.9,
+          description: "Build intelligent autonomous robots with ROS and ML",
+          link: "/courses/robotics-ml"
+        }
+      ]
     }
   };
 
@@ -664,6 +717,19 @@ const Courses = () => {
                 </AccordionTrigger>
                 <AccordionContent>
                   {renderCourseCards(coursesData.artificialIntelligence.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
+              {/* Individual Courses */}
+              <AccordionItem value="individual-courses" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.individualCourses.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.individualCourses.courses)}
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

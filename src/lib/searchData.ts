@@ -176,6 +176,48 @@ export const searchData = [
     link: "/courses/chatgpt",
     keywords: ["chatgpt", "gpt", "openai", "ai chatbot", "content creation", "automation", "api"]
   },
+  {
+    type: "course",
+    title: "Tally",
+    description: "Master Tally ERP 9 and Tally Prime for accounting, GST, inventory management, and financial reporting",
+    link: "/courses/tally",
+    keywords: ["tally", "tally erp", "tally prime", "accounting", "gst", "inventory", "finance", "bookkeeping"]
+  },
+  {
+    type: "course",
+    title: "MATLAB",
+    description: "Master MATLAB for scientific computing, signal processing, Simulink, and machine learning applications",
+    link: "/courses/matlab",
+    keywords: ["matlab", "simulink", "signal processing", "scientific computing", "engineering", "data visualization"]
+  },
+  {
+    type: "course",
+    title: "IoT",
+    description: "Master Internet of Things with Arduino, Raspberry Pi, cloud platforms, and IoT protocols",
+    link: "/courses/iot",
+    keywords: ["iot", "internet of things", "arduino", "raspberry pi", "mqtt", "sensors", "smart devices"]
+  },
+  {
+    type: "course",
+    title: "PCB Designing",
+    description: "Master PCB design with Altium Designer and Eagle CAD from schematic to manufacturing",
+    link: "/courses/pcb-design",
+    keywords: ["pcb", "pcb design", "altium", "eagle cad", "schematic", "layout", "circuit design"]
+  },
+  {
+    type: "course",
+    title: "Embedded Systems",
+    description: "Master microcontrollers, ARM architecture, RTOS, and embedded programming",
+    link: "/courses/embedded-systems",
+    keywords: ["embedded", "microcontroller", "arm", "rtos", "embedded c", "firmware"]
+  },
+  {
+    type: "course",
+    title: "Robotics with ML",
+    description: "Master robotics and machine learning to build intelligent autonomous systems with ROS",
+    link: "/courses/robotics-ml",
+    keywords: ["robotics", "ros", "machine learning", "autonomous", "computer vision", "slam", "navigation"]
+  },
   // Services
   {
     type: "service",
