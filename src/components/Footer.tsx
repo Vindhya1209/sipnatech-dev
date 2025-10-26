@@ -1,4 +1,4 @@
-import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import sipnatechLogo from "@/assets/sipnatech-logo.png";
 
 const Footer = () => {
@@ -64,7 +64,11 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2 text-secondary-foreground/80">
                 <Phone className="w-5 h-5 flex-shrink-0" />
-                <span>+91 XXXX XXXXXX</span>
+                <a href="tel:+919121114555" className="hover:text-primary transition-colors">+91 9121114555</a>
+              </li>
+              <li className="flex items-center gap-2 text-secondary-foreground/80">
+                <MessageCircle className="w-5 h-5 flex-shrink-0" />
+                <a href="https://wa.me/919121114555" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">WhatsApp</a>
               </li>
               <li className="flex items-center gap-2 text-secondary-foreground/80">
                 <Mail className="w-5 h-5 flex-shrink-0" />

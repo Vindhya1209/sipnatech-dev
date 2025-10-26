@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import certificationImage from "@/assets/certification-section.png";
+import certificationImage from "@/assets/certification-full.png";
 
 const CertificationSection = () => {
   return (
