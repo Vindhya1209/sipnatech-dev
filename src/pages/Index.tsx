@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import PopularCourses from "@/components/PopularCourses";
 import CertificationSection from "@/components/CertificationSection";
+import Accreditations from "@/components/Accreditations";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -22,6 +23,7 @@ const Index = () => {
         <Features />
         <PopularCourses />
         <CertificationSection />
+        <Accreditations />
         <Testimonials />
         <Footer />
         <WhatsAppButton />
