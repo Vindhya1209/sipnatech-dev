@@ -65,6 +65,9 @@ const Navbar = () => {
             <Link to="/projects" className="text-foreground hover:text-primary transition-colors font-medium">
               Projects
             </Link>
+            <Link to="/workshop" className="text-foreground hover:text-primary transition-colors font-medium">
+              Workshop
+            </Link>
             <Link to="/services" className="text-foreground hover:text-primary transition-colors font-medium">
               Services
             </Link>
@@ -127,6 +130,9 @@ const Navbar = () => {
               </Link>
               <Link to="/projects" className="text-foreground hover:text-primary transition-colors py-2">
                 Projects
+              </Link>
+              <Link to="/workshop" className="text-foreground hover:text-primary transition-colors py-2">
+                Workshop
               </Link>
               <Link to="/services" className="text-foreground hover:text-primary transition-colors py-2">
                 Services
