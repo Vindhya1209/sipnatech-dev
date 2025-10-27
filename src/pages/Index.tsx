@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import PopularCourses from "@/components/PopularCourses";
-import Accreditations from "@/components/Accreditations";
+import CertificationSection from "@/components/CertificationSection";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -21,7 +21,7 @@ const Index = () => {
         <Hero />
         <Features />
         <PopularCourses />
-        <Accreditations />
+        <CertificationSection />
         <Testimonials />
         <Footer />
         <WhatsAppButton />
