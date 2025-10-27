@@ -2,7 +2,6 @@ import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
-import DistanceLearning from "@/components/DistanceLearning";
 import PopularCourses from "@/components/PopularCourses";
 import CertificationSection from "@/components/CertificationSection";
 import Testimonials from "@/components/Testimonials";
@@ -21,7 +20,6 @@ const Index = () => {
         <Navbar />
         <Hero />
         <Features />
-        <DistanceLearning />
         <PopularCourses />
         <CertificationSection />
         <Testimonials />
