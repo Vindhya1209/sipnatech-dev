@@ -48,6 +48,7 @@ import CProgrammingCourse from "./pages/courses/CProgrammingCourse";
 import CppProgrammingCourse from "./pages/courses/CppProgrammingCourse";
 import JavaProgrammingCourse from "./pages/courses/JavaProgrammingCourse";
 import NotFound from "./pages/NotFound";
+import Projects from "./pages/Projects";
 
 const queryClient = new QueryClient();
 
@@ -62,6 +63,7 @@ const App = () => (
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/courses" element={<Courses />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/services" element={<Services />} />
           <Route path="/search" element={<SearchResults />} />
           <Route path="/ibm-certification" element={<IBMCertification />} />
