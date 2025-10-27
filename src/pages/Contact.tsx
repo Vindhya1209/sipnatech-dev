@@ -32,7 +32,7 @@ const Contact = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
     setIsSubmitting(true);
@@ -40,13 +40,21 @@ const Contact = () => {
     try {
       const validated = contactSchema.parse(formData);
       
-      // In a real application, you would send this to a backend API
-      // For now, we'll just show a success message
-      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
+      // Construct mailto link with form data
+      const recipientEmail = "info@sipnatech.com";
+      const subject = encodeURIComponent(validated.subject);
+      const body = encodeURIComponent(
+        `Name: ${validated.name}\nEmail: ${validated.email}\n\nMessage:\n${validated.message}`
+      );
+      
+      const mailtoLink = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+      
+      // Open email client
+      window.location.href = mailtoLink;
       
       toast({
-        title: "Message Sent!",
-        description: "Thank you for contacting us. We'll get back to you soon.",
+        title: "Opening Email Client",
+        description: "Your default email application will open with the message pre-filled.",
       });
 
       // Reset form
