@@ -119,8 +119,16 @@ Phone: ${formData.phone}
 
 Message: ${formData.message || 'N/A'}`;
 
-    const mailtoLink = `mailto:${ownerEmail}?subject=${encodeURIComponent('Enrollment Request - ' + courseName)}&body=${encodeURIComponent(emailBody)}`;
-    window.location.href = mailtoLink;
+    // Use Gmail compose URL
+    const subject = encodeURIComponent(`Enrollment Request - ${courseName}`);
+    const body = encodeURIComponent(emailBody);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${ownerEmail}&su=${subject}&body=${body}`;
+    window.open(gmailUrl, "_blank");
+
+    toast({
+      title: "Opening Gmail...",
+      description: "Your Gmail compose window will open shortly.",
+    });
   };
 
   const handleWhatsAppClick = () => {

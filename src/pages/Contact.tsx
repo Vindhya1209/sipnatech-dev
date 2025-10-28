@@ -1,63 +1,66 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { z, ZodError } from "zod";
+import { Link } from "react-router-dom";
+import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Link } from "react-router-dom";
+import { Card, CardContent } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { MapPin, Mail, Phone, Clock } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-import { z } from "zod";
 
 const contactSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
-  email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
-  subject: z.string().trim().min(1, "Subject is required").max(200, "Subject must be less than 200 characters"),
-  message: z.string().trim().min(1, "Message is required").max(1000, "Message must be less than 1000 characters"),
+  name: z.string().trim().min(1, "Name is required").max(100),
+  email: z.string().trim().email("Invalid email address").max(255),
+  subject: z.string().trim().min(1, "Subject is required").max(200),
+  message: z.string().trim().min(1, "Message is required").max(1000),
   acceptTerms: z.boolean().refine((val) => val === true, "You must accept the terms and privacy policy"),
 });
 
+type ContactFormData = z.infer<typeof contactSchema>;
+type FieldErrors = Record<string, string>;
+
 const Contact = () => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ContactFormData>({
     name: "",
     email: "",
     subject: "",
     message: "",
     acceptTerms: false,
   });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Your static email
+  const yourEmail = "sipnatech@gmail.com";
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrors({});
     setIsSubmitting(true);
 
     try {
       const validated = contactSchema.parse(formData);
-      
-      // Construct mailto link with form data
-      const recipientEmail = "info@sipnatech.com";
+
+      // Encode parameters
       const subject = encodeURIComponent(validated.subject);
       const body = encodeURIComponent(
-        `Name: ${validated.name}\nEmail: ${validated.email}\n\nMessage:\n${validated.message}`
+        `Hello, my name is ${validated.name} (${validated.email}).\n\n${validated.message}`
       );
-      
-      const mailtoLink = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
-      
-      // Open email client
-      window.location.href = mailtoLink;
-      
+
+      // ✅ Try to open Gmail compose (works even without local mail client)
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${yourEmail}&su=${subject}&body=${body}`;
+      window.open(gmailUrl, "_blank");
+
       toast({
-        title: "Opening Email Client",
-        description: "Your default email application will open with the message pre-filled.",
+        title: "Opening Gmail...",
+        description: "Your Gmail compose window will open shortly.",
       });
 
-      // Reset form
       setFormData({
         name: "",
         email: "",
@@ -66,14 +69,19 @@ const Contact = () => {
         acceptTerms: false,
       });
     } catch (error) {
-      if (error instanceof z.ZodError) {
-        const fieldErrors: Record<string, string> = {};
+      if (error instanceof ZodError) {
+        const fieldErrors: FieldErrors = {};
         error.errors.forEach((err) => {
-          if (err.path) {
-            fieldErrors[err.path[0]] = err.message;
-          }
+          if (err.path.length > 0) fieldErrors[err.path[0].toString()] = err.message;
         });
         setErrors(fieldErrors);
+      } else {
+        console.error(error);
+        toast({
+          title: "Error",
+          description: "Something went wrong. Please try again.",
+          variant: "destructive",
+        });
       }
     } finally {
       setIsSubmitting(false);
@@ -89,7 +97,7 @@ const Contact = () => {
     {
       icon: Mail,
       title: "E-mail",
-      content: "info@sipnatech.com",
+      content: yourEmail,
     },
     {
       icon: Phone,
@@ -106,8 +114,8 @@ const Contact = () => {
   return (
     <div className="min-h-screen">
       <Navbar />
-      
-      {/* Page Header */}
+
+      {/* Header */}
       <section className="bg-muted py-16 text-center">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Contact</h1>
@@ -117,15 +125,16 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Contact Section */}
+      {/* Main Section */}
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Details */}
+            
+            {/* Left Info */}
             <div>
               <p className="text-primary font-semibold mb-4 uppercase tracking-wide">CONTACT DETAILS</p>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">Get in Touch</h2>
-              
+
               <div className="space-y-8">
                 {contactInfo.map((info, index) => (
                   <div key={index} className="flex gap-4">
@@ -143,7 +152,7 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Contact Form */}
+            {/* Right Form */}
             <Card className="shadow-[var(--card-shadow-hover)]">
               <CardContent className="p-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Ready to Get Started?</h2>
@@ -209,12 +218,12 @@ const Contact = () => {
                   {errors.acceptTerms && <p className="text-destructive text-sm">{errors.acceptTerms}</p>}
 
                   <Button 
-                    type="submit" 
-                    size="lg" 
+                    type="submit"
+                    size="lg"
                     className="w-full bg-primary hover:bg-primary/90"
                     disabled={isSubmitting}
                   >
-                    {isSubmitting ? "Sending..." : "Send Message"}
+                    {isSubmitting ? "Opening Gmail..." : "Send Message"}
                   </Button>
                 </form>
               </CardContent>
