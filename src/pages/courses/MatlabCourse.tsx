@@ -73,40 +73,43 @@ const MatlabCourse = () => {
         <Navbar />
         <WhatsAppButton />
 
-        <section className="relative pt-24 pb-12 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src={heroImage} 
-              alt="MATLAB Programming" 
-              className="w-full h-full object-cover opacity-20"
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-background/80 to-background/90" />
-          </div>
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Online Course on MATLAB and Simulink
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                Master MATLAB programming, Simulink modeling, data visualization, and application development with hands-on projects
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 mb-8">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Clock className="w-5 h-5" />
-                  <span>5 Months</span>
+        <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
+          <div className="container mx-auto px-4">
+            <div className="max-w-6xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                    Online Course on MATLAB and Simulink
+                  </h1>
+                  <p className="text-xl text-muted-foreground mb-8">
+                    Master MATLAB programming, Simulink modeling, data visualization, and application development with hands-on projects
+                  </p>
+                  <div className="flex flex-wrap gap-4 mb-8">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Clock className="w-5 h-5" />
+                      <span>5 Months</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <BookOpen className="w-5 h-5" />
+                      <span>Live Online Classes</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Award className="w-5 h-5" />
+                      <span>Industry Certification</span>
+                    </div>
+                  </div>
+                  <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
+                    Enroll Now
+                  </Button>
                 </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <BookOpen className="w-5 h-5" />
-                  <span>Live Online Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Award className="w-5 h-5" />
-                  <span>Industry Certification</span>
+                <div className="relative">
+                  <img 
+                    src={heroImage} 
+                    alt="MATLAB Programming" 
+                    className="w-full h-auto rounded-lg shadow-lg"
+                  />
                 </div>
               </div>
-              <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
-                Enroll Now
-              </Button>
             </div>
           </div>
         </section>
