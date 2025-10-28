@@ -7,45 +7,54 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
+import heroImage from "@/assets/course-embedded-hero.jpg";
 
 const EmbeddedSystemsCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Microcontroller and microprocessor fundamentals",
-    "ARM Cortex architecture",
-    "Embedded C programming",
-    "RTOS (Real-Time Operating Systems)",
-    "Device drivers and interfacing",
-    "Debugging and testing techniques",
-    "Industry-standard development tools",
-    "Real-world embedded projects"
+    "Master ARM Cortex-M and Cortex-A architectures",
+    "Advanced embedded C/C++ and assembly programming",
+    "FreeRTOS, Zephyr, and real-time Linux systems",
+    "Design automotive and aerospace-grade embedded systems",
+    "Low-power IoT device development",
+    "Device driver development for Linux and bare-metal",
+    "Industry tools: Keil, IAR, GDB, JTAG, Oscilloscopes",
+    "Capstone: Build automotive ECU, drone controller, or robotics system"
   ];
 
   const modules = [
     {
-      title: "Embedded Systems Basics",
-      topics: ["Introduction to Embedded", "Microcontroller Basics", "Architecture", "Memory Organization"]
+      title: "Embedded Foundations",
+      topics: ["Embedded vs General Computing", "Harvard & Von Neumann", "MCU vs MPU", "System Design"]
     },
     {
-      title: "Embedded C Programming",
-      topics: ["C for Embedded", "Bit Manipulation", "Pointers & Structures", "Compiler Optimization"]
+      title: "ARM Architecture Mastery",
+      topics: ["Cortex-M0 to M7", "Cortex-A Series", "ARM Assembly", "CMSIS Standards"]
     },
     {
-      title: "ARM Architecture",
-      topics: ["ARM Cortex-M", "Instruction Set", "Registers", "Exception Handling"]
+      title: "Advanced C/C++ Programming",
+      topics: ["Embedded C Best Practices", "C++ for Embedded", "Memory Management", "Optimization Techniques"]
     },
     {
-      title: "Peripherals & Interfacing",
-      topics: ["GPIO", "Timers & Counters", "UART/SPI/I2C", "ADC/DAC"]
+      title: "Hardware Interfacing",
+      topics: ["GPIO & Interrupts", "PWM & Timers", "Communication Protocols", "Motor & Sensor Control"]
     },
     {
-      title: "RTOS",
-      topics: ["FreeRTOS", "Task Management", "Synchronization", "Inter-task Communication"]
+      title: "Real-Time Operating Systems",
+      topics: ["FreeRTOS Deep Dive", "Zephyr RTOS", "Task Scheduling", "Priority Inversion Solutions"]
+    },
+    {
+      title: "Device Drivers & BSP",
+      topics: ["Linux Device Drivers", "Bare-Metal Drivers", "DMA & Interrupts", "Board Support Package"]
     },
     {
       title: "Advanced Topics",
-      topics: ["Device Drivers", "Bootloader", "Low Power Design", "Debugging Tools"]
+      topics: ["Bootloader Development", "Power Management", "Wireless Protocols", "Security & Encryption"]
+    },
+    {
+      title: "Industry Projects",
+      topics: ["Automotive ECU", "Drone Flight Controller", "Medical Devices", "Industrial Automation"]
     }
   ];
 
@@ -60,14 +69,22 @@ const EmbeddedSystemsCourse = () => {
         <Navbar />
         <WhatsAppButton />
 
-        <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
-          <div className="container mx-auto px-4">
+        <section className="relative pt-24 pb-12 overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={heroImage} 
+              alt="Embedded Systems" 
+              className="w-full h-full object-cover opacity-20"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-background/80 to-background/90" />
+          </div>
+          <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Embedded Systems Course
+                Embedded Systems Engineering Masterclass
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
-                Master microcontrollers, ARM architecture, RTOS, and embedded programming
+                Power the next generation of smart devices - master ARM Cortex, RTOS, device drivers, and real-time embedded systems
               </p>
               <div className="flex flex-wrap justify-center gap-4 mb-8">
                 <div className="flex items-center gap-2 text-muted-foreground">
@@ -129,8 +146,8 @@ const EmbeddedSystemsCourse = () => {
 
         <section className="py-16 bg-primary text-primary-foreground">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold mb-4">Ready to Master Embedded Systems?</h2>
-            <p className="text-xl mb-8 opacity-90">Build cutting-edge embedded applications</p>
+            <h2 className="text-3xl font-bold mb-4">Ready to Engineer the Future?</h2>
+            <p className="text-xl mb-8 opacity-90">Build the intelligent systems powering automotive, aerospace, and robotics</p>
             <Button size="lg" variant="secondary" onClick={() => setEnrollmentOpen(true)}>
               Enroll Now
             </Button>

@@ -7,45 +7,54 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
+import heroImage from "@/assets/course-matlab-hero.jpg";
 
 const MatlabCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Complete MATLAB programming mastery",
-    "Scientific and engineering computations",
-    "Data visualization and plotting",
-    "Signal and image processing",
-    "Simulink for system modeling",
-    "Machine learning with MATLAB",
-    "Real-world engineering projects",
-    "Industry-standard applications"
+    "Master MATLAB R2024 with advanced programming techniques",
+    "Build AI/ML models with Deep Learning Toolbox",
+    "Advanced signal processing and computer vision",
+    "Simulink for robotics and control systems",
+    "Financial modeling and quantitative analysis",
+    "High-performance computing and GPU acceleration",
+    "Real-time data acquisition and analysis",
+    "Industry projects: Aerospace, automotive, finance, healthcare"
   ];
 
   const modules = [
     {
-      title: "MATLAB Basics",
-      topics: ["MATLAB Environment", "Variables & Data Types", "Arrays & Matrices", "Basic Operations"]
+      title: "MATLAB Fundamentals",
+      topics: ["MATLAB R2024 Interface", "Matrix Operations", "Vectorization", "Live Scripts & Functions"]
     },
     {
-      title: "Programming in MATLAB",
-      topics: ["Scripts & Functions", "Control Flow", "File I/O", "Debugging"]
+      title: "Advanced Programming",
+      topics: ["Object-Oriented Programming", "Error Handling", "Code Optimization", "Unit Testing"]
     },
     {
-      title: "Data Visualization",
-      topics: ["2D & 3D Plotting", "Customization", "Animation", "GUI Development"]
+      title: "Data Analysis & Visualization",
+      topics: ["Big Data Analytics", "Interactive Plots", "Dashboard Creation", "Animation & Videos"]
     },
     {
-      title: "Signal Processing",
-      topics: ["Signal Analysis", "Filtering", "FFT", "Spectral Analysis"]
+      title: "Signal & Image Processing",
+      topics: ["DSP Toolbox", "Wavelet Analysis", "Computer Vision", "Medical Imaging"]
     },
     {
-      title: "Simulink",
-      topics: ["Block Diagrams", "System Modeling", "Simulation", "Control Systems"]
+      title: "Simulink & Control",
+      topics: ["Model-Based Design", "State Flow", "PID Controllers", "Robotics & Drones"]
     },
     {
-      title: "Advanced Applications",
-      topics: ["Image Processing", "Machine Learning", "Optimization", "Parallel Computing"]
+      title: "Machine Learning & AI",
+      topics: ["Deep Learning Toolbox", "CNN & RNN", "Transfer Learning", "AutoML"]
+    },
+    {
+      title: "Scientific Computing",
+      topics: ["Numerical Methods", "Differential Equations", "Optimization", "GPU Computing"]
+    },
+    {
+      title: "Industry Applications",
+      topics: ["Financial Modeling", "Aerospace Simulations", "Automotive Testing", "Research Projects"]
     }
   ];
 
@@ -60,19 +69,27 @@ const MatlabCourse = () => {
         <Navbar />
         <WhatsAppButton />
 
-        <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
-          <div className="container mx-auto px-4">
+        <section className="relative pt-24 pb-12 overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={heroImage} 
+              alt="MATLAB Programming" 
+              className="w-full h-full object-cover opacity-20"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-background/80 to-background/90" />
+          </div>
+          <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                MATLAB Course
+                MATLAB Programming & Scientific Computing
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
-                Master MATLAB for scientific computing, signal processing, and engineering applications
+                Master the world's leading technical computing software - from AI/ML to signal processing, Simulink, and advanced analytics
               </p>
               <div className="flex flex-wrap justify-center gap-4 mb-8">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <Clock className="w-5 h-5" />
-                  <span>4 Months</span>
+                  <span>5 Months</span>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <BookOpen className="w-5 h-5" />
@@ -129,8 +146,8 @@ const MatlabCourse = () => {
 
         <section className="py-16 bg-primary text-primary-foreground">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold mb-4">Ready to Master MATLAB?</h2>
-            <p className="text-xl mb-8 opacity-90">Excel in scientific computing and engineering</p>
+            <h2 className="text-3xl font-bold mb-4">Ready to Transform Data into Insights?</h2>
+            <p className="text-xl mb-8 opacity-90">Join engineers and scientists using MATLAB for breakthrough innovations</p>
             <Button size="lg" variant="secondary" onClick={() => setEnrollmentOpen(true)}>
               Enroll Now
             </Button>

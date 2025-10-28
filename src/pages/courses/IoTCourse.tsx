@@ -7,45 +7,54 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
+import heroImage from "@/assets/course-iot-hero.jpg";
 
 const IoTCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Complete IoT architecture and protocols",
-    "Arduino and Raspberry Pi programming",
-    "Sensor integration and data collection",
-    "Cloud platforms (AWS IoT, Azure IoT)",
-    "IoT security and privacy",
-    "MQTT, CoAP, and HTTP protocols",
-    "Real-world IoT project development",
-    "Industry 4.0 applications"
+    "Build smart home automation systems from scratch",
+    "Master ESP32, ESP8266, Arduino, and Raspberry Pi",
+    "Design industrial IoT solutions for Industry 4.0",
+    "Cloud integration with AWS IoT, Azure, and Google Cloud",
+    "Real-time data analytics and visualization",
+    "Implement MQTT, CoAP, LoRaWAN, and 5G protocols",
+    "IoT security best practices and encryption",
+    "Hands-on projects: Smart agriculture, healthcare IoT, wearables"
   ];
 
   const modules = [
     {
-      title: "IoT Fundamentals",
-      topics: ["IoT Introduction", "IoT Architecture", "Communication Protocols", "IoT Ecosystem"]
+      title: "IoT Foundations & Architecture",
+      topics: ["IoT Evolution & Trends", "Edge-Cloud Architecture", "IoT Protocol Stack", "Network Topologies"]
     },
     {
-      title: "Hardware Platforms",
-      topics: ["Arduino Programming", "Raspberry Pi", "ESP8266/ESP32", "Sensors & Actuators"]
+      title: "Hardware & Microcontrollers",
+      topics: ["ESP32/ESP8266 Deep Dive", "Arduino Ecosystem", "Raspberry Pi 4/5", "STM32 & Nordic nRF"]
     },
     {
-      title: "Communication Protocols",
-      topics: ["MQTT", "CoAP", "HTTP/REST", "WebSockets"]
+      title: "Sensors & Actuators",
+      topics: ["Temperature/Humidity Sensors", "Motion & Proximity", "Cameras & Vision", "Motor Control & Relays"]
     },
     {
-      title: "Cloud Integration",
-      topics: ["AWS IoT Core", "Azure IoT Hub", "Google Cloud IoT", "ThingSpeak"]
+      title: "Wireless Protocols",
+      topics: ["WiFi 6 & Mesh Networks", "Bluetooth Low Energy", "LoRaWAN & Zigbee", "5G & NB-IoT"]
     },
     {
-      title: "Data & Analytics",
-      topics: ["Data Collection", "Time Series Analysis", "Visualization", "Edge Computing"]
+      title: "Cloud Platforms",
+      topics: ["AWS IoT Core & Greengrass", "Azure IoT Suite", "Google Cloud IoT", "ThingSpeak & Blynk"]
     },
     {
-      title: "Security & Projects",
-      topics: ["IoT Security", "Privacy Concerns", "Smart Home Project", "Industrial IoT"]
+      title: "Data Management",
+      topics: ["Time-Series Databases", "Real-Time Analytics", "Data Visualization", "Edge AI & Processing"]
+    },
+    {
+      title: "IoT Security",
+      topics: ["Authentication & Encryption", "Device Security", "Network Protection", "Compliance Standards"]
+    },
+    {
+      title: "Capstone Projects",
+      topics: ["Smart Home Automation", "Industrial Monitoring", "Healthcare Wearables", "Smart Agriculture"]
     }
   ];
 
@@ -60,19 +69,27 @@ const IoTCourse = () => {
         <Navbar />
         <WhatsAppButton />
 
-        <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
-          <div className="container mx-auto px-4">
+        <section className="relative pt-24 pb-12 overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={heroImage} 
+              alt="IoT Technology" 
+              className="w-full h-full object-cover opacity-20"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-background/80 to-background/90" />
+          </div>
+          <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                IoT Course
+                Internet of Things (IoT) Mastery
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
-                Master Internet of Things with hands-on projects using Arduino, Raspberry Pi, and cloud platforms
+                Build the future with connected devices - from smart homes to Industry 4.0 solutions using ESP32, Raspberry Pi, and cutting-edge cloud platforms
               </p>
               <div className="flex flex-wrap justify-center gap-4 mb-8">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <Clock className="w-5 h-5" />
-                  <span>5 Months</span>
+                  <span>6 Months</span>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <BookOpen className="w-5 h-5" />
@@ -129,8 +146,8 @@ const IoTCourse = () => {
 
         <section className="py-16 bg-primary text-primary-foreground">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold mb-4">Ready to Build IoT Solutions?</h2>
-            <p className="text-xl mb-8 opacity-90">Create smart, connected devices and applications</p>
+            <h2 className="text-3xl font-bold mb-4">Ready to Shape the Connected Future?</h2>
+            <p className="text-xl mb-8 opacity-90">Join thousands building smart IoT solutions that change the world</p>
             <Button size="lg" variant="secondary" onClick={() => setEnrollmentOpen(true)}>
               Enroll Now
             </Button>
