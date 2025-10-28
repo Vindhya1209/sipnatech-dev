@@ -7,45 +7,70 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
+import heroImage from "@/assets/course-genai-hero.jpg";
 
 const GenAICourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Comprehensive Generative AI fundamentals",
-    "Large Language Models (LLMs) mastery",
-    "Text-to-Image generation techniques",
-    "GPT models and applications",
-    "Stable Diffusion and DALL-E",
-    "Fine-tuning pre-trained models",
-    "RAG (Retrieval Augmented Generation)",
-    "Building AI-powered applications"
+    "Master ML, Deep Learning, and Generative AI",
+    "Complete AI project lifecycle",
+    "Neural Networks with TensorFlow and PyTorch",
+    "CNNs for image processing and computer vision",
+    "RNNs, LSTM, and NLP techniques",
+    "GANs, VAEs, and diffusion models",
+    "LLMs: GPT, Gemini, Claude, LLaMA",
+    "Model deployment and MLOps practices"
   ];
 
   const modules = [
     {
-      title: "Introduction to Generative AI",
-      topics: ["Gen AI Fundamentals", "Types of Generative Models", "Applications", "Ethics & Risks"]
+      title: "Introduction to AI",
+      topics: ["What is AI", "ML, DL, NLP, Computer Vision", "Real-world Applications", "AI Project Lifecycle"]
     },
     {
-      title: "Large Language Models",
-      topics: ["Transformer Architecture", "GPT Models", "BERT & T5", "Model Fine-tuning"]
+      title: "Machine Learning",
+      topics: ["Supervised & Unsupervised Learning", "Data Preprocessing", "Feature Engineering", "Model Evaluation"]
     },
     {
-      title: "Text Generation",
-      topics: ["Content Generation", "Chatbots", "Code Generation", "Creative Writing"]
+      title: "Supervised Learning",
+      topics: ["Linear & Logistic Regression", "Decision Trees & Random Forests", "SVM & KNN", "Gradient Boosting"]
     },
     {
-      title: "Image Generation",
-      topics: ["Stable Diffusion", "DALL-E", "Midjourney", "ControlNet"]
+      title: "Unsupervised Learning",
+      topics: ["K-Means Clustering", "PCA", "Anomaly Detection", "Association Rules"]
     },
     {
-      title: "Advanced Techniques",
-      topics: ["RAG Systems", "Vector Databases", "Prompt Engineering", "Model Deployment"]
+      title: "Neural Networks & Deep Learning",
+      topics: ["Perceptron & MLP", "Activation Functions", "Backpropagation", "TensorFlow & PyTorch"]
     },
     {
-      title: "Real-world Applications",
-      topics: ["Building AI Apps", "API Integration", "LangChain", "Production Deployment"]
+      title: "CNNs",
+      topics: ["CNN Architecture", "Transfer Learning", "Image Classification", "Pretrained Models"]
+    },
+    {
+      title: "RNNs & NLP",
+      topics: ["LSTM & GRU", "Word Embeddings", "Attention Mechanism", "Sentiment Analysis"]
+    },
+    {
+      title: "Generative AI Foundations",
+      topics: ["VAE & GANs", "Diffusion Models", "Text-to-Image", "Prompt Engineering"]
+    },
+    {
+      title: "Generative AI Applications",
+      topics: ["LLMs: GPT, Gemini, Claude", "Text-to-Image Generation", "OpenAI API & LangChain", "AI Agents"]
+    },
+    {
+      title: "Model Deployment & MLOps",
+      topics: ["Model Serialization", "API Deployment", "CI/CD Pipelines", "MLflow & Docker"]
+    },
+    {
+      title: "Ethics & Security",
+      topics: ["Bias & Fairness", "Privacy & Security", "Responsible AI", "AI Regulations"]
+    },
+    {
+      title: "Capstone Project",
+      topics: ["End-to-End ML Pipeline", "GenAI Application", "Model Deployment", "Project Documentation"]
     }
   ];
 
@@ -60,33 +85,43 @@ const GenAICourse = () => {
         <Navbar />
         <WhatsAppButton />
 
-        {/* Hero Section */}
         <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Generative AI Course
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                Master LLMs, GPT models, image generation, and build cutting-edge AI applications
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 mb-8">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Clock className="w-5 h-5" />
-                  <span>4 Months</span>
+            <div className="max-w-6xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                    Machine Learning, Deep Learning & Generative AI Course
+                  </h1>
+                  <p className="text-xl text-muted-foreground mb-8">
+                    Master ML, Deep Learning, and Generative AI - from fundamentals to LLMs, GANs, and production deployment
+                  </p>
+                  <div className="flex flex-wrap gap-4 mb-8">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Clock className="w-5 h-5" />
+                      <span>6 Months</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <BookOpen className="w-5 h-5" />
+                      <span>Live Online Classes</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Award className="w-5 h-5" />
+                      <span>Industry Certification</span>
+                    </div>
+                  </div>
+                  <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
+                    Enroll Now
+                  </Button>
                 </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <BookOpen className="w-5 h-5" />
-                  <span>Live Online Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Award className="w-5 h-5" />
-                  <span>Industry Certification</span>
+                <div className="relative">
+                  <img 
+                    src={heroImage} 
+                    alt="Generative AI" 
+                    className="w-full h-auto rounded-lg shadow-lg"
+                  />
                 </div>
               </div>
-              <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
-                Enroll Now
-              </Button>
             </div>
           </div>
         </section>
