@@ -7,45 +7,46 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
+import heroImage from "@/assets/course-pcb-hero.jpg";
 
 const PCBDesignCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Complete PCB design workflow",
-    "Altium Designer and Eagle CAD",
-    "Schematic capture and design",
-    "PCB layout and routing techniques",
-    "Design for manufacturing (DFM)",
-    "Signal integrity and EMI/EMC",
-    "Multi-layer PCB design",
-    "Industry-standard practices"
+    "Master PCB design from basics to advanced",
+    "Learn Proteus software for schematic and layout design",
+    "Understand electrical and electronics fundamentals",
+    "Design analog, digital, and mixed circuits",
+    "Work with various PCB types and packages",
+    "Hands-on simulation and fabrication",
+    "Industry-standard design practices",
+    "Real-world project experience"
   ];
 
   const modules = [
     {
-      title: "PCB Design Basics",
-      topics: ["PCB Fundamentals", "Components Overview", "Design Rules", "PCB Manufacturing"]
+      title: "Printed Circuit Board Design",
+      topics: ["History of PCBs", "Types of PCBs", "Component Packages", "SMD Components"]
     },
     {
-      title: "Schematic Design",
-      topics: ["Schematic Capture", "Component Libraries", "Circuit Design", "Design Verification"]
+      title: "Design & Development Flow",
+      topics: ["PCB Design Process", "Product Development", "Schematic Design Flow", "WIZARDS Software Tools"]
     },
     {
-      title: "PCB Layout",
-      topics: ["Layout Fundamentals", "Component Placement", "Routing Techniques", "Design Rules Check"]
+      title: "Electrical & Electronics Basics",
+      topics: ["Fundamentals of Electricity", "Component Characteristics", "Semiconductor Devices", "Switches and Relays"]
     },
     {
-      title: "Advanced Design",
-      topics: ["Multi-layer Design", "High-Speed Design", "Signal Integrity", "Power Distribution"]
+      title: "Digital Electronics",
+      topics: ["Analog and Digital Signals", "Logic Gates", "Combinational Circuits", "Logic Families"]
     },
     {
-      title: "CAD Tools",
-      topics: ["Altium Designer", "Eagle CAD", "KiCad", "Gerber Generation"]
+      title: "Proteus Simulation",
+      topics: ["Schematic Creation", "Layout Design", "Analog Circuit Design", "Digital Circuit Design"]
     },
     {
-      title: "Manufacturing & Testing",
-      topics: ["DFM Guidelines", "Fabrication Process", "Assembly", "Testing & Debugging"]
+      title: "Mixed Circuit Design",
+      topics: ["Mixed Signal Circuits", "Circuit Interpretation", "Design Verification", "PCB Fabrication"]
     }
   ];
 
@@ -62,30 +63,41 @@ const PCBDesignCourse = () => {
 
         <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                PCB Designing Course
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                Master PCB design from schematic to manufacturing with industry-standard tools
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 mb-8">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Clock className="w-5 h-5" />
-                  <span>4 Months</span>
+            <div className="max-w-6xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                    PCB Designing Course
+                  </h1>
+                  <p className="text-xl text-muted-foreground mb-8">
+                    Master PCB design with Proteus software - from schematic creation to layout design for analog, digital, and mixed circuits
+                  </p>
+                  <div className="flex flex-wrap gap-4 mb-8">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Clock className="w-5 h-5" />
+                      <span>4 Months</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <BookOpen className="w-5 h-5" />
+                      <span>Live Online Classes</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Award className="w-5 h-5" />
+                      <span>Industry Certification</span>
+                    </div>
+                  </div>
+                  <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
+                    Enroll Now
+                  </Button>
                 </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <BookOpen className="w-5 h-5" />
-                  <span>Live Online Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Award className="w-5 h-5" />
-                  <span>Industry Certification</span>
+                <div className="relative">
+                  <img 
+                    src={heroImage} 
+                    alt="PCB Design" 
+                    className="w-full h-auto rounded-lg shadow-lg"
+                  />
                 </div>
               </div>
-              <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
-                Enroll Now
-              </Button>
             </div>
           </div>
         </section>

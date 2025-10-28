@@ -7,45 +7,58 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
+import heroImage from "@/assets/course-chatgpt-hero.jpg";
 
 const ChatGPTCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Comprehensive ChatGPT mastery",
-    "Advanced prompt techniques for ChatGPT",
-    "ChatGPT API integration",
-    "Building custom GPT applications",
-    "ChatGPT for business automation",
-    "Content creation and copywriting",
-    "Data analysis with ChatGPT",
-    "Real-world productivity hacks"
+    "Master ChatGPT from basics to advanced",
+    "Learn GPT model evolution and architecture",
+    "Advanced prompt engineering techniques",
+    "Build ChatGPT-powered applications",
+    "API integration and development",
+    "Business automation and productivity",
+    "Ethics and responsible AI practices",
+    "Real-world capstone projects"
   ];
 
   const modules = [
     {
-      title: "ChatGPT Fundamentals",
-      topics: ["Getting Started with ChatGPT", "Interface Navigation", "Basic Prompting", "Free vs Plus"]
+      title: "Introduction to ChatGPT",
+      topics: ["What is ChatGPT", "GPT Model Evolution", "LLM Architecture", "Real-world Applications"]
     },
     {
-      title: "Advanced ChatGPT Techniques",
-      topics: ["Complex Prompting", "Multi-step Tasks", "Custom Instructions", "ChatGPT Plugins"]
+      title: "Getting Started",
+      topics: ["Accessing ChatGPT", "Interface Overview", "Custom Instructions", "ChatGPT Tools"]
     },
     {
-      title: "ChatGPT for Content Creation",
-      topics: ["Blog Writing", "Social Media Content", "Email Marketing", "SEO Optimization"]
+      title: "Prompt Engineering",
+      topics: ["Effective Prompts", "Few-shot Prompting", "Chain-of-thought", "Multi-turn Optimization"]
     },
     {
-      title: "ChatGPT for Business",
-      topics: ["Business Strategy", "Market Research", "Customer Support", "Process Automation"]
+      title: "Advanced Usage",
+      topics: ["Complex Tasks", "Multi-modal Inputs", "Custom GPTs", "Advanced Techniques"]
     },
     {
-      title: "ChatGPT API & Development",
-      topics: ["API Setup", "Building Chatbots", "Custom Applications", "Integration Patterns"]
+      title: "API & Integration",
+      topics: ["OpenAI API", "Python/JavaScript Apps", "Function Calling", "RAG Integration"]
     },
     {
-      title: "Advanced Use Cases",
-      topics: ["Data Analysis", "Code Generation", "Research & Summarization", "Creative Projects"]
+      title: "Building Applications",
+      topics: ["Chatbots", "AI Tutors", "Writing Assistants", "Automation Tools"]
+    },
+    {
+      title: "Business & Productivity",
+      topics: ["Workflow Automation", "Marketing & HR", "Data Analytics", "Team Productivity"]
+    },
+    {
+      title: "Ethics & Privacy",
+      topics: ["Bias & Fairness", "Privacy Protection", "Responsible AI", "AI Regulations"]
+    },
+    {
+      title: "Capstone Project",
+      topics: ["Virtual Tutor", "Resume Analyzer", "Research Summarizer", "Support Chatbot"]
     }
   ];
 
@@ -60,33 +73,43 @@ const ChatGPTCourse = () => {
         <Navbar />
         <WhatsAppButton />
 
-        {/* Hero Section */}
         <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                ChatGPT Mastery Course
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                Master ChatGPT for business automation, content creation, and productivity enhancement
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 mb-8">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Clock className="w-5 h-5" />
-                  <span>2 Months</span>
+            <div className="max-w-6xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                    ChatGPT Mastery Course
+                  </h1>
+                  <p className="text-xl text-muted-foreground mb-8">
+                    Master ChatGPT for AI-powered automation, application development, and business transformation
+                  </p>
+                  <div className="flex flex-wrap gap-4 mb-8">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Clock className="w-5 h-5" />
+                      <span>3 Months</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <BookOpen className="w-5 h-5" />
+                      <span>Live Online Classes</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Award className="w-5 h-5" />
+                      <span>Industry Certification</span>
+                    </div>
+                  </div>
+                  <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
+                    Enroll Now
+                  </Button>
                 </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <BookOpen className="w-5 h-5" />
-                  <span>Live Online Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Award className="w-5 h-5" />
-                  <span>Industry Certification</span>
+                <div className="relative">
+                  <img 
+                    src={heroImage} 
+                    alt="ChatGPT AI" 
+                    className="w-full h-auto rounded-lg shadow-lg"
+                  />
                 </div>
               </div>
-              <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
-                Enroll Now
-              </Button>
             </div>
           </div>
         </section>

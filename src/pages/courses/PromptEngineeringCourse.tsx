@@ -7,45 +7,58 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
+import heroImage from "@/assets/course-prompt-hero.jpg";
 
 const PromptEngineeringCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Master prompt design principles",
-    "Advanced prompting techniques",
-    "Chain-of-thought prompting",
-    "Zero-shot and few-shot learning",
-    "Prompt optimization strategies",
-    "Working with GPT-4, Claude, and more",
-    "Building prompt templates",
-    "Real-world use cases and applications"
+    "Master prompt engineering fundamentals",
+    "Advanced prompting structures and techniques",
+    "Chain-of-thought and tree-of-thought prompting",
+    "Domain-specific prompt design",
+    "Prompt optimization and evaluation",
+    "Developer-focused API integration",
+    "Ethical and responsible prompting",
+    "Real-world GenAI projects"
   ];
 
   const modules = [
     {
-      title: "Prompt Engineering Basics",
-      topics: ["What is Prompt Engineering", "Anatomy of a Prompt", "Best Practices", "Common Pitfalls"]
+      title: "Introduction",
+      topics: ["What is Prompt Engineering", "LLM Types", "Prompt Interpretation", "Traditional vs Prompt Programming"]
     },
     {
-      title: "Advanced Prompting Techniques",
-      topics: ["Chain-of-Thought", "Tree-of-Thought", "Self-Consistency", "ReAct Prompting"]
+      title: "Effective Prompting",
+      topics: ["Anatomy of a Prompt", "Role & Context Design", "Role-based Prompting", "Temperature & Tokens"]
     },
     {
-      title: "Working with LLMs",
-      topics: ["GPT-4 Prompting", "Claude Prompting", "Gemini Prompting", "Model Comparison"]
+      title: "Prompt Structures",
+      topics: ["Few-shot & Zero-shot", "Chain-of-thought", "Tree-of-thought", "ReAct Prompting"]
     },
     {
-      title: "Prompt Optimization",
-      topics: ["Testing Prompts", "A/B Testing", "Iterative Refinement", "Performance Metrics"]
+      title: "Advanced Design Patterns",
+      topics: ["Multi-role Prompting", "Instruction-tuning", "Conditional Prompting", "Iterative Refinement"]
     },
     {
-      title: "Use Case Development",
-      topics: ["Content Generation", "Code Generation", "Data Analysis", "Customer Support"]
+      title: "Domain-Specific",
+      topics: ["Coding Prompts", "Data Science", "Education", "Marketing & Design"]
     },
     {
-      title: "Production Deployment",
-      topics: ["Prompt Libraries", "API Integration", "Monitoring", "Security Best Practices"]
+      title: "Evaluation & Optimization",
+      topics: ["Quality Evaluation", "A/B Testing", "Error Analysis", "Prompt Compression"]
+    },
+    {
+      title: "For Developers",
+      topics: ["API-based Prompting", "Prompt Templates", "LLM Integration", "RAG & Vector DBs"]
+    },
+    {
+      title: "Ethics & Security",
+      topics: ["Bias Mitigation", "Prompt Injection", "Privacy Guidelines", "Ethical Frameworks"]
+    },
+    {
+      title: "Capstone Project",
+      topics: ["AI Tutor Bot", "Resume Analyzer", "Data Query Bot", "Prompt Library"]
     }
   ];
 
@@ -60,33 +73,43 @@ const PromptEngineeringCourse = () => {
         <Navbar />
         <WhatsAppButton />
 
-        {/* Hero Section */}
         <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Prompt Engineering Course
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                Master the art of crafting effective prompts and unlock the full potential of AI models
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 mb-8">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Clock className="w-5 h-5" />
-                  <span>2 Months</span>
+            <div className="max-w-6xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                    Prompt Engineering Course
+                  </h1>
+                  <p className="text-xl text-muted-foreground mb-8">
+                    Master the art of crafting effective prompts for AI models - from fundamentals to advanced techniques
+                  </p>
+                  <div className="flex flex-wrap gap-4 mb-8">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Clock className="w-5 h-5" />
+                      <span>3 Months</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <BookOpen className="w-5 h-5" />
+                      <span>Live Online Classes</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Award className="w-5 h-5" />
+                      <span>Industry Certification</span>
+                    </div>
+                  </div>
+                  <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
+                    Enroll Now
+                  </Button>
                 </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <BookOpen className="w-5 h-5" />
-                  <span>Live Online Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Award className="w-5 h-5" />
-                  <span>Industry Certification</span>
+                <div className="relative">
+                  <img 
+                    src={heroImage} 
+                    alt="Prompt Engineering" 
+                    className="w-full h-auto rounded-lg shadow-lg"
+                  />
                 </div>
               </div>
-              <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
-                Enroll Now
-              </Button>
             </div>
           </div>
         </section>

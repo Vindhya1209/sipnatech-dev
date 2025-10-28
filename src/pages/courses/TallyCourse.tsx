@@ -7,6 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
+import heroImage from "@/assets/course-tally-hero.jpg";
 
 const TallyCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
@@ -62,30 +63,41 @@ const TallyCourse = () => {
 
         <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Tally Course
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                Master Tally ERP for accounting, GST, inventory management, and financial reporting
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 mb-8">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Clock className="w-5 h-5" />
-                  <span>3 Months</span>
+            <div className="max-w-6xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                    Tally ERP Course
+                  </h1>
+                  <p className="text-xl text-muted-foreground mb-8">
+                    Master Tally ERP 9 and Tally Prime for accounting, GST, inventory management, and financial reporting
+                  </p>
+                  <div className="flex flex-wrap gap-4 mb-8">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Clock className="w-5 h-5" />
+                      <span>3 Months</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <BookOpen className="w-5 h-5" />
+                      <span>Live Online Classes</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Award className="w-5 h-5" />
+                      <span>Industry Certification</span>
+                    </div>
+                  </div>
+                  <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
+                    Enroll Now
+                  </Button>
                 </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <BookOpen className="w-5 h-5" />
-                  <span>Live Online Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Award className="w-5 h-5" />
-                  <span>Industry Certification</span>
+                <div className="relative">
+                  <img 
+                    src={heroImage} 
+                    alt="Tally ERP" 
+                    className="w-full h-auto rounded-lg shadow-lg"
+                  />
                 </div>
               </div>
-              <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
-                Enroll Now
-              </Button>
             </div>
           </div>
         </section>
