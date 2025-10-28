@@ -13,48 +13,48 @@ const IoTCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Build smart home automation systems from scratch",
-    "Master ESP32, ESP8266, Arduino, and Raspberry Pi",
-    "Design industrial IoT solutions for Industry 4.0",
-    "Cloud integration with AWS IoT, Azure, and Google Cloud",
-    "Real-time data analytics and visualization",
-    "Implement MQTT, CoAP, LoRaWAN, and 5G protocols",
-    "IoT security best practices and encryption",
-    "Hands-on projects: Smart agriculture, healthcare IoT, wearables"
+    "Learn IoT fundamentals and architecture",
+    "Master ESP8266/ESP32 Wi-Fi modules",
+    "Work with analog and digital sensors",
+    "Control motors and actuators",
+    "Cloud integration with ThingSpeak and Blynk",
+    "HTTP and MQTT protocols",
+    "Hands-on IoT projects",
+    "Build real-world IoT applications"
   ];
 
   const modules = [
     {
-      title: "IoT Foundations & Architecture",
-      topics: ["IoT Evolution & Trends", "Edge-Cloud Architecture", "IoT Protocol Stack", "Network Topologies"]
-    },
-    {
-      title: "Hardware & Microcontrollers",
-      topics: ["ESP32/ESP8266 Deep Dive", "Arduino Ecosystem", "Raspberry Pi 4/5", "STM32 & Nordic nRF"]
+      title: "IoT Fundamentals - Part 1",
+      topics: ["Active & Passive Elements", "Transistors & Power Supply", "Different Types of Sensors", "Electronic Components"]
     },
     {
       title: "Sensors & Actuators",
-      topics: ["Temperature/Humidity Sensors", "Motion & Proximity", "Cameras & Vision", "Motor Control & Relays"]
+      topics: ["Analog Sensors (LDR, Temperature)", "Digital Sensors (IR, Ultrasonic)", "Motors (DC, Servo, Stepper)", "Reading Sensor Data"]
     },
     {
-      title: "Wireless Protocols",
-      topics: ["WiFi 6 & Mesh Networks", "Bluetooth Low Energy", "LoRaWAN & Zigbee", "5G & NB-IoT"]
+      title: "IoT Fundamentals - Part 2",
+      topics: ["Introduction to IoT Architecture", "ESP8266/ESP32 Wi-Fi Modules", "HTTP and MQTT Basics", "Connecting to Wi-Fi"]
     },
     {
-      title: "Cloud Platforms",
-      topics: ["AWS IoT Core & Greengrass", "Azure IoT Suite", "Google Cloud IoT", "ThingSpeak & Blynk"]
+      title: "Microcontroller Projects",
+      topics: ["ESP8266 Node MCU Setup", "ESP32 Programming", "IoT Temperature Logger", "LED Control via Phone"]
     },
     {
-      title: "Data Management",
-      topics: ["Time-Series Databases", "Real-Time Analytics", "Data Visualization", "Edge AI & Processing"]
+      title: "ThingSpeak Cloud Platform",
+      topics: ["ThingSpeak Introduction", "API Keys & Data Fields", "DHT11 Data to ThingSpeak", "Ultrasonic Distance Measure"]
     },
     {
-      title: "IoT Security",
-      topics: ["Authentication & Encryption", "Device Security", "Network Protection", "Compliance Standards"]
+      title: "Blynk Cloud Platform",
+      topics: ["Blynk 2.0 Basics", "Virtual Pins & Mobile UI", "LDR with Blynk App", "LED Control & DHT11 Readout"]
+    },
+    {
+      title: "Advanced Blynk Projects",
+      topics: ["Blynk Notifications", "Button Control Systems", "Relay Control via Blynk", "Fan Control Application"]
     },
     {
       title: "Capstone Projects",
-      topics: ["Smart Home Automation", "Industrial Monitoring", "Healthcare Wearables", "Smart Agriculture"]
+      topics: ["IoT Temperature Logger", "Obstacle Detection System", "Smart Home Automation", "Real-time Monitoring"]
     }
   ];
 
@@ -81,10 +81,10 @@ const IoTCourse = () => {
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Internet of Things (IoT) Mastery
+                IoT Course - Complete Hands-On Training
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
-                Build the future with connected devices - from smart homes to Industry 4.0 solutions using ESP32, Raspberry Pi, and cutting-edge cloud platforms
+                Learn IoT from basics to advanced with ESP8266/ESP32, sensors, cloud platforms like ThingSpeak & Blynk, and real-world projects
               </p>
               <div className="flex flex-wrap justify-center gap-4 mb-8">
                 <div className="flex items-center gap-2 text-muted-foreground">

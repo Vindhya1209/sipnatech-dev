@@ -13,48 +13,48 @@ const EmbeddedSystemsCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Master ARM Cortex-M and Cortex-A architectures",
-    "Advanced embedded C/C++ and assembly programming",
-    "FreeRTOS, Zephyr, and real-time Linux systems",
-    "Design automotive and aerospace-grade embedded systems",
-    "Low-power IoT device development",
-    "Device driver development for Linux and bare-metal",
-    "Industry tools: Keil, IAR, GDB, JTAG, Oscilloscopes",
-    "Capstone: Build automotive ECU, drone controller, or robotics system"
+    "Understand embedded systems fundamentals",
+    "Master microcontroller programming with C",
+    "Work with Arduino, ESP32, and ESP8266",
+    "GPIO, Timers, Interrupts, and PWM",
+    "Interface with sensors and actuators",
+    "Control motors (DC, Servo, Stepper)",
+    "Hands-on projects with WOKWI simulator",
+    "Build real embedded applications"
   ];
 
   const modules = [
     {
-      title: "Embedded Foundations",
-      topics: ["Embedded vs General Computing", "Harvard & Von Neumann", "MCU vs MPU", "System Design"]
+      title: "Embedded Systems Foundations",
+      topics: ["Introduction to Embedded Systems", "Microcontroller vs Microprocessor", "C for Embedded Programming", "Development Tools"]
     },
     {
-      title: "ARM Architecture Mastery",
-      topics: ["Cortex-M0 to M7", "Cortex-A Series", "ARM Assembly", "CMSIS Standards"]
+      title: "Microcontroller Programming",
+      topics: ["Arduino Introduction", "ESP32/ESP8266 Basics", "GPIOs & Digital I/O", "Analog Input/Output"]
     },
     {
-      title: "Advanced C/C++ Programming",
-      topics: ["Embedded C Best Practices", "C++ for Embedded", "Memory Management", "Optimization Techniques"]
+      title: "Advanced Features",
+      topics: ["Timers & Counters", "Interrupts Handling", "PWM Generation", "WOKWI Simulator"]
     },
     {
-      title: "Hardware Interfacing",
-      topics: ["GPIO & Interrupts", "PWM & Timers", "Communication Protocols", "Motor & Sensor Control"]
+      title: "Basic Electronics",
+      topics: ["Active & Passive Elements (R,L,C)", "Transistors & Power Supply", "Different Types of Sensors", "Circuit Fundamentals"]
     },
     {
-      title: "Real-Time Operating Systems",
-      topics: ["FreeRTOS Deep Dive", "Zephyr RTOS", "Task Scheduling", "Priority Inversion Solutions"]
+      title: "Sensors & Actuators",
+      topics: ["Analog Sensors (LDR, Temperature)", "Digital Sensors (IR, Ultrasonic)", "Motors (DC, Servo, Stepper)", "Sensor Data Reading"]
     },
     {
-      title: "Device Drivers & BSP",
-      topics: ["Linux Device Drivers", "Bare-Metal Drivers", "DMA & Interrupts", "Board Support Package"]
+      title: "Hands-on Projects - Arduino",
+      topics: ["Blinking LED (GPIO)", "Button-controlled LED", "PWM LED Brightness Control", "Arduino Applications"]
     },
     {
-      title: "Advanced Topics",
-      topics: ["Bootloader Development", "Power Management", "Wireless Protocols", "Security & Encryption"]
+      title: "Hands-on Projects - ESP8266",
+      topics: ["ESP8266 Setup", "Wi-Fi Integration", "Sensor Projects", "IoT Applications"]
     },
     {
-      title: "Industry Projects",
-      topics: ["Automotive ECU", "Drone Flight Controller", "Medical Devices", "Industrial Automation"]
+      title: "Hands-on Projects - ESP32",
+      topics: ["ESP32 Programming", "Advanced Projects", "Bluetooth & Wi-Fi", "Real-world Applications"]
     }
   ];
 
@@ -81,10 +81,10 @@ const EmbeddedSystemsCourse = () => {
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Embedded Systems Engineering Masterclass
+                Embedded Systems Course - Complete Training
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
-                Power the next generation of smart devices - master ARM Cortex, RTOS, device drivers, and real-time embedded systems
+                Master embedded systems programming with Arduino, ESP32/ESP8266, sensors, actuators, and hands-on projects
               </p>
               <div className="flex flex-wrap justify-center gap-4 mb-8">
                 <div className="flex items-center gap-2 text-muted-foreground">

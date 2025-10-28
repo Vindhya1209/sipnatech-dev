@@ -13,48 +13,52 @@ const MatlabCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
   const highlights = [
-    "Master MATLAB R2024 with advanced programming techniques",
-    "Build AI/ML models with Deep Learning Toolbox",
-    "Advanced signal processing and computer vision",
-    "Simulink for robotics and control systems",
-    "Financial modeling and quantitative analysis",
-    "High-performance computing and GPU acceleration",
-    "Real-time data acquisition and analysis",
-    "Industry projects: Aerospace, automotive, finance, healthcare"
+    "Complete MATLAB programming from basics to advanced",
+    "Master Simulink for system modeling and simulation",
+    "Data plotting and visualization techniques",
+    "File handling and data import/export",
+    "Write scripts, functions, and live scripts",
+    "Convert MATLAB to C/C++ libraries",
+    "Build standalone applications",
+    "Interface MATLAB with Simulink seamlessly"
   ];
 
   const modules = [
     {
-      title: "MATLAB Fundamentals",
-      topics: ["MATLAB R2024 Interface", "Matrix Operations", "Vectorization", "Live Scripts & Functions"]
+      title: "MATLAB Introduction",
+      topics: ["Introduction to MATLAB", "Online MATLAB Registration", "MATLAB Environment", "Getting Started"]
     },
     {
-      title: "Advanced Programming",
-      topics: ["Object-Oriented Programming", "Error Handling", "Code Optimization", "Unit Testing"]
+      title: "MATLAB Programming Basics",
+      topics: ["Basics of MATLAB Programming", "Operators & Data Types", "Workspace Data Management", "Variables & Arrays"]
     },
     {
-      title: "Data Analysis & Visualization",
-      topics: ["Big Data Analytics", "Interactive Plots", "Dashboard Creation", "Animation & Videos"]
+      title: "Control Structures",
+      topics: ["Conditional Statements", "Looping Concepts", "If-Else Logic", "For & While Loops"]
     },
     {
-      title: "Signal & Image Processing",
-      topics: ["DSP Toolbox", "Wavelet Analysis", "Computer Vision", "Medical Imaging"]
+      title: "Data Visualization",
+      topics: ["Data Plotting Techniques", "2D & 3D Plots", "Customization", "Graph Formatting"]
     },
     {
-      title: "Simulink & Control",
-      topics: ["Model-Based Design", "State Flow", "PID Controllers", "Robotics & Drones"]
+      title: "File Operations",
+      topics: ["File Handling in MATLAB", "Data Importing", "Data Cleaning & Exporting", "Working with Files"]
     },
     {
-      title: "Machine Learning & AI",
-      topics: ["Deep Learning Toolbox", "CNN & RNN", "Transfer Learning", "AutoML"]
+      title: "Programming Structures",
+      topics: ["Writing Scripts", "Creating Functions", "Live Scripts", "Code Organization"]
     },
     {
-      title: "Scientific Computing",
-      topics: ["Numerical Methods", "Differential Equations", "Optimization", "GPU Computing"]
+      title: "Advanced Features",
+      topics: ["MATLAB to C/C++ Conversion", "Library Generation", "GUI Design Basics", "Generating Standalone Apps"]
     },
     {
-      title: "Industry Applications",
-      topics: ["Financial Modeling", "Aerospace Simulations", "Automotive Testing", "Research Projects"]
+      title: "Simulink",
+      topics: ["Introduction to SIMULINK", "SIMULINK Library", "Environment Fundamentals", "Subsystem Design"]
+    },
+    {
+      title: "System Modeling",
+      topics: ["System-level Models", "Block Diagrams", "Interfacing MATLAB & Simulink", "Model Simulation"]
     }
   ];
 
@@ -81,10 +85,10 @@ const MatlabCourse = () => {
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                MATLAB Programming & Scientific Computing
+                Online Course on MATLAB and Simulink
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
-                Master the world's leading technical computing software - from AI/ML to signal processing, Simulink, and advanced analytics
+                Master MATLAB programming, Simulink modeling, data visualization, and application development with hands-on projects
               </p>
               <div className="flex flex-wrap justify-center gap-4 mb-8">
                 <div className="flex items-center gap-2 text-muted-foreground">
