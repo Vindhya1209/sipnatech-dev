@@ -33,7 +33,7 @@ const Accreditations = () => {
               <img 
                 src={accreditation.logo} 
                 alt={`${accreditation.name} accreditation`}
-                className="max-w-full h-16 object-contain grayscale hover:grayscale-0 transition-all duration-300"
+                className="max-w-full h-16 object-contain hover:grayscale-0 transition-all duration-300"
               />
             </div>
           ))}

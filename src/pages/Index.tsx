@@ -20,7 +20,7 @@ const Index = () => {
       <div className="min-h-screen">
         <Navbar />
         <Hero />
-        <Features />
+        {/* <Features /> */}
         <PopularCourses />
         <CertificationSection />
         <Accreditations />

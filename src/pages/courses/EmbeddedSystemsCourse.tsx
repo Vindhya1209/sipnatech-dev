@@ -69,7 +69,7 @@ const EmbeddedSystemsCourse = () => {
         <Navbar />
         <WhatsAppButton />
 
-        <section className="pt-24 pb-12 bg-gradient-to-br from-primary/10 via-background to-background">
+        <section className="pt-24 pb-12 bg-muted">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="grid md:grid-cols-2 gap-8 items-center">

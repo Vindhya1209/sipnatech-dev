@@ -83,7 +83,7 @@ const Services = () => {
         
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="bg-gradient-to-br from-primary/10 via-background to-background py-16 animate-fade-in">
+          <section className="bg-muted py-16 animate-fade-in">
             <div className="container mx-auto px-4">
               <div className="max-w-3xl mx-auto text-center">
                 <h1 className="text-4xl md:text-5xl font-bold mb-4 animate-scale-in">
@@ -182,7 +182,7 @@ const Services = () => {
           </section>
 
           {/* CTA Section */}
-          <section className="bg-gradient-to-br from-primary/10 via-background to-background py-16 animate-fade-in">
+          <section className="bg-muted py-16 animate-fade-in">
             <div className="container mx-auto px-4 text-center">
               <h2 className="text-3xl font-bold mb-4 animate-scale-in">Ready to Start Your Project?</h2>
               <p className="text-muted-foreground mb-8 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.1s" }}>
