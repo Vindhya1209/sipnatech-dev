@@ -60,7 +60,7 @@ const DataScienceCourse = () => {
       
       <main>
         {/* Hero Section */}
-        <section className="relative py-16 lg:py-24 bg-gradient-to-br from-primary/5 via-background to-background">
+        <section className="relative py-16 lg:py-24 bg-muted">
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -90,13 +90,6 @@ const DataScienceCourse = () => {
                   <div className="flex items-center gap-2">
                     <Award className="w-5 h-5 text-primary" />
                     <span className="text-foreground">All Levels</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 mb-8">
-                  <div>
-                    <span className="text-3xl font-bold text-primary">₹39,999</span>
-                    <span className="text-xl text-muted-foreground line-through ml-3">₹49,999</span>
                   </div>
                 </div>
 

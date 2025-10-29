@@ -80,10 +80,6 @@ const PopularCourses = () => {
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>
-                  <div className="absolute top-4 right-4 bg-card px-3 py-1 rounded-full shadow-lg">
-                    <span className="text-primary font-bold">{course.price}</span>
-                    <span className="text-muted-foreground line-through ml-2 text-sm">{course.originalPrice}</span>
-                  </div>
                 </CardHeader>
                 
                 <CardContent className="p-6">

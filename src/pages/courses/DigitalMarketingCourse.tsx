@@ -93,13 +93,6 @@ const DigitalMarketingCourse = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 mb-8">
-                  <div>
-                    <span className="text-3xl font-bold text-primary">₹14,999</span>
-                    <span className="text-xl text-muted-foreground line-through ml-3">₹19,999</span>
-                  </div>
-                </div>
-
                 <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
                   Enroll Now
                 </Button>
