@@ -1,12 +1,14 @@
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import aboutHero from "@/assets/about-hero.jpg";
 import aboutCompany from "@/assets/about-company.jpg";
+import kishoreProfile from "@/assets/kishore-profile.png";
 
 const AboutUs = () => {
   const stats = [
@@ -131,6 +133,160 @@ const AboutUs = () => {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership Team Section */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12 animate-fade-in">
+            <p className="text-primary font-semibold mb-2 uppercase tracking-wide">Our Team</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground">Leadership</h2>
+          </div>
+
+          <div className="max-w-6xl mx-auto">
+            <Card className="shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all animate-fade-in">
+              <CardContent className="p-8">
+                <div className="grid md:grid-cols-[300px_1fr] gap-8">
+                  {/* Profile Image and Basic Info */}
+                  <div className="text-center md:text-left">
+                    <img 
+                      src={kishoreProfile} 
+                      alt="G. Kishore - Digital Marketing Manager" 
+                      className="rounded-lg w-full shadow-lg mb-4"
+                    />
+                    <h3 className="text-2xl font-bold text-foreground mb-1">G. Kishore</h3>
+                    <p className="text-primary font-semibold mb-4">Digital Marketing Manager</p>
+                    <div className="text-sm text-muted-foreground space-y-1">
+                      <p>📞 +91 9849578475</p>
+                      <p>📍 Vijayawada, AP</p>
+                      <p className="mt-3 text-xs">Languages: Telugu, English, Hindi, Tamil & Malayalam</p>
+                    </div>
+                  </div>
+
+                  {/* Tabs Content */}
+                  <div>
+                    <Tabs defaultValue="experience" className="w-full">
+                      <TabsList className="grid w-full grid-cols-3 mb-6">
+                        <TabsTrigger value="experience">Experience</TabsTrigger>
+                        <TabsTrigger value="qualifications">Qualifications</TabsTrigger>
+                        <TabsTrigger value="projects">Projects</TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="experience" className="space-y-4">
+                        <div>
+                          <h4 className="text-xl font-bold text-foreground mb-3">Professional Summary</h4>
+                          <p className="text-muted-foreground mb-6">
+                            Results-driven Digital Marketing Manager with 5+ years of experience crafting ROI-focused strategies across SEO, PPC, social media, and content marketing. Proven track record of boosting brand visibility, lead generation, and revenue growth for diverse industries.
+                          </p>
+                        </div>
+
+                        <div>
+                          <h4 className="text-lg font-semibold text-foreground mb-3">SIPNATECH IT Trainings and Solutions</h4>
+                          <p className="text-sm text-primary mb-3">Digital Marketing Manager | Since 2018</p>
+                          <p className="text-muted-foreground mb-4 text-sm">
+                            Leading digital marketing initiatives for SIPNATECH (OPC) Pvt. Ltd., specializing in IT Training and Consulting with core expertise in AWS DevOps, Data Science, Digital Marketing, and Cybersecurity.
+                          </p>
+                        </div>
+
+                        <div>
+                          <h5 className="font-semibold text-foreground mb-2">Core Responsibilities:</h5>
+                          <ul className="text-sm text-muted-foreground space-y-1.5 ml-4">
+                            <li>• Managed digital marketing strategies to enhance brand visibility and lead generation</li>
+                            <li>• Led graphic design and content teams for high-quality deliverables</li>
+                            <li>• Developed and executed ad campaigns across Facebook, Instagram, Google, and YouTube</li>
+                            <li>• Optimized email marketing, WhatsApp, SMS, and voice call campaigns</li>
+                            <li>• Provided strategic guidance on website development and mobile applications</li>
+                            <li>• Analyzed marketing data to refine targeting strategies and improve ROI</li>
+                            <li>• Managed CRM tools to track customer journeys and improve coordination</li>
+                          </ul>
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="qualifications" className="space-y-4">
+                        <div>
+                          <h4 className="text-xl font-bold text-foreground mb-3">Education</h4>
+                          <div className="bg-muted p-4 rounded-lg mb-6">
+                            <p className="font-semibold text-foreground">Master of Computer Science</p>
+                            <p className="text-sm text-muted-foreground">JRNRVU - Rajasthan, India</p>
+                            <p className="text-sm text-primary">2002 - 2004</p>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h4 className="text-lg font-semibold text-foreground mb-3">Core Skills & Expertise</h4>
+                          <div className="grid grid-cols-2 gap-2">
+                            {[
+                              "Social Media Marketing",
+                              "Search Engine Optimization",
+                              "Google Ads",
+                              "YouTube Ads",
+                              "Website Management",
+                              "WordPress",
+                              "Canva",
+                              "Online Reputation Management",
+                              "Content Marketing",
+                              "Email Marketing",
+                              "Bulk WhatsApp Marketing",
+                              "SMS & Voice Calls Marketing",
+                              "Influencer Marketing",
+                              "Forum (Quora) Marketing"
+                            ].map((skill, index) => (
+                              <div key={index} className="bg-muted px-3 py-2 rounded text-sm text-foreground">
+                                {skill}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="projects" className="space-y-4">
+                        <h4 className="text-xl font-bold text-foreground mb-4">Key Projects Handled</h4>
+                        
+                        <div className="space-y-4">
+                          <Card className="bg-muted border-none">
+                            <CardContent className="p-4">
+                              <h5 className="font-semibold text-foreground mb-2">Meditech Multi Speciality Hospitals</h5>
+                              <p className="text-sm text-muted-foreground">
+                                Managing end-to-end social media marketing campaigns, running targeted Meta Ads, and optimizing Google Business Profile to enhance online visibility and customer engagement.
+                              </p>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-muted border-none">
+                            <CardContent className="p-4">
+                              <h5 className="font-semibold text-foreground mb-2">AimNxt - EdTech</h5>
+                              <p className="text-sm text-muted-foreground">
+                                Driving social media marketing initiatives, executing high-performing Meta ad campaigns, and overseeing Google Business Profile management to strengthen brand presence and drive growth.
+                              </p>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-muted border-none">
+                            <CardContent className="p-4">
+                              <h5 className="font-semibold text-foreground mb-2">Vasundhara Hospitals</h5>
+                              <p className="text-sm text-muted-foreground">
+                                Managing and optimizing social media platforms to boost brand engagement and online presence.
+                              </p>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-muted border-none">
+                            <CardContent className="p-4">
+                              <h5 className="font-semibold text-foreground mb-2">Palamuru Neuro Centre</h5>
+                              <p className="text-sm text-muted-foreground">
+                                Overseeing social media platforms to drive audience growth, engagement, and brand visibility.
+                              </p>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+                    </Tabs>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
