@@ -168,10 +168,25 @@ const AboutUs = () => {
                   {/* Tabs Content */}
                   <div>
                     <Tabs defaultValue="experience" className="w-full">
-                      <TabsList className="grid w-full grid-cols-3 mb-6">
-                        <TabsTrigger value="experience">Experience</TabsTrigger>
-                        <TabsTrigger value="qualifications">Qualifications</TabsTrigger>
-                        <TabsTrigger value="projects">Projects</TabsTrigger>
+                      <TabsList className="grid w-full grid-cols-3 mb-6 h-auto p-1 bg-muted/50">
+                        <TabsTrigger 
+                          value="experience" 
+                          className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold py-3 hover:bg-primary/10 transition-all"
+                        >
+                          Experience
+                        </TabsTrigger>
+                        <TabsTrigger 
+                          value="qualifications"
+                          className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold py-3 hover:bg-primary/10 transition-all"
+                        >
+                          Qualifications
+                        </TabsTrigger>
+                        <TabsTrigger 
+                          value="projects"
+                          className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold py-3 hover:bg-primary/10 transition-all"
+                        >
+                          Projects
+                        </TabsTrigger>
                       </TabsList>
 
                       <TabsContent value="experience" className="space-y-4">
