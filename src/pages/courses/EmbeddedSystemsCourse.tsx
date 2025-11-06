@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
 import heroImage from "@/assets/course-embedded-hero.jpg";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const EmbeddedSystemsCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -66,7 +66,8 @@ const EmbeddedSystemsCourse = () => {
       </Helmet>
 
       <div className="min-h-screen bg-background">
-        <Navbar />
+       <Navbar />
+        <CourseNavigation courseName="Embedded Systems Course " />
         <WhatsAppButton />
 
         <section className="pt-24 pb-12 bg-muted">
@@ -74,8 +75,8 @@ const EmbeddedSystemsCourse = () => {
             <div className="max-w-6xl mx-auto">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                    Embedded Systems Course - Complete Training
+                  <h1 className="text-4xl md:text-4xl font-bold mb-6 text-foreground">
+                    Embedded Systems Course 
                   </h1>
                   <p className="text-xl text-muted-foreground mb-8">
                     Master embedded systems programming with Arduino, ESP32/ESP8266, sensors, actuators, and hands-on projects
@@ -162,7 +163,6 @@ const EmbeddedSystemsCourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="Embedded Systems Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>

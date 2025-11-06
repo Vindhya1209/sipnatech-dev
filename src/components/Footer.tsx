@@ -1,22 +1,23 @@
 import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import sipnatechLogo from "@/assets/sipnatech-logo.png";
-
+import sipnatechLogo from "@/assets/logo-copy.png";
+import CourseQueryPopup from "@/components/CourseQueryPopup";
 const Footer = () => {
   return (
     <footer className="bg-secondary text-secondary-foreground">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* About */}
+      {/* <CourseQueryPopup/> */}
+      <div className="container mx-auto px-20 py-12">
+        <div className="grid md:grid-cols-4 gap-10 md:gap-8 items-start">
+          
           <div>
-            <div className="bg-white p-2 rounded-lg inline-block mb-4">
+            <div className="bg-blue p-2 rounded-lg inline-block mb-2">
               <img 
                 src={sipnatechLogo} 
                 alt="Sipnatech IT Training & Consulting" 
-                className="h-10 w-auto"
+                className="h-15 w-auto"
               />
             </div>
-            <p className="text-secondary-foreground/80 mb-4">
+            <p className="text-secondary-foreground/80 mb-2">
               Leading software training institute offering expert courses in AI, AWS, Data Science, and more.
             </p>
             <div className="flex gap-3">

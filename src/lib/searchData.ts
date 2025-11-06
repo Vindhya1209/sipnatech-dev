@@ -17,9 +17,23 @@ export const searchData = [
   },
   {
     type: "course",
-    title: "Certified Data Science with AI",
+    title: "AWS DevOps Engineer",
+    description: "Become an AWS certified solution architect. Learn to design scalable systems, security, and cloud migration strategies.",
+    link: "/courses/aws-devOps",
+    keywords: ["aws", "amazon", "cloud", "solution architect", "ec2", "s3", "vpc", "iam", "cloud computing", "devops"]
+  },
+  {
+    type: "course",
+    title: "Certified Data Science",
     description: "Comprehensive data science training. Learn Python, Machine Learning, AI, SQL, Power BI, and Tableau.",
     link: "/courses/data-science",
+    keywords: ["data science", "python", "machine learning", "ai", "sql", "power bi", "tableau", "analytics", "data analysis", "pandas", "numpy"]
+  },
+  {
+    type: "course",
+    title: "Certified Data Science with AI",
+    description: "Comprehensive data science training. Learn Python, Machine Learning, AI, SQL, Power BI, and Tableau.",
+    link: "/courses/data-science-ai",
     keywords: ["data science", "python", "machine learning", "ai", "sql", "power bi", "tableau", "analytics", "data analysis", "pandas", "numpy"]
   },
   {
@@ -104,6 +118,20 @@ export const searchData = [
     title: "Microsoft Azure Cloud",
     description: "Master Microsoft Azure cloud platform including compute, storage, networking, and DevOps",
     link: "/courses/azure",
+    keywords: ["azure", "microsoft", "cloud", "devops", "virtual machines", "app services"]
+  },
+  {
+    type: "course",
+    title: "Microsoft Azure Cloud",
+    description: "Master Microsoft Azure cloud platform including compute, storage, networking, and DevOps",
+    link: "/courses/azure-bricks",
+    keywords: ["azure", "microsoft", "cloud", "devops", "virtual machines", "app services"]
+  },
+    {
+    type: "course",
+    title: "Microsoft Azure Cloud",
+    description: "Master Microsoft Azure cloud platform including compute, storage, networking, and DevOps",
+    link: "/courses/azure-devOps",
     keywords: ["azure", "microsoft", "cloud", "devops", "virtual machines", "app services"]
   },
   {
@@ -311,6 +339,13 @@ export const searchData = [
     description: "Get in touch with us for course inquiries and enrollment",
     link: "/contact",
     keywords: ["contact", "email", "phone", "address", "location", "vijayawada"]
+  },
+  {
+    type: "page",
+    title: "CRT Program",
+    description: "Get in touch with us for course inquiries and enrollment",
+    link: "/crt",
+    keywords: ["college", "campus", "Recruitment", "training", "placement", "Aptitude","Communication","Technical Skills"]
   },
   {
     type: "page",

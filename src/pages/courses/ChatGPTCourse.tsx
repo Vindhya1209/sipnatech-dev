@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
 import heroImage from "@/assets/course-chatgpt-hero.jpg";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const ChatGPTCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -70,7 +70,8 @@ const ChatGPTCourse = () => {
       </Helmet>
 
       <div className="min-h-screen bg-background">
-        <Navbar />
+         <Navbar />
+        <CourseNavigation courseName="ChatGPT Mastery " />
         <WhatsAppButton />
 
         <section className="pt-24 pb-12 bg-muted">
@@ -79,7 +80,7 @@ const ChatGPTCourse = () => {
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
                   <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                    ChatGPT Mastery Course
+                    ChatGPT Mastery 
                   </h1>
                   <p className="text-xl text-muted-foreground mb-8">
                     Master ChatGPT for AI-powered automation, application development, and business transformation
@@ -169,7 +170,6 @@ const ChatGPTCourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="ChatGPT Mastery Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>

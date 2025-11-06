@@ -7,7 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const BusinessIntelligenceCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -57,14 +57,15 @@ const BusinessIntelligenceCourse = () => {
       </Helmet>
 
       <div className="min-h-screen bg-background">
-        <Navbar />
-        <WhatsAppButton />
+         <Navbar />
+        <CourseNavigation courseName="Business Intelligence Course" />
+        {/* <WhatsAppButton /> */}
 
         {/* Hero Section */}
-        <section className="pt-24 pb-12 bg-muted">
+        <section className="pt-12 pb-12 bg-muted">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+              <h1 className="text-4xl md:text-4xl font-bold mb-6 text-foreground">
                 Business Intelligence Course
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
@@ -146,7 +147,6 @@ const BusinessIntelligenceCourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="Business Intelligence Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>

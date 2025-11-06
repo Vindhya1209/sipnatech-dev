@@ -6,10 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, Clock, Award, Users } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
 import { useState } from "react";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const SalesforceCourse = () => {
   const [enrollOpen, setEnrollOpen] = useState(false);
-  const coursePrice = "₹38,000";
 
   return (
     <>
@@ -20,11 +19,11 @@ const SalesforceCourse = () => {
       
       <div className="min-h-screen bg-gradient-to-b from-background to-secondary/10">
         <Navbar />
-        
+        <CourseNavigation courseName="Salesforce Administrator & Developer " />
         <main className="container mx-auto px-4 py-24">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12 animate-fade-in">
-              <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
                 Salesforce Administrator & Developer
               </h1>
               <p className="text-xl text-muted-foreground mb-6">
@@ -45,7 +44,7 @@ const SalesforceCourse = () => {
                 </div>
               </div>
               <Button size="lg" onClick={() => setEnrollOpen(true)} className="hover-scale">
-                Enroll Now - {coursePrice}
+                Enroll Now 
               </Button>
             </div>
 
@@ -161,7 +160,6 @@ const SalesforceCourse = () => {
         open={enrollOpen}
         onOpenChange={setEnrollOpen}
         courseName="Salesforce Administrator & Developer"
-        coursePrice={coursePrice}
       />
     </>
   );

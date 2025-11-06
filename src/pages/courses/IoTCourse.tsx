@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
 import heroImage from "@/assets/course-iot-hero.jpg";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const IoTCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -67,6 +67,7 @@ const IoTCourse = () => {
 
       <div className="min-h-screen bg-background">
         <Navbar />
+        <CourseNavigation courseName="IOT Course" />
         <WhatsAppButton />
 
         <section className="pt-24 pb-12 bg-muted">
@@ -74,8 +75,8 @@ const IoTCourse = () => {
             <div className="max-w-6xl mx-auto">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                    IoT Course - Complete Hands-On Training
+                  <h1 className="text-4xl md:text-4xl font-bold mb-6 text-foreground">
+                    IoT Course
                   </h1>
                   <p className="text-xl text-muted-foreground mb-8">
                     Learn IoT from basics to advanced with ESP8266/ESP32, sensors, cloud platforms like ThingSpeak & Blynk, and real-world projects
@@ -162,7 +163,6 @@ const IoTCourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="IoT Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>

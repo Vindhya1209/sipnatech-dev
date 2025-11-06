@@ -22,7 +22,8 @@ import MLPythonCourse from "./pages/courses/MLPythonCourse";
 import AdvancedPythonCourse from "./pages/courses/AdvancedPythonCourse";
 import BusinessAnalyticsCourse from "./pages/courses/BusinessAnalyticsCourse";
 import ProjectManagementCourse from "./pages/courses/ProjectManagementCourse";
-import AzureCourse from "./pages/courses/AzureCourse";
+import AzureDataEngineerCourse from "./pages/courses/AzureDataEngineerCourse";
+//import AzureDevops from "./pages/courses/a"
 import FullStackCourse from "./pages/courses/FullStackCourse";
 import TestingCourse from "./pages/courses/TestingCourse";
 import SalesforceCourse from "./pages/courses/SalesforceCourse";
@@ -50,6 +51,11 @@ import JavaProgrammingCourse from "./pages/courses/JavaProgrammingCourse";
 import NotFound from "./pages/NotFound";
 import Projects from "./pages/Projects";
 import Workshop from "./pages/Workshop";
+import AzureDataBricksCourse from "./pages/courses/AzureDataBricksCourse";
+import AzureDevOpsCourse from "./pages/courses/AzureDevOpsCourse";
+import DataScienceWithAI from "./pages/courses/DataScienceWithAI";
+import AwsDevOpsOpenAI  from "./pages/courses/AwsDevOpsOpenAI "
+import CRTProgram from "./pages/CRTProgram";
 
 const queryClient = new QueryClient();
 
@@ -63,6 +69,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact" element={<Contact />} />
+           <Route path="/crt" element={<CRTProgram />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/workshop" element={<Workshop />} />
@@ -71,8 +78,10 @@ const App = () => (
           <Route path="/ibm-certification" element={<IBMCertification />} />
           <Route path="/microsoft-certification" element={<MicrosoftCertification />} />
           <Route path="/courses/data-science" element={<DataScienceCourse />} />
+          <Route path="/courses/data-science-ai" element={<DataScienceWithAI />} />
           <Route path="/courses/ai-ml" element={<AiMlCourse />} />
           <Route path="/courses/aws" element={<AwsCourse />} />
+          <Route path="/courses/aws-devOps" element={<AwsDevOpsOpenAI />} />
           <Route path="/courses/digital-marketing" element={<DigitalMarketingCourse />} />
           <Route path="/courses/tableau" element={<TableauCourse />} />
           <Route path="/courses/power-bi" element={<PowerBICourse />} />
@@ -81,14 +90,16 @@ const App = () => (
           <Route path="/courses/advanced-python" element={<AdvancedPythonCourse />} />
           <Route path="/courses/business-analytics" element={<BusinessAnalyticsCourse />} />
           <Route path="/courses/project-management" element={<ProjectManagementCourse />} />
-          <Route path="/courses/azure" element={<AzureCourse />} />
+          <Route path="/courses/azure" element={<AzureDataEngineerCourse />} />
+          <Route path="/courses/azure-bricks" element={<AzureDataBricksCourse />} />
+          <Route path="/courses/azure-devOps" element={<AzureDevOpsCourse />} />
           <Route path="/courses/full-stack" element={<FullStackCourse />} />
           <Route path="/courses/testing" element={<TestingCourse />} />
           <Route path="/courses/salesforce" element={<SalesforceCourse />} />
           <Route path="/courses/cyber-security" element={<CyberSecurityCourse />} />
           <Route path="/courses/cpc-medical-coding" element={<CPCMedicalCodingCourse />} />
           <Route path="/courses/sas-clinical" element={<SASClinicalCourse />} />
-          <Route path="/courses/ai" element={<AICourse />} />
+          {/* <Route path="/courses/ai" element={<AICourse />} /> */}
           <Route path="/courses/gen-ai" element={<GenAICourse />} />
           <Route path="/courses/prompt-engineering" element={<PromptEngineeringCourse />} />
           <Route path="/courses/chatgpt" element={<ChatGPTCourse />} />

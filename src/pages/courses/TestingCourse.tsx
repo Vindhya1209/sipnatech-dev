@@ -6,10 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, Clock, Award, Users } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
 import { useState } from "react";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const TestingCourse = () => {
   const [enrollOpen, setEnrollOpen] = useState(false);
-  const coursePrice = "₹30,000";
 
   return (
     <>
@@ -20,12 +19,12 @@ const TestingCourse = () => {
       
       <div className="min-h-screen bg-gradient-to-b from-background to-secondary/10">
         <Navbar />
-        
+        <CourseNavigation courseName=" Testing – Manual/Automation" />
         <main className="container mx-auto px-4 py-24">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12 animate-fade-in">
-              <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                Software Testing Automation
+              <h1 className="text-4xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+                Software Testing AutomationTesting – Manual/Automation
               </h1>
               <p className="text-xl text-muted-foreground mb-6">
                 Master manual and automated testing with Selenium and QA best practices
@@ -45,7 +44,7 @@ const TestingCourse = () => {
                 </div>
               </div>
               <Button size="lg" onClick={() => setEnrollOpen(true)} className="hover-scale">
-                Enroll Now - {coursePrice}
+                Enroll Now 
               </Button>
             </div>
 
@@ -157,7 +156,6 @@ const TestingCourse = () => {
         open={enrollOpen}
         onOpenChange={setEnrollOpen}
         courseName="Software Testing Automation"
-        coursePrice={coursePrice}
       />
     </>
   );

@@ -3,21 +3,21 @@ import { Badge } from "@/components/ui/badge";
 import { BookOpen, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import courseAiMl from "@/assets/course-ai-ml.jpg";
-import courseAws from "@/assets/course-aws.jpg";
-import courseDataScience from "@/assets/course-data-science.jpg";
+import courseAws from "@/assets/master-in-data-analytics.png";
+import courseDataScience from "@/assets/datascience-ai.png";
 import courseDigitalMarketing from "@/assets/course-digital-marketing.jpg";
-
+import chatgpt from "@/assets/chatgpt.webp"
 const PopularCourses = () => {
   const courses = [
     {
       image: courseDataScience,
-      title: "Data Science with AI",
+      title: "AI with Data Science",
       description: "The Certified Data Scientist with AI program goes beyond traditional data science by immersing you in advanced AI techniques.",
       price: "₹39,999",
       originalPrice: "₹49,999",
       lessons: 10,
       students: 527,
-      link: "/courses/data-science",
+      link: "/courses/data-science-ai",
     },
     {
       image: courseAiMl,
@@ -30,7 +30,7 @@ const PopularCourses = () => {
       link: "/courses/prompt-engineering",
     },
     {
-      image: courseDigitalMarketing,
+      image: chatgpt,
       title: "ChatGPT Mastery",
       description: "Comprehensive course on leveraging ChatGPT for business automation, content creation, and productivity enhancement.",
       price: "₹9,999",
@@ -77,7 +77,7 @@ const PopularCourses = () => {
                     <img 
                       src={course.image}
                       alt={course.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      className="w-full h-full  group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>
                 </CardHeader>

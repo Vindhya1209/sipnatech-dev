@@ -79,7 +79,7 @@ const CPCMedicalCodingCourse = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-20">
+        <section className="bg-muted py-6">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
@@ -185,7 +185,7 @@ const CPCMedicalCodingCourse = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-primary/5">
+        <section className="py-16 bg-muted">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl font-bold mb-4">
@@ -211,7 +211,6 @@ const CPCMedicalCodingCourse = () => {
         open={isEnrollOpen} 
         onOpenChange={setIsEnrollOpen}
         courseName="CPC Medical Coding Certification"
-        coursePrice="₹45,000"
       />
     </div>
   );

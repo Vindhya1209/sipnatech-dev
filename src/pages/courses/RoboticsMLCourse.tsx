@@ -7,7 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const RoboticsMLCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -57,14 +57,15 @@ const RoboticsMLCourse = () => {
       </Helmet>
 
       <div className="min-h-screen bg-background">
-        <Navbar />
+         <Navbar />
+        <CourseNavigation courseName="Robotics with ML " />
         <WhatsAppButton />
 
         <section className="pt-24 pb-12 bg-muted">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Robotics with ML Course
+              <h1 className="text-4xl md:text-4xl font-bold mb-6 text-foreground">
+                Robotics with ML 
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
                 Master robotics and machine learning to build intelligent autonomous systems
@@ -142,7 +143,6 @@ const RoboticsMLCourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="Robotics with ML Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>

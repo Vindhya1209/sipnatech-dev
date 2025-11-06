@@ -8,6 +8,7 @@ import { CheckCircle2, Clock, Users, Award, BookOpen } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
 import { Helmet } from "react-helmet";
 
+
 const AdvancedPythonCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
   const courseHighlights = [
@@ -48,6 +49,7 @@ const AdvancedPythonCourse = () => {
 
   return (
     <>
+
       <Helmet>
         <title>Advanced Python Course in Vijayawada | Expert Training - Sipnatech</title>
         <meta name="description" content="Master advanced Python concepts at Sipnatech Vijayawada. Learn design patterns, async programming, and build scalable applications with expert guidance." />
@@ -59,7 +61,7 @@ const AdvancedPythonCourse = () => {
         
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16">
+          <section className="bg-muted py-16">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
                 <h1 className="text-4xl md:text-5xl font-bold mb-4">
@@ -159,7 +161,7 @@ const AdvancedPythonCourse = () => {
           open={enrollmentOpen}
           onOpenChange={setEnrollmentOpen}
           courseName="Advanced Python"
-          coursePrice="₹40,000"
+          
         />
       </div>
     </>

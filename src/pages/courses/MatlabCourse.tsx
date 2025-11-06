@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
 import heroImage from "@/assets/course-matlab-hero.jpg";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const MatlabCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -70,7 +70,8 @@ const MatlabCourse = () => {
       </Helmet>
 
       <div className="min-h-screen bg-background">
-        <Navbar />
+         <Navbar />
+        <CourseNavigation courseName="MATLAB Course" />
         <WhatsAppButton />
 
         <section className="pt-24 pb-12 bg-muted">
@@ -79,7 +80,7 @@ const MatlabCourse = () => {
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
                   <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                    Online Course on MATLAB and Simulink
+                   MATLAB Course
                   </h1>
                   <p className="text-xl text-muted-foreground mb-8">
                     Master MATLAB programming, Simulink modeling, data visualization, and application development with hands-on projects
@@ -166,7 +167,6 @@ const MatlabCourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="MATLAB Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>

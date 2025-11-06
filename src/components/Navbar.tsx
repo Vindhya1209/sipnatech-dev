@@ -78,9 +78,9 @@ const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem asChild>
-                  <Link to="/ibm-certification" className="cursor-pointer">
+                  {/* <Link to="/ibm-certification" className="cursor-pointer">
                     IBM Certification
-                  </Link>
+                  </Link> */}
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link to="/microsoft-certification" className="cursor-pointer">
@@ -95,6 +95,9 @@ const Navbar = () => {
             {/* <Button variant="outline" size="sm" asChild>
               <Link to="/contact">Login/Register</Link>
             </Button> */}
+            <Link to="/crt" className="text-foreground hover:text-primary transition-colors font-medium">
+              CRT Program
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -140,9 +143,9 @@ const Navbar = () => {
               <div className="py-2">
                 <div className="text-foreground font-medium mb-2">Certifications</div>
                 <div className="pl-4 flex flex-col gap-2">
-                  <Link to="/ibm-certification" className="text-foreground hover:text-primary transition-colors">
+                  {/* <Link to="/ibm-certification" className="text-foreground hover:text-primary transition-colors">
                     IBM Certification
-                  </Link>
+                  </Link> */}
                   <Link to="/microsoft-certification" className="text-foreground hover:text-primary transition-colors">
                     Microsoft Certification
                   </Link>
@@ -154,6 +157,9 @@ const Navbar = () => {
               {/* <Button variant="outline" className="w-full" asChild>
                 <Link to="/contact">Login/Register</Link>
               </Button> */}
+              <Link to="/crt" className="text-foreground hover:text-primary transition-colors font-medium">
+              CRT Program
+            </Link>
             </div>
           </div>
         )}

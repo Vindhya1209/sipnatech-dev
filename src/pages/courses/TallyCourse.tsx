@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
 import heroImage from "@/assets/course-tally-hero.jpg";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const TallyCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -59,6 +59,7 @@ const TallyCourse = () => {
 
       <div className="min-h-screen bg-background">
         <Navbar />
+        <CourseNavigation courseName=" Tally ERP" />
         <WhatsAppButton />
 
         <section className="pt-24 pb-12 bg-muted">
@@ -67,7 +68,7 @@ const TallyCourse = () => {
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
                   <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                    Tally ERP Course
+                    Tally ERP 
                   </h1>
                   <p className="text-xl text-muted-foreground mb-8">
                     Master Tally ERP 9 and Tally Prime for accounting, GST, inventory management, and financial reporting
@@ -154,7 +155,6 @@ const TallyCourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="Tally Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>

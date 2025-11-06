@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
 import heroImage from "@/assets/course-pcb-hero.jpg";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const PCBDesignCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -58,7 +58,8 @@ const PCBDesignCourse = () => {
       </Helmet>
 
       <div className="min-h-screen bg-background">
-        <Navbar />
+         <Navbar />
+        <CourseNavigation courseName="PCB Designing Course" />
         <WhatsAppButton />
 
         <section className="pt-24 pb-12 bg-muted">
@@ -154,7 +155,6 @@ const PCBDesignCourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="PCB Designing Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>

@@ -60,14 +60,14 @@ const DigitalMarketingCourse = () => {
       
       <main>
         {/* Hero Section */}
-        <section className="relative py-16 lg:py-24 bg-gradient-to-br from-primary/5 via-background to-background">
+        <section className="relative py-3  bg-muted">
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
                 <div className="inline-block px-4 py-2 bg-primary/10 rounded-full mb-4">
                   <span className="text-primary font-semibold">Professional Certification</span>
                 </div>
-                <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-6">
+                <h1 className="text-4xl lg:text-4xl font-bold text-foreground mb-6">
                   Digital Marketing With AI Tools
                 </h1>
                 <p className="text-lg text-muted-foreground mb-8">
@@ -112,7 +112,7 @@ const DigitalMarketingCourse = () => {
         </section>
 
         {/* Course Highlights */}
-        <section className="py-16 lg:py-24 bg-background">
+        <section className="py-3 lg:py-6 bg-background">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -144,7 +144,7 @@ const DigitalMarketingCourse = () => {
         </section>
 
         {/* Curriculum */}
-        <section className="py-16 lg:py-24 bg-muted/30">
+        <section className="py-16  bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -232,7 +232,7 @@ const DigitalMarketingCourse = () => {
         </section>
 
         {/* Learning Outcomes */}
-        <section className="py-16 lg:py-24 bg-muted/30">
+        <section className="lg:py-1 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-8 text-center">
@@ -283,7 +283,6 @@ const DigitalMarketingCourse = () => {
         open={enrollDialogOpen} 
         onOpenChange={setEnrollDialogOpen}
         courseName="Digital Marketing With AI Tools"
-        coursePrice="₹14,999"
       />
     </>
   );

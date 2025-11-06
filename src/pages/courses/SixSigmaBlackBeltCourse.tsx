@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, Clock, Users, Award, BookOpen, TrendingUp, Target } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const SixSigmaBlackBeltCourse = () => {
   const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
 
@@ -149,17 +149,17 @@ const SixSigmaBlackBeltCourse = () => {
       </Helmet>
 
       <Navbar />
-
+<CourseNavigation courseName="  Lean Six Sigma Black Belt  " />
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16">
+        <section className="bg-muted py-6">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <div className="flex items-center gap-2 mb-4">
                 <Award className="h-8 w-8 text-primary" />
                 <span className="text-sm font-semibold text-primary">Advanced Quality Leadership</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">
+              <h1 className="text-4xl md:text-4xl font-bold mb-4">
                 Lean Six Sigma Black Belt Certification
               </h1>
               <p className="text-xl text-muted-foreground mb-6">
@@ -180,7 +180,7 @@ const SixSigmaBlackBeltCourse = () => {
                 </div>
               </div>
               <Button size="lg" onClick={() => setIsEnrollmentOpen(true)}>
-                Enroll Now - ₹34,999
+                Enroll Now
               </Button>
             </div>
           </div>
@@ -324,7 +324,7 @@ const SixSigmaBlackBeltCourse = () => {
                   variant="secondary"
                   onClick={() => setIsEnrollmentOpen(true)}
                 >
-                  Enroll Now - ₹34,999
+                  Enroll Now 
                 </Button>
               </CardContent>
             </Card>
@@ -337,7 +337,6 @@ const SixSigmaBlackBeltCourse = () => {
         open={isEnrollmentOpen} 
         onOpenChange={setIsEnrollmentOpen}
         courseName="Lean Six Sigma Black Belt"
-        coursePrice="₹34,999"
       />
     </div>
   );

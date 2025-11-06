@@ -109,9 +109,9 @@ const Services = () => {
                       className="max-w-6xl mx-auto animate-fade-in hover-scale"
                       style={{ animationDelay: `${index * 0.1}s` }}
                     >
-                      <Card className="overflow-hidden transition-all duration-300 hover:shadow-2xl border-2 hover:border-primary/20"
+                      <Card className="overflow-hidden  transition-all duration-300 hover:shadow-2xl border-2 hover:border-primary/20"
                       >
-                        <CardHeader className="bg-primary/5">
+                        <CardHeader className="bg-muted">
                           <div className="flex items-start gap-4">
                             <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0 transition-all duration-300 hover:scale-110 hover:bg-primary/20">
                               <IconComponent className="w-6 h-6 text-primary transition-transform duration-300 hover:rotate-12" />

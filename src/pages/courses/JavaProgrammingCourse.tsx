@@ -7,10 +7,12 @@ import EnrollmentDialog from "@/components/EnrollmentDialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle, Clock, Users, Award, BookOpen, Target } from "lucide-react";
+import courseJava from "@/assets/java.webp"; // ✅ example image path
 
 const JavaProgrammingCourse = () => {
   const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
 
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
   const courseHighlights = [
     "Complete Java programming from fundamentals to advanced",
     "Object-oriented programming mastery",
@@ -171,42 +173,73 @@ const JavaProgrammingCourse = () => {
         <CourseNavigation courseName="Java Programming" />
 
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-primary/5 to-background py-20">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                Complete Java Programming Mastery
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                Master Java from fundamentals to full-stack web development and build enterprise-grade applications
-              </p>
-              <div className="flex flex-wrap justify-center gap-6 mb-8">
-                <div className="flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-primary" />
-                  <span className="text-foreground">5 Months (75 Hours)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-primary" />
-                  <span className="text-foreground">650+ Students Enrolled</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Award className="h-5 w-5 text-primary" />
-                  <span className="text-foreground">Certificate Included</span>
-                </div>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" onClick={() => setIsEnrollmentOpen(true)} className="text-lg px-8">
-                  Enroll Now - ₹29,999
-                </Button>
-                <Button size="lg" variant="outline" asChild className="text-lg px-8">
-                  <a href="https://wa.me/919676001621" target="_blank" rel="noopener noreferrer">
-                    Chat with Us
-                  </a>
-                </Button>
-              </div>
-            </div>
+        {/* Hero Section */}
+<section className="relative py-16 lg:py-24 bg-muted">
+  <div className="container mx-auto px-4">
+    <div className="grid lg:grid-cols-2 gap-12 items-center">
+      {/* Left Column (Text Content) */}
+      <div>
+        <div className="inline-block px-4 py-2 bg-primary/10 rounded-full mb-4">
+          <span className="text-primary font-semibold">Professional Certification</span>
+        </div>
+
+        <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+          Complete Java Programming Mastery
+        </h1>
+
+        <p className="text-lg text-muted-foreground mb-8">
+          Master Java from fundamentals to full-stack web development and build enterprise-grade applications.
+        </p>
+
+        <div className="flex flex-wrap gap-6 mb-8">
+          <div className="flex items-center gap-2">
+            <Users className="h-5 w-5 text-primary" />
+            <span className="text-foreground">650+ Students Enrolled</span>
           </div>
-        </section>
+          <div className="flex items-center gap-2">
+            <Award className="h-5 w-5 text-primary" />
+            <span className="text-foreground">Certificate Included</span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <Button
+            size="lg"
+            onClick={() => setIsEnrollmentOpen(true)}
+            className="text-lg px-8"
+          >
+            Enroll Now
+          </Button>
+
+          <Button
+            size="lg"
+            className="text-lg px-8"
+            onClick={() => {
+              const link = document.createElement("a");
+              link.href = "/java.doc";
+              link.download = "SipnaTech-Java-Curriculum.doc";
+              link.click();
+            }}
+          >
+            Download Curriculum
+          </Button>
+        </div>
+      </div>
+
+      {/* Right Column (Image) */}
+      <div className="relative">
+        <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
+          <img
+            src={courseJava}
+            alt="Java Programming Course"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
         {/* Course Highlights */}
         <section className="py-16 bg-muted/30">
@@ -257,27 +290,33 @@ const JavaProgrammingCourse = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-primary/5">
+        <section className="py-16 bg-muted">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-6 text-foreground">Ready to Become a Java Developer?</h2>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
               Join 650+ students mastering Java and launch your career in software development
             </p>
             <Button size="lg" onClick={() => setIsEnrollmentOpen(true)} className="text-lg px-8">
-              Enroll Now - ₹29,999
+              Enroll Now 
             </Button>
           </div>
         </section>
 
-        <Footer />
+        
       </div>
 
       <EnrollmentDialog
         open={isEnrollmentOpen}
         onOpenChange={setIsEnrollmentOpen}
         courseName="Java Programming"
-        coursePrice="₹29,999"
       />
+      <EnrollmentDialog
+        open={downloadDialogOpen}
+        onOpenChange={setDownloadDialogOpen}
+        courseName="Certified Data Science"
+        isDownloadMode={true} // ✅ this enables automatic PDF download
+      />
+    <Footer />
     </>
   );
 };

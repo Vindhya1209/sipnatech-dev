@@ -1,17 +1,30 @@
+import adobeLogo from "../assets/adobe-1.png";
+import appleLogo from "../assets/apple-1.png";
+import autodeskLogo from "../assets/autodesk-logo-rgb-black-gray-1.png";
+import csbLogo from "../assets/CSB-logo-1.png";
+import ecCouncilLogo from "../assets/ec-council-logo-1.png";
+import ibmLogo from "../assets/ibm-lg1-1.png";
+import ic3Logo from "../assets/ic3-logo-smaller-1.png";
+import intuitLogo from "../assets/intuit-logo-2203-1.png";
+import itsLogo from "../assets/ITS-Logo-Wide-1.png";
+import microsoftLogo from "../assets/microsoft-logo-1.png";
+import pmiLogo from "../assets/pmi_logo-1.png";
+import swiftLogo from "../assets/Swift_logo_Apple-1.png";
+
 const Accreditations = () => {
   const accreditations = [
-    { name: "Adobe", logo: "https://sipnatech.com/wp-content/uploads/2024/09/adobe-1.png" },
-    { name: "Apple", logo: "https://sipnatech.com/wp-content/uploads/2024/09/apple-1.png" },
-    { name: "Autodesk", logo: "https://sipnatech.com/wp-content/uploads/2024/09/autodesk-logo-rgb-black-gray-1.png" },
-    { name: "CSB", logo: "https://sipnatech.com/wp-content/uploads/2024/09/CSB-logo-1.png" },
-    { name: "EC Council", logo: "https://sipnatech.com/wp-content/uploads/2024/09/ec-council-logo-1.png" },
-    { name: "IBM", logo: "https://sipnatech.com/wp-content/uploads/2024/09/ibm-lg1-1.png" },
-    { name: "IC3", logo: "https://sipnatech.com/wp-content/uploads/2024/09/ic3-logo-smaller-1.png" },
-    { name: "Intuit", logo: "https://sipnatech.com/wp-content/uploads/2024/09/intuit-logo-2203-1.png" },
-    { name: "ITS", logo: "https://sipnatech.com/wp-content/uploads/2024/09/ITS-Logo-Wide-1.png" },
-    { name: "Microsoft", logo: "https://sipnatech.com/wp-content/uploads/2024/09/microsoft-logo-1.png" },
-    { name: "PMI", logo: "https://sipnatech.com/wp-content/uploads/2024/09/pmi_logo-1.png" },
-    { name: "Swift", logo: "https://sipnatech.com/wp-content/uploads/2024/09/Swift_logo_Apple-1.png" },
+    { name: "Adobe", logo: adobeLogo},
+    { name: "Apple", logo: appleLogo },
+    { name: "Autodesk", logo: autodeskLogo },
+    { name: "CSB", logo: csbLogo },
+    { name: "EC Council", logo: ecCouncilLogo },
+    { name: "IBM", logo: ibmLogo },
+    { name: "IC3", logo: ic3Logo },
+    { name: "Intuit", logo: intuitLogo },
+    { name: "ITS", logo: itsLogo },
+    { name: "Microsoft", logo: microsoftLogo },
+    { name: "PMI", logo: pmiLogo },
+    { name: "Swift", logo: swiftLogo },
   ];
 
   return (

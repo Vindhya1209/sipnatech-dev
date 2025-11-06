@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
 import heroImage from "@/assets/course-prompt-hero.jpg";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const PromptEngineeringCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -71,6 +71,7 @@ const PromptEngineeringCourse = () => {
 
       <div className="min-h-screen bg-background">
         <Navbar />
+        <CourseNavigation courseName="Prompt Engineering Course" />
         <WhatsAppButton />
 
         <section className="pt-24 pb-12 bg-muted">
@@ -78,7 +79,7 @@ const PromptEngineeringCourse = () => {
             <div className="max-w-6xl mx-auto">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+                  <h1 className="text-4xl md:text-4xl font-bold mb-6 text-foreground">
                     Prompt Engineering Course
                   </h1>
                   <p className="text-xl text-muted-foreground mb-8">
@@ -169,7 +170,6 @@ const PromptEngineeringCourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="Prompt Engineering Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>

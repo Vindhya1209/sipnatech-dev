@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, Clock, Award, Users } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
 import { useState } from "react";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const CyberSecurityCourse = () => {
   const [enrollOpen, setEnrollOpen] = useState(false);
   const coursePrice = "₹42,000";
@@ -19,7 +19,8 @@ const CyberSecurityCourse = () => {
       </Helmet>
       
       <div className="min-h-screen bg-gradient-to-b from-background to-secondary/10">
-        <Navbar />
+         <Navbar />
+        <CourseNavigation courseName="Cyber Security & Ethical Hacking " />
         
         <main className="container mx-auto px-4 py-24">
           <div className="max-w-4xl mx-auto">
@@ -45,7 +46,7 @@ const CyberSecurityCourse = () => {
                 </div>
               </div>
               <Button size="lg" onClick={() => setEnrollOpen(true)} className="hover-scale">
-                Enroll Now - {coursePrice}
+                Enroll Now 
               </Button>
             </div>
 
@@ -161,7 +162,6 @@ const CyberSecurityCourse = () => {
         open={enrollOpen}
         onOpenChange={setEnrollOpen}
         courseName="Cyber Security & Ethical Hacking"
-        coursePrice={coursePrice}
       />
     </>
   );

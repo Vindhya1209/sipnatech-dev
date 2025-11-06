@@ -145,7 +145,7 @@ const CppProgrammingCourse = () => {
         <CourseNavigation courseName="C++ Programming" />
 
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-primary/5 to-background py-20">
+        <section className="bg-muted">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
@@ -170,10 +170,10 @@ const CppProgrammingCourse = () => {
               </div>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" onClick={() => setIsEnrollmentOpen(true)} className="text-lg px-8">
-                  Enroll Now - ₹17,999
+                  Enroll Now 
                 </Button>
                 <Button size="lg" variant="outline" asChild className="text-lg px-8">
-                  <a href="https://wa.me/919676001621" target="_blank" rel="noopener noreferrer">
+                  <a href="https://wa.me/919121114555" target="_blank" rel="noopener noreferrer">
                     Chat with Us
                   </a>
                 </Button>
@@ -231,14 +231,14 @@ const CppProgrammingCourse = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-primary/5">
+        <section className="py-16 bg-muted">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-6 text-foreground">Ready to Master Object-Oriented Programming?</h2>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
               Join hundreds of students mastering C++ and build high-performance applications with confidence
             </p>
             <Button size="lg" onClick={() => setIsEnrollmentOpen(true)} className="text-lg px-8">
-              Enroll Now - ₹17,999
+              Enroll Now 
             </Button>
           </div>
         </section>
@@ -250,7 +250,6 @@ const CppProgrammingCourse = () => {
         open={isEnrollmentOpen}
         onOpenChange={setIsEnrollmentOpen}
         courseName="C++ Programming"
-        coursePrice="₹17,999"
       />
     </>
   );

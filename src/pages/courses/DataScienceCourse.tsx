@@ -8,11 +8,16 @@ import Footer from "@/components/Footer";
 import CourseNavigation from "@/components/CourseNavigation";
 import PopularCourses from "@/components/PopularCourses";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
-import courseDataScience from "@/assets/course-data-science.jpg";
+import courseDataScience from "@/assets/datasciene.latest.jpg";
 import { Helmet } from "react-helmet";
+import CourseQueryPopup from "@/components/CourseQueryPopup"; // ✅ your existing popup component
 
 const DataScienceCourse = () => {
   const [enrollDialogOpen, setEnrollDialogOpen] = useState(false);
+  const [showQueryPopup, setShowQueryPopup] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+
+
   const highlights = [
     {
       title: "Python Foundation",
@@ -56,7 +61,7 @@ const DataScienceCourse = () => {
       </Helmet>
 
       <Navbar />
-      <CourseNavigation courseName="Certified Data Science with AI" />
+      <CourseNavigation courseName="Certified Data Science" />
       
       <main>
         {/* Hero Section */}
@@ -67,8 +72,8 @@ const DataScienceCourse = () => {
                 <div className="inline-block px-4 py-2 bg-primary/10 rounded-full mb-4">
                   <span className="text-primary font-semibold">Professional Certification</span>
                 </div>
-                <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-6">
-                  Certified Data Science with AI
+                <h1 className="text-4xl lg:text-4xl font-bold text-foreground mb-6">
+                  Certified Data Science
                 </h1>
                 <p className="text-lg text-muted-foreground mb-8">
                   Comprehensive foundation in data science, equipping you with essential skills to analyze and interpret complex data. Perfect for diving into data analytics, predictive modeling, and machine learning.
@@ -77,12 +82,12 @@ const DataScienceCourse = () => {
                 <div className="flex flex-wrap gap-6 mb-8">
                   <div className="flex items-center gap-2">
                     <Clock className="w-5 h-5 text-primary" />
-                    <span className="text-foreground">15 Weeks</span>
+                    <span className="text-foreground">120 Hours</span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  {/* <div className="flex items-center gap-2">
                     <BookOpen className="w-5 h-5 text-primary" />
                     <span className="text-foreground">32 Lessons</span>
-                  </div>
+                  </div> */}
                   <div className="flex items-center gap-2">
                     <Users className="w-5 h-5 text-primary" />
                     <span className="text-foreground">527 Students</span>
@@ -93,9 +98,38 @@ const DataScienceCourse = () => {
                   </div>
                 </div>
 
-                <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
-                  Enroll Now
-                </Button>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button
+                    size="lg"
+                    className="text-lg px-8"
+                    onClick={() => setEnrollDialogOpen(true)}
+                  >
+                    Enroll Now
+                  </Button>
+
+                  {/* <Button
+                    size="lg"
+                    // variant="outline"
+                    className="text-lg px-8"
+                    onClick={() => setDownloadDialogOpen(true)}
+                  >
+                    Download Curriculum
+                  </Button> */}
+                  <Button
+                    size="lg"
+                    className="text-lg px-8"
+                    onClick={() => {
+                      const link = document.createElement("a");
+                      link.href = "/datascience-curriculum.pdf"; // ✅ Path from public folder
+                      link.download = "SipnaTech-DataScience-Curriculum.pdf"; // optional custom name
+                      link.click();
+                    }}
+                  >
+                    Download Curriculum
+                  </Button>
+
+                </div>
+
               </div>
 
               <div className="relative">
@@ -273,18 +307,25 @@ const DataScienceCourse = () => {
           </div>
         </section>
 
-        {/* Related Courses */}
-        <PopularCourses />
+      
+        
       </main>
 
-      <Footer />
       
-      <EnrollmentDialog 
-        open={enrollDialogOpen} 
+
+      <EnrollmentDialog
+        open={enrollDialogOpen}
         onOpenChange={setEnrollDialogOpen}
-        courseName="Certified Data Science with AI"
-        coursePrice="₹39,999"
+        courseName="Certified Data Science"
       />
+
+      <EnrollmentDialog
+        open={downloadDialogOpen}
+        onOpenChange={setDownloadDialogOpen}
+        courseName="Certified Data Science"
+        isDownloadMode={true} // ✅ this enables automatic PDF download
+      />
+    <Footer />
     </>
   );
 };

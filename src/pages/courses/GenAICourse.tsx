@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
 import heroImage from "@/assets/course-genai-hero.jpg";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const GenAICourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -83,6 +83,8 @@ const GenAICourse = () => {
 
       <div className="min-h-screen bg-background">
         <Navbar />
+        
+                <CourseNavigation courseName="GEN AI" />
         <WhatsAppButton />
 
         <section className="pt-24 pb-12 bg-muted">
@@ -90,8 +92,8 @@ const GenAICourse = () => {
             <div className="max-w-6xl mx-auto">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-                    Machine Learning, Deep Learning & Generative AI Course
+                  <h1 className="text-4xl md:text-4xl font-bold mb-6 text-foreground">
+                    Machine Learning, Deep Learning & Generative AI 
                   </h1>
                   <p className="text-xl text-muted-foreground mb-8">
                     Master ML, Deep Learning, and Generative AI - from fundamentals to LLMs, GANs, and production deployment
@@ -181,7 +183,7 @@ const GenAICourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="Generative AI Course"
-          coursePrice="Contact for pricing"
+        
         />
       </div>
     </>

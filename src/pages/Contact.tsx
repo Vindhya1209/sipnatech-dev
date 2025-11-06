@@ -36,7 +36,7 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Your static email
-  const yourEmail = "sipnatech@gmail.com";
+  const yourEmail = "info@sipnatech.com"//"sipnatech@gmail.com";
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -107,7 +107,7 @@ const Contact = () => {
     {
       icon: Clock,
       title: "Hours of Operation",
-      content: "Monday - Friday: 09.00 - 20.00\nSunday & Saturday: 10.30 - 22.30",
+      content: "Monday - Friday: 09:00 - 20:00\nSaturday: 09:00 -  14:00",
     },
   ];
 
@@ -129,7 +129,7 @@ const Contact = () => {
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12">
-            
+
             {/* Left Info */}
             <div>
               <p className="text-primary font-semibold mb-4 uppercase tracking-wide">CONTACT DETAILS</p>
@@ -149,7 +149,64 @@ const Contact = () => {
                     </div>
                   </div>
                 ))}
+
+                {/* --- Social Media Links (Aligned with Contact Info) --- */}
+                <div className="pt-1 pl-[3.5rem]"> {/* aligns perfectly with icons above */}
+                  <h3 className="font-bold text-foreground mb-3">Follow Us</h3>
+                  <div className="flex gap-3">
+                    <a
+                      href="https://www.facebook.com/sipnatech"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-9 h-9 bg-primary/10 rounded-full flex items-center justify-center transition-colors"
+                      aria-label="Visit our Facebook page"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-9 h-6" fill="red" viewBox="0 0 24 24">
+                        <path d="M22 12a10 10 0 10-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.2 3-3.2.9 0 1.8.2 1.8.2v2h-1c-1 0-1.3.6-1.3 1.2V12h2.5l-.4 3h-2.1v7A10 10 0 0022 12z" />
+                      </svg>
+                    </a>
+
+                    <a
+                      href="https://twitter.com/sipnatech"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-9 h-9 bg-primary/10  rounded-full flex items-center justify-center transition-colors"
+                      aria-label="Visit our Twitter profile"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-9 h-6" fill="red" viewBox="0 0 24 24">
+                        <path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012 7.5v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                      </svg>
+                    </a>
+
+                    <a
+                      href="https://www.linkedin.com/company/sipnatech"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-9 h-9 bg-primary/10  rounded-full flex items-center justify-center transition-colors"
+                      aria-label="Visit our LinkedIn page"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-9 h-6" fill="red" viewBox="0 0 24 24">
+                        <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+                        <circle cx="4" cy="4" r="2" />
+                      </svg>
+                    </a>
+
+                    <a
+                      href="https://www.instagram.com/sipnatech"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-9 h-9 bg-primary/10  rounded-full flex items-center justify-center transition-colors"
+                      aria-label="Visit our Instagram profile"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-9 h-6" fill="red" viewBox="0 0 24 24">
+                        <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10zm-5 3.5A4.5 4.5 0 1016.5 12 4.5 4.5 0 0012 7.5zm0 7A2.5 2.5 0 1114.5 12 2.5 2.5 0 0112 14.5zm4.8-8.3a1 1 0 11-1.3 1.5 1 1 0 011.3-1.5z" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+
               </div>
+
             </div>
 
             {/* Right Form */}
@@ -207,7 +264,7 @@ const Contact = () => {
                     <Checkbox
                       id="terms"
                       checked={formData.acceptTerms}
-                      onCheckedChange={(checked) => 
+                      onCheckedChange={(checked) =>
                         setFormData({ ...formData, acceptTerms: checked as boolean })
                       }
                     />
@@ -217,7 +274,7 @@ const Contact = () => {
                   </div>
                   {errors.acceptTerms && <p className="text-destructive text-sm">{errors.acceptTerms}</p>}
 
-                  <Button 
+                  <Button
                     type="submit"
                     size="lg"
                     className="w-full bg-primary hover:bg-primary/90"

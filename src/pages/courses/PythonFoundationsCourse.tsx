@@ -59,7 +59,7 @@ const PythonFoundationsCourse = () => {
         
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16">
+          <section className="bg-muted py-16">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
                 <h1 className="text-4xl md:text-5xl font-bold mb-4">
@@ -159,7 +159,6 @@ const PythonFoundationsCourse = () => {
           open={enrollmentOpen}
           onOpenChange={setEnrollmentOpen}
           courseName="Python Foundations"
-          coursePrice="₹30,000"
         />
       </div>
     </>

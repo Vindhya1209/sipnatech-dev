@@ -60,7 +60,7 @@ const AwsCourse = () => {
       
       <main>
         {/* Hero Section */}
-        <section className="relative py-16 lg:py-24 bg-gradient-to-br from-primary/5 via-background to-background">
+        <section className="relative py-8 lg:py-16 bg-muted">
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -283,7 +283,6 @@ const AwsCourse = () => {
         open={enrollDialogOpen} 
         onOpenChange={setEnrollDialogOpen}
         courseName="AWS Solution Architect"
-        coursePrice="₹14,999"
       />
     </>
   );

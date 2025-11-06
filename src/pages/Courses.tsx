@@ -14,8 +14,8 @@ const Courses = () => {
       title: "Data Science",
       courses: [
         {
-          name: "Certified Data Scientist",
-          duration: "6 months",
+          name: "Certified Data Science",
+          duration: "120 Hours",
           students: "500+",
           rating: 4.8,
           description: "Master data science fundamentals and become a certified data scientist",
@@ -27,7 +27,7 @@ const Courses = () => {
           students: "450+",
           rating: 4.9,
           description: "Advanced data science with artificial intelligence integration",
-          link: "/courses/data-science"
+          link: "/courses/data-science-ai"
         },
         {
           name: "AI & ML",
@@ -43,7 +43,7 @@ const Courses = () => {
           students: "400+",
           rating: 4.7,
           description: "Learn to analyze and visualize data effectively",
-          link: "/courses/data-science"
+          link: "/courses/data-analytics"
         }
       ]
     },
@@ -135,7 +135,7 @@ const Courses = () => {
           students: "450+",
           rating: 4.8,
           description: "Master AWS DevOps practices and tools",
-          link: "/courses/aws"
+          link: "/courses/aws-devOps"
         }
       ]
     },
@@ -143,12 +143,20 @@ const Courses = () => {
       title: "Azure Courses",
       courses: [
         {
-          name: "Microsoft Azure Fundamentals",
+          name: "Azure DataEngineer ",
           duration: "4 months",
           students: "380+",
           rating: 4.7,
           description: "Learn Azure cloud platform basics",
           link: "/courses/azure"
+        },
+         {
+          name: "Azure Data Bricks",
+          duration: "5 months",
+          students: "320+",
+          rating: 4.8,
+          description: "Master Azure DevOps and CI/CD",
+          link: "/courses/azure-bricks"
         },
         {
           name: "Azure DevOps Engineer",
@@ -156,7 +164,7 @@ const Courses = () => {
           students: "320+",
           rating: 4.8,
           description: "Master Azure DevOps and CI/CD",
-          link: "/courses/azure"
+          link: "/courses/azure-devOps"
         }
       ]
     },
@@ -184,16 +192,16 @@ const Courses = () => {
     testing: {
       title: "Testing Automation/Manual",
       courses: [
+        // {
+        //   name: "Selenium Testing",
+        //   duration: "4 months",
+        //   students: "420+",
+        //   rating: 4.7,
+        //   description: "Automated testing with Selenium",
+        //   link: "/courses/testing"
+        // },
         {
-          name: "Selenium Testing",
-          duration: "4 months",
-          students: "420+",
-          rating: 4.7,
-          description: "Automated testing with Selenium",
-          link: "/courses/testing"
-        },
-        {
-          name: "Manual Testing & QA",
+          name: "Testing – Manual/Automation",
           duration: "3 months",
           students: "380+",
           rating: 4.6,
@@ -213,14 +221,14 @@ const Courses = () => {
           description: "Become a certified Salesforce administrator",
           link: "/courses/salesforce"
         },
-        {
-          name: "Salesforce Developer",
-          duration: "6 months",
-          students: "280+",
-          rating: 4.8,
-          description: "Master Salesforce development",
-          link: "/courses/salesforce"
-        }
+        // {
+        //   name: "Salesforce Developer",
+        //   duration: "6 months",
+        //   students: "280+",
+        //   rating: 4.8,
+        //   description: "Master Salesforce development",
+        //   link: "/courses/salesforce"
+        // }
       ]
     },
     marketing: {
@@ -234,14 +242,14 @@ const Courses = () => {
           description: "Modern digital marketing strategies with AI integration",
           link: "/courses/digital-marketing"
         },
-        {
-          name: "SEO & Content Marketing",
-          duration: "3 months",
-          students: "390+",
-          rating: 4.7,
-          description: "Master SEO and content marketing strategies",
-          link: "/courses/digital-marketing"
-        }
+        // {
+        //   name: "SEO & Content Marketing",
+        //   duration: "3 months",
+        //   students: "390+",
+        //   rating: 4.7,
+        //   description: "Master SEO and content marketing strategies",
+        //   link: "/courses/digital-marketing"
+        // }
       ]
     },
     programming: {
@@ -265,7 +273,7 @@ const Courses = () => {
         },
         {
           name: "Java Programming",
-          duration: "5 months",
+         // duration: "5 months",
           students: "650+",
           rating: 4.8,
           description: "Complete Java development course",
@@ -277,21 +285,21 @@ const Courses = () => {
       title: "Cyber Security & Ethical Hacking",
       courses: [
         {
-          name: "Ethical Hacking",
+          name: "Cyber Security & Ethical Hacking",
           duration: "6 months",
           students: "520+",
           rating: 4.9,
           description: "Learn ethical hacking and penetration testing",
           link: "/courses/cyber-security"
         },
-        {
-          name: "Cyber Security Fundamentals",
-          duration: "5 months",
-          students: "480+",
-          rating: 4.8,
-          description: "Master cybersecurity principles and practices",
-          link: "/courses/cyber-security"
-        }
+        // {
+        //   name: "Cyber Security Fundamentals",
+        //   duration: "5 months",
+        //   students: "480+",
+        //   rating: 4.8,
+        //   description: "Master cybersecurity principles and practices",
+        //   link: "/courses/cyber-security"
+        // }
       ]
     },
     sixSigma: {
@@ -339,14 +347,14 @@ const Courses = () => {
     artificialIntelligence: {
       title: "Artificial Intelligence",
       courses: [
-        {
-          name: "AI",
-          duration: "6 months",
-          students: "520+",
-          rating: 4.9,
-          description: "Master AI fundamentals, Machine Learning, and Deep Learning",
-          link: "/courses/ai"
-        },
+        // {
+        //   name: "AI",
+        //   duration: "6 months",
+        //   students: "520+",
+        //   rating: 4.9,
+        //   description: "Master AI fundamentals, Machine Learning, and Deep Learning",
+        //   link: "/courses/ai"
+        // },
         {
           name: "Gen AI",
           duration: "4 months",
@@ -376,14 +384,14 @@ const Courses = () => {
     masterDataAnalytics: {
       title: "Master Data Analytics",
       courses: [
-        {
-          name: "Data Analytics",
-          duration: "4 months",
-          students: "420+",
-          rating: 4.8,
-          description: "Master data analysis, visualization, and statistical techniques",
-          link: "/courses/data-analytics"
-        },
+        // {
+        //   name: "Data Analytics",
+        //   duration: "4 months",
+        //   students: "420+",
+        //   rating: 4.8,
+        //   description: "Master data analysis, visualization, and statistical techniques",
+        //   link: "/courses/data-analytics"
+        // },
         {
           name: "Business Intelligence",
           duration: "5 months",
@@ -467,10 +475,10 @@ const Courses = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-2 text-sm text-muted-foreground mb-4">
-              <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4" />
                 {course.duration}
-              </div>
+              </div> */}
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4" />
                 {course.students} students
@@ -495,13 +503,13 @@ const Courses = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-primary/10 to-primary/5 py-16">
+        <section className="bg-muted text-center ">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-4">
                 Explore Our Courses
               </h1>
-              <p className="text-lg text-muted-foreground">
+              <p className="text-lg text-muted-white">
                 Discover a wide range of professional courses designed to boost your career. 
                 Expand the categories below to explore all our offerings.
               </p>

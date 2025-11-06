@@ -7,7 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Clock, Award, BookOpen } from "lucide-react";
-
+import CourseNavigation from "@/components/CourseNavigation";
 const AICourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
 
@@ -53,11 +53,12 @@ const AICourse = () => {
     <>
       <Helmet>
         <title>Artificial Intelligence Course | AI Training | Sipnatech</title>
-        <meta name="description" content="Master Artificial Intelligence with comprehensive training in ML, Deep Learning, Computer Vision, and NLP. Industry-standard AI tools and real-world projects." />
+        <meta name="description" content="Master Artificial Intelligence with comprehensive training in Vijayawada, Deep Learning, Computer Vision, and NLP. Industry-standard AI tools and real-world projects." />
       </Helmet>
 
       <div className="min-h-screen bg-background">
-        <Navbar />
+         <Navbar />
+        <CourseNavigation courseName="AIS" />
         <WhatsAppButton />
 
         {/* Hero Section */}
@@ -146,7 +147,6 @@ const AICourse = () => {
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="Artificial Intelligence Course"
-          coursePrice="Contact for pricing"
         />
       </div>
     </>
