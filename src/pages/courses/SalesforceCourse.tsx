@@ -5,48 +5,101 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, Clock, Award, Users } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import CourseNavigation from "@/components/CourseNavigation";
+import salesforceImg from "@/assets/salesforce.jpg"
 const SalesforceCourse = () => {
   const [enrollOpen, setEnrollOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+
+
+  // ✅ Handle automatic download after popup closes
+  useEffect(() => {
+    if (!downloadDialogOpen && shouldDownloadAfterClose) {
+      const link = document.createElement("a");
+      //link.href = "/courses/datascience/datascience-curriculum.pdf";
+      link.href = "/salesforce.pdf"; // ✅ Path from public folder
+      link.download = "salesforce.pdf";
+      link.click();
+      setShouldDownloadAfterClose(false);
+    }
+  }, [downloadDialogOpen, shouldDownloadAfterClose]);
 
   return (
     <>
       <Helmet>
-        <title>Salesforce Administrator & Developer Course | Sipnatech</title>
-        <meta name="description" content="Become a certified Salesforce administrator and developer. Master CRM, automation, workflows, and Salesforce development." />
+        <title>Best Salesforce Training in Vijayawada | Sipnatech</title>
+        <meta name="description" content="et Job Oriented Salesforce Admin & Developer Training in Vijayawada. 100% Placement Assistance, Real-Time Projects, and Certification Support. Enroll for a free demo!" />
       </Helmet>
-      
+
       <div className="min-h-screen bg-gradient-to-b from-background to-secondary/10">
         <Navbar />
-        <CourseNavigation courseName="Salesforce Administrator & Developer " />
-        <main className="container mx-auto px-4 py-24">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12 animate-fade-in">
-              <h1 className="text-4xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                Salesforce Administrator & Developer
-              </h1>
-              <p className="text-xl text-muted-foreground mb-6">
-                Master Salesforce CRM and become a certified professional
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 mb-8">
-                <div className="flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-primary" />
-                  <span>100 Hours</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-primary" />
-                  <span>Online & Offline</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Award className="h-5 w-5 text-primary" />
-                  <span>Certificate</span>
+        <CourseNavigation courseName="Salesforce  " />
+        <main className="container">
+         
+            {/* Hero / Header Section */}
+            <section className="relative py-4 lg:py-8 ">
+              <div className="container mx-auto px-4">
+                <div className="grid lg:grid-cols-2 gap-12 items-center">
+
+                  {/* Left: Text Section */}
+                  <div className="text-center lg:text-left animate-fade-in">
+                    <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+                      Salesforce 
+                    </h1>
+
+                    <p className="text-xl text-muted-foreground mb-6">
+                      Master Salesforce CRM and become a certified Salesforce Administrator , Developer and Lightening.<br/>
+                      Learn to customize, automate, and build powerful CRM applications that help organizations
+                      streamline sales, service, and marketing processes.
+                    </p>
+
+                    <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-8">
+                      <div className="flex items-center gap-2">
+                        <Users className="h-5 w-5 text-primary" />
+                        <span>350 Students</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Award className="h-5 w-5 text-primary" />
+                        <span>Certificate</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                      <Button
+                        size="lg"
+                        className="text-lg px-8"
+                        onClick={() => setEnrollOpen(true)}
+                      >
+                        Enroll Now
+                      </Button>
+
+                      <Button
+                        size="lg"
+                        className="text-lg px-8"
+                        onClick={() => setDownloadDialogOpen(true)}
+                      >
+                        Download Curriculum
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Right: Image Section */}
+                  <div className="relative">
+                    <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
+                      <img
+                        src={salesforceImg}
+                        alt="Salesforce Administrator and Developer Course"
+                        className="w-full h-full"
+                      />
+                    </div>
+                  </div>
+
                 </div>
               </div>
-              <Button size="lg" onClick={() => setEnrollOpen(true)} className="hover-scale">
-                Enroll Now 
-              </Button>
-            </div>
+            </section>
+
 
             <Card className="mb-8 animate-fade-in">
               <CardHeader>
@@ -150,17 +203,24 @@ const SalesforceCourse = () => {
                 </ul>
               </CardContent>
             </Card>
-          </div>
+          
         </main>
 
-        <Footer />
       </div>
 
-      <EnrollmentDialog 
+      <EnrollmentDialog
         open={enrollOpen}
         onOpenChange={setEnrollOpen}
         courseName="Salesforce Administrator & Developer"
       />
+      <EnrollmentDialog
+        open={downloadDialogOpen}
+        onOpenChange={setDownloadDialogOpen}
+        courseName="Certified Data Science"
+        isDownloadMode={true} // ✅ this enables automatic PDF download
+        onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+      />
+      {/* <Footer /> */}
     </>
   );
 };

@@ -35,14 +35,16 @@ interface EnrollmentDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   courseName: string;
-  isDownloadMode?: boolean; // ✅ Added for new concept
+  isDownloadMode?: boolean;
+  onDownloadSuccess?: () => void;
 }
 
 const EnrollmentDialog = ({
   open,
   onOpenChange,
   courseName,
-  isDownloadMode = false
+  isDownloadMode = false,
+  onDownloadSuccess
 }: EnrollmentDialogProps) => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
@@ -55,10 +57,9 @@ const EnrollmentDialog = ({
   const ownerEmail = "info@sipnatech.com";
   const ownerPhone = "919121114555";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // ✅ Validate
     const result = enrollmentSchema.safeParse({
       name: formData.name,
       email: formData.email,
@@ -76,28 +77,8 @@ const EnrollmentDialog = ({
       return;
     }
 
-    // ✅ Behavior: if isDownloadMode = true → download PDF, else → normal flow
-    if (isDownloadMode) {
-      toast({
-        title: "Thank you!",
-        description: "Your curriculum download will start shortly."
-      });
-
-      // Trigger file download
-      setTimeout(() => {
-        const link = document.createElement("a");
-        link.href = "/courses/datascience/datascience-curriculum.pdf"; // ✅ Correct path
-        link.download = "DataScience-Curriculum.pdf";
-        link.click();
-      }, 1000);
-
-      onOpenChange(false);
-      setFormData({ name: "", email: "", phone: "", message: "" });
-      return;
-    }
-
-    // ✅ Original Enrollment Logic (untouched)
-    const emailBody = `New Course Enrollment Request
+    // ✅ Compose messages
+    const emailBody = `New Course ${isDownloadMode ? "Download Request" : "Enrollment Request"}
 
 Course: ${courseName}
 
@@ -108,16 +89,50 @@ Phone: ${formData.phone}
 
 Message: ${formData.message || "N/A"}`;
 
-    toast({
-      title: "Enrollment Request Sent!",
-      description: "We'll contact you shortly with course details."
-    });
+    const subject = encodeURIComponent(
+      `${isDownloadMode ? "Download Request" : "Enrollment Request"} - ${courseName}`
+    );
+    const body = encodeURIComponent(emailBody);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${ownerEmail}&su=${subject}&body=${body}`;
+    const whatsappMessage = `*Sipnatech - New ${isDownloadMode ? "Download Request" : "Enrollment Request"}*%0A%0A*Course:* ${courseName}%0A%0A*Student Details:*%0AName: ${formData.name}%0AEmail: ${formData.email}%0APhone: ${formData.phone}${formData.message ? `%0A%0AMessage: ${formData.message}` : ""}`;
+    const whatsappUrl = `https://wa.me/${ownerPhone}?text=${whatsappMessage}`;
 
-    onOpenChange(false);
-    setFormData({ name: "", email: "", phone: "", message: "" });
+    try {
+      // ✅ Step 1: Open Gmail first
+      window.open(gmailUrl, "_blank");
+
+      // ✅ Step 2: Wait a bit to ensure Gmail loads
+      await new Promise((resolve) => setTimeout(resolve, 800));
+
+      // ✅ Step 3: Open WhatsApp after Gmail
+      window.open(whatsappUrl, "_blank");
+
+      // ✅ Step 4: Wait again before triggering download
+      if (isDownloadMode && onDownloadSuccess) {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        onDownloadSuccess();
+      }
+
+      // ✅ Step 5: Toast message
+      toast({
+        title: isDownloadMode ? "Download Request Sent!" : "Enrollment Submitted!",
+        description: "Your message was sent via Gmail and WhatsApp successfully."
+      });
+
+      // ✅ Step 6: Reset & close
+      onOpenChange(false);
+      setFormData({ name: "", email: "", phone: "", message: "" });
+
+    } catch (error) {
+      console.error("Error sending enrollment:", error);
+      toast({
+        title: "Error",
+        description: "Something went wrong while sending your request.",
+        variant: "destructive"
+      });
+    }
   };
 
-  // ✅ Original Email Button
   const handleEmailClick = () => {
     const result = enrollmentSchema.safeParse({
       name: formData.name,
@@ -158,7 +173,6 @@ Message: ${formData.message || "N/A"}`;
     });
   };
 
-  // ✅ Original WhatsApp Button
   const handleWhatsAppClick = () => {
     const result = enrollmentSchema.safeParse({
       name: formData.name,
@@ -178,8 +192,7 @@ Message: ${formData.message || "N/A"}`;
     }
 
     const whatsappMessage = `*New Enrollment Request*%0A%0A*Course:* ${courseName}%0A%0A*Student Details:*%0AName: ${formData.name}%0AEmail: ${formData.email}%0APhone: ${formData.phone}${formData.message ? `%0A%0AMessage: ${formData.message}` : ""}`;
-
-    const whatsappUrl = `https://web.whatsapp.com/send?phone=${ownerPhone}&text=${whatsappMessage}`;
+    const whatsappUrl = `https://wa.me/${ownerPhone}?text=${whatsappMessage}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
@@ -198,7 +211,6 @@ Message: ${formData.message || "N/A"}`;
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Name */}
           <div className="space-y-2">
             <Label htmlFor="name">Full Name *</Label>
             <Input
@@ -206,15 +218,12 @@ Message: ${formData.message || "N/A"}`;
               name="name"
               placeholder="Enter your full name"
               value={formData.name}
-              onChange={(e) =>
-                setFormData({ ...formData, name: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               required
               maxLength={100}
             />
           </div>
 
-          {/* Email */}
           <div className="space-y-2">
             <Label htmlFor="email">Email *</Label>
             <Input
@@ -223,15 +232,12 @@ Message: ${formData.message || "N/A"}`;
               type="email"
               placeholder="your.email@example.com"
               value={formData.email}
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               required
               maxLength={255}
             />
           </div>
 
-          {/* Phone */}
           <div className="space-y-2">
             <Label htmlFor="phone">Phone Number *</Label>
             <Input
@@ -240,15 +246,12 @@ Message: ${formData.message || "N/A"}`;
               type="tel"
               placeholder="10-digit phone number"
               value={formData.phone}
-              onChange={(e) =>
-                setFormData({ ...formData, phone: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               required
               maxLength={10}
             />
           </div>
 
-          {/* Message (Hide in download mode) */}
           {!isDownloadMode && (
             <div className="space-y-2">
               <Label htmlFor="message">Additional Message (Optional)</Label>
@@ -266,28 +269,14 @@ Message: ${formData.message || "N/A"}`;
             </div>
           )}
 
-          {/* Buttons */}
           <div className="flex flex-wrap gap-3 pt-4">
             {!isDownloadMode && (
               <>
                 <Button
                   type="button"
-                  onClick={handleEmailClick}
-                  variant="outline"
-                  className="flex-1"
-                  disabled={
-                    !formData.name || !formData.email || !formData.phone
-                  }
-                >
-                  <Mail className="w-4 h-4 mr-2" /> Send Email
-                </Button>
-                <Button
-                  type="button"
                   onClick={handleWhatsAppClick}
                   className="flex-1"
-                  disabled={
-                    !formData.name || !formData.email || !formData.phone
-                  }
+                  disabled={!formData.name || !formData.email || !formData.phone}
                 >
                   <MessageSquare className="w-4 h-4 mr-2" /> WhatsApp
                 </Button>

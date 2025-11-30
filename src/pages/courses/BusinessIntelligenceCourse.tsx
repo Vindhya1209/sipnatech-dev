@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -6,10 +6,26 @@ import EnrollmentDialog from "@/components/EnrollmentDialog";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Check, Clock, Award, BookOpen } from "lucide-react";
+import { Check, Clock, Award, BookOpen, Users } from "lucide-react";
 import CourseNavigation from "@/components/CourseNavigation";
+import businessIntelligenceImg from "@/assets/businessIntelligenceImg.webp"
 const BusinessIntelligenceCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+
+
+  // ✅ Handle automatic download after popup closes
+  useEffect(() => {
+    if (!downloadDialogOpen && shouldDownloadAfterClose) {
+      const link = document.createElement("a");
+      //link.href = "/courses/datascience/datascience-curriculum.pdf";
+      link.href = "/datascience-curriculum.pdf"; // ✅ Path from public folder
+      link.download = "DataScience-Curriculum.pdf";
+      link.click();
+      setShouldDownloadAfterClose(false);
+    }
+  }, [downloadDialogOpen, shouldDownloadAfterClose]);
 
   const highlights = [
     "Comprehensive BI concepts and strategies",
@@ -52,45 +68,76 @@ const BusinessIntelligenceCourse = () => {
   return (
     <>
       <Helmet>
-        <title>Business Intelligence Course | BI Training | Sipnatech</title>
-        <meta name="description" content="Master Business Intelligence with Power BI, Tableau, data warehousing, and ETL. Build interactive dashboards and drive business decisions." />
+        <title>Best Business Intelligence Training in Vijayawada | Sipnatech</title>
+        <meta name="description" content="Master Power BI, Tableau, & SQL with Vijayawada’s top BI Training Institute. Get real-time projects, expert faculty, and assured job placement support." />
       </Helmet>
 
       <div className="min-h-screen bg-background">
-         <Navbar />
+        <Navbar />
         <CourseNavigation courseName="Business Intelligence Course" />
         {/* <WhatsAppButton /> */}
 
-        {/* Hero Section */}
+
+        {/* Hero / Header Section */}
         <section className="pt-12 pb-12 bg-muted">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-4xl font-bold mb-6 text-foreground">
-                Business Intelligence Course
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                Transform raw data into strategic insights with advanced BI tools and techniques
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 mb-8">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Clock className="w-5 h-5" />
-                  <span>5 Months</span>
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Left: Text Section */}
+              <div className="text-center lg:text-left animate-fade-in">
+                <h1 className="text-4xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+                  Business Intelligence Course
+                </h1>
+
+                <p className="text-xl text-muted-foreground mb-8">
+                  Transform raw data into strategic insights with advanced BI tools and techniques.
+                  Learn how to visualize, analyze, and present data effectively using Power BI,
+                  Tableau, and SQL for impactful decision-making.
+                </p>
+
+                <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-8">
+                  <div className="flex items-center gap-2 text-muted-foreground">
+                    <Users className="w-5 h-5 text-primary" />
+                    <span>380+ Students</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-muted-foreground">
+                    <Award className="w-5 h-5 text-primary" />
+                    <span>Industry Certification</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <BookOpen className="w-5 h-5" />
-                  <span>Live Online Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Award className="w-5 h-5" />
-                  <span>Industry Certification</span>
+
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                  <Button
+                    size="lg"
+                    className="text-lg px-8"
+                    onClick={() => setEnrollmentOpen(true)}
+                  >
+                    Enroll Now
+                  </Button>
+
+                  {/* <Button
+                    size="lg"
+                    className="text-lg px-8"
+                    onClick={() => setDownloadDialogOpen(true)}
+                  >
+                    Download Curriculum
+                  </Button> */}
                 </div>
               </div>
-              <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
-                Enroll Now
-              </Button>
+
+              {/* Right: Image Section */}
+              <div className="relative">
+                <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
+                  <img
+                    src={businessIntelligenceImg}
+                    alt="Business Intelligence Course"
+                    className="w-full h-full"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
+
 
         {/* Course Highlights */}
         <section className="py-16 bg-background">
@@ -132,7 +179,7 @@ const BusinessIntelligenceCourse = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-primary text-primary-foreground">
+        <section className="py-16 ">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Ready to Master Business Intelligence?</h2>
             <p className="text-xl mb-8 opacity-90">Become a BI expert and drive data-driven decisions</p>
@@ -142,12 +189,19 @@ const BusinessIntelligenceCourse = () => {
           </div>
         </section>
 
-        <Footer />
-        <EnrollmentDialog 
-          open={enrollmentOpen} 
+        <EnrollmentDialog
+          open={enrollmentOpen}
           onOpenChange={setEnrollmentOpen}
           courseName="Business Intelligence Course"
         />
+        <EnrollmentDialog
+          open={downloadDialogOpen}
+          onOpenChange={setDownloadDialogOpen}
+          courseName="Certified Data Science"
+          isDownloadMode={true} // ✅ this enables automatic PDF download
+          onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+        />
+        {/* <Footer /> */}
       </div>
     </>
   );

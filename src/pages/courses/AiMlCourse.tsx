@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -13,6 +13,21 @@ import { Helmet } from "react-helmet";
 
 const AiMlCourse = () => {
   const [enrollDialogOpen, setEnrollDialogOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+  
+    // ✅ Handle automatic download after popup closes
+      useEffect(() => {
+        if (!downloadDialogOpen && shouldDownloadAfterClose) {
+          const link = document.createElement("a");
+          //link.href = "/courses/datascience/datascience-curriculum.pdf";
+          link.href = "/datascience-ai-curriculum.pdf"; // ✅ Path from public folder
+          link.download = "SipnaTech-DataScience-AI-Curriculum.pdf"; // optional custom name
+          link.click();
+          setShouldDownloadAfterClose(false);
+        }
+      }, [downloadDialogOpen, shouldDownloadAfterClose]);
+
   const highlights = [
     {
       title: "Python for AI & ML",
@@ -51,8 +66,8 @@ const AiMlCourse = () => {
   return (
     <>
       <Helmet>
-        <title>AI & Machine Learning Course | Training Institute in Vijayawada - Sipnatech</title>
-        <meta name="description" content="Master AI and Machine Learning with comprehensive training in Vijayawada. Learn deep learning, neural networks, NLP, and computer vision with hands-on projects." />
+        <title>Best AI and ML Course with Placement in Vijayawada</title>
+        <meta name="description" content="Master AI and ML with the top-rated institute in Vijayawada. Job-oriented courses, 100% Placement Assistance, & Expert-led training. Enroll Now!" />
       </Helmet>
 
       <Navbar />
@@ -60,7 +75,7 @@ const AiMlCourse = () => {
       
       <main>
         {/* Hero Section */}
-        <section className="relative py-16 lg:py-24 bg-muted">
+        <section className="relative py-8 lg:py-16 bg-muted">
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -75,14 +90,14 @@ const AiMlCourse = () => {
                 </p>
                 
                 <div className="flex flex-wrap gap-6 mb-8">
-                  <div className="flex items-center gap-2">
+                  {/* <div className="flex items-center gap-2">
                     <Clock className="w-5 h-5 text-primary" />
                     <span className="text-foreground">12 Weeks</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <BookOpen className="w-5 h-5 text-primary" />
                     <span className="text-foreground">10 Lessons</span>
-                  </div>
+                  </div> */}
                   <div className="flex items-center gap-2">
                     <Users className="w-5 h-5 text-primary" />
                     <span className="text-foreground">483 Students</span>
@@ -92,12 +107,20 @@ const AiMlCourse = () => {
                     <span className="text-foreground">All Levels</span>
                   </div>
                 </div>
-
-                <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
-                  Enroll Now
-                </Button>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
+                    Enroll Now
+                  </Button>
+                  {/* <Button
+                    size="lg"
+                    // variant="outline"
+                    className="text-lg px-8"
+                    onClick={() => setDownloadDialogOpen(true)}
+                  >
+                    Download Curriculum
+                  </Button> */}
+                </div>
               </div>
-
               <div className="relative">
                 <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
                   <img 
@@ -112,7 +135,7 @@ const AiMlCourse = () => {
         </section>
 
         {/* Course Highlights */}
-        <section className="py-16 lg:py-24 bg-background">
+        <section className="py-8 lg:py-16 bg-background">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -144,7 +167,7 @@ const AiMlCourse = () => {
         </section>
 
         {/* Curriculum */}
-        <section className="py-16 lg:py-24 bg-muted/30">
+        <section className="py-8 lg:py-16 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -232,7 +255,7 @@ const AiMlCourse = () => {
         </section>
 
         {/* Learning Outcomes */}
-        <section className="py-16 lg:py-24 bg-muted/30">
+        <section className="py-8 lg:py-16 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-8 text-center">
@@ -274,10 +297,9 @@ const AiMlCourse = () => {
         </section>
 
         {/* Related Courses */}
-        <PopularCourses />
       </main>
 
-      <Footer />
+      
       
       <EnrollmentDialog 
         open={enrollDialogOpen} 
@@ -285,6 +307,14 @@ const AiMlCourse = () => {
         courseName="AI & Machine Learning"
        
       />
+       <EnrollmentDialog
+              open={downloadDialogOpen}
+              onOpenChange={setDownloadDialogOpen}
+              courseName="Certified Data Science"
+              isDownloadMode={true} // ✅ this enables automatic PDF download
+              onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+            />
+            {/* <Footer /> */}
     </>
   );
 };

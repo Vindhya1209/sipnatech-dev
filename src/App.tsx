@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrolltoTop";
 import Index from "./pages/Index";
 import AboutUs from "./pages/AboutUs";
 import Contact from "./pages/Contact";
@@ -56,15 +57,21 @@ import AzureDevOpsCourse from "./pages/courses/AzureDevOpsCourse";
 import DataScienceWithAI from "./pages/courses/DataScienceWithAI";
 import AwsDevOpsOpenAI  from "./pages/courses/AwsDevOpsOpenAI "
 import CRTProgram from "./pages/CRTProgram";
-
+import CustomCursor from "@/components/CustomCursor";
+import FullStackPython from "./pages/courses/FullStackPython";
+import FullStackWebDevelopment from "./pages/courses/FullStackWebDevelopment";
+import FullStackJava from "./pages/courses/FullStackJava";
+import DSA from "./pages/courses/DSA";
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
+      {/* <CustomCursor /> */}
       <Toaster />
       <Sonner />
       <BrowserRouter>
+       <ScrollToTop /> {/* ✅ Automatically scrolls to top on route change */}
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about-us" element={<AboutUs />} />
@@ -86,6 +93,10 @@ const App = () => (
           <Route path="/courses/tableau" element={<TableauCourse />} />
           <Route path="/courses/power-bi" element={<PowerBICourse />} />
           <Route path="/courses/python-foundations" element={<PythonFoundationsCourse />} />
+          <Route path="/courses/full-stack-python" element={<FullStackPython />} />
+          <Route path="/courses/full-stack-web" element={<FullStackWebDevelopment />} />
+          <Route path="/courses/full-stack-java" element={<FullStackJava />} />
+          <Route path="/courses/dsa" element={<DSA />} />
           <Route path="/courses/ml-python" element={<MLPythonCourse />} />
           <Route path="/courses/advanced-python" element={<AdvancedPythonCourse />} />
           <Route path="/courses/business-analytics" element={<BusinessAnalyticsCourse />} />

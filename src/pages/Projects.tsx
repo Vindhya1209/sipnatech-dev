@@ -56,7 +56,7 @@ const Projects = () => {
         </section>
 
         {/* Projects Tabs Section */}
-        <section className="py-20 bg-background flex-1">
+        <section className="py-12 bg-background flex-1">
           <div className="container mx-auto px-4">
             <Tabs defaultValue="academic" className="w-full animate-fade-in">
               {/* Tabs */}
@@ -132,9 +132,9 @@ const Projects = () => {
                   level: "Advanced / Professional",
                 },
               ].map((tab, index) => (
-                <TabsContent key={index} value={tab.value}>
-                  <Card className="shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all border-border rounded-2xl overflow-hidden">
-                    <CardHeader className="bg-muted/30 p-6">
+                <TabsContent key={index} value={tab.value} >
+                  <Card className="shadow-[var(--card-shadow)] mt-36 md:mt-10 hover:shadow-[var(--card-shadow-hover)] transition-all border-border rounded-2xl overflow-hidden">
+                    <CardHeader className="bg-muted/30 p-6 ">
                       <CardTitle className="flex items-center gap-2 text-2xl font-bold">
                         {tab.icon}
                         {tab.title}

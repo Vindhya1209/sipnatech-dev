@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CourseNavigation from "@/components/CourseNavigation";
@@ -7,10 +7,25 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, Clock, Users, Award, BookOpen } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
 import { Helmet } from "react-helmet";
-
+import AdvancePythonImg from "@/assets/advancedPython.webp"
 
 const AdvancedPythonCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+
+  // ✅ Handle automatic download after popup closes
+  useEffect(() => {
+    if (!downloadDialogOpen && shouldDownloadAfterClose) {
+      const link = document.createElement("a");
+      //link.href = "/courses/datascience/datascience-curriculum.pdf";
+      link.href = "/PYTHON FULL STACK COURSE.pdf"; // ✅ Path from public folder
+      link.download = "PYTHON FULL STACK COURSE.pdf"; // optional custom name
+      link.click();
+      setShouldDownloadAfterClose(false);
+    }
+  }, [downloadDialogOpen, shouldDownloadAfterClose]);
+
   const courseHighlights = [
     "Advanced Python programming concepts",
     "Decorators, Generators, and Context Managers",
@@ -54,42 +69,65 @@ const AdvancedPythonCourse = () => {
         <title>Advanced Python Course in Vijayawada | Expert Training - Sipnatech</title>
         <meta name="description" content="Master advanced Python concepts at Sipnatech Vijayawada. Learn design patterns, async programming, and build scalable applications with expert guidance." />
       </Helmet>
-      
+
       <div className="min-h-screen flex flex-col">
         <Navbar />
         <CourseNavigation courseName="Advanced Python" />
-        
+
         <main className="flex-1">
-          {/* Hero Section */}
           <section className="bg-muted py-16">
             <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                  Advanced Python Course
-                </h1>
-                <p className="text-xl text-muted-foreground mb-6">
-                  Master advanced Python concepts and build enterprise-level applications
-                </p>
-                <div className="flex flex-wrap gap-4 mb-6">
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-5 w-5 text-primary" />
-                    <span>4 Months</span>
+              <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+
+                {/* Left: Image */}
+                <div>
+                  <h1 className="text-3xl md:text-4xl font-bold mb-4">
+                    Advanced Python 
+                  </h1>
+                  <p className="text-xl text-muted-foreground mb-6">
+                    Master advanced Python concepts and build enterprise-level applications
+                  </p>
+                  <div className="flex flex-wrap gap-4 mb-6">
+                    {/* <div className="flex items-center gap-2">
+            <Clock className="h-5 w-5 text-primary" />
+            <span>4 Months</span>
+          </div> */}
+                    <div className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-primary" />
+                      <span>350+ Students</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Award className="h-5 w-5 text-primary" />
+                      <span>Professional Certification</span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Users className="h-5 w-5 text-primary" />
-                    <span>350+ Students</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Award className="h-5 w-5 text-primary" />
-                    <span>Professional Certification</span>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Button onClick={() => setEnrollmentOpen(true)} size="lg" className="text-lg px-8">
+                      Enroll Now
+                    </Button>
+                    <Button
+                      size="lg"
+                      className="text-lg px-8"
+                      onClick={() => setDownloadDialogOpen(true)}
+                    >
+                      Download Curriculum
+                    </Button>
                   </div>
                 </div>
-                <Button onClick={() => setEnrollmentOpen(true)} size="lg">
-                  Enroll Now
-                </Button>
+
+                {/* Right: Text Content */}
+                
+                <div className="flex justify-center">
+                  <img
+                    src={AdvancePythonImg}// ✅ place your image in public/courses/
+                    alt="Advanced Python Course"
+                    className="w-full h-full"
+                  />
+                </div>
               </div>
             </div>
           </section>
+
 
           {/* Course Highlights */}
           <section className="py-16">
@@ -154,15 +192,23 @@ const AdvancedPythonCourse = () => {
             </div>
           </section>
         </main>
-        
-        <Footer />
-        
-        <EnrollmentDialog 
+
+
+
+        <EnrollmentDialog
           open={enrollmentOpen}
           onOpenChange={setEnrollmentOpen}
           courseName="Advanced Python"
-          
+
         />
+        <EnrollmentDialog
+          open={downloadDialogOpen}
+          onOpenChange={setDownloadDialogOpen}
+          courseName="Certified Data Science"
+          isDownloadMode={true} // ✅ this enables automatic PDF download
+          onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+        />
+        {/* <Footer /> */}
       </div>
     </>
   );

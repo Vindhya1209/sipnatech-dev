@@ -32,7 +32,7 @@ const Courses = () => {
         {
           name: "AI & ML",
           duration: "6 months",
-          students: "600+",
+          students: "483+",
           rating: 4.9,
           description: "Deep dive into Artificial Intelligence and Machine Learning",
           link: "/courses/ai-ml"
@@ -68,35 +68,35 @@ const Courses = () => {
         }
       ]
     },
-    python: {
-      title: "Python Courses",
-      courses: [
-        {
-          name: "Python Foundations",
-          duration: "3 months",
-          students: "800+",
-          rating: 4.8,
-          description: "Learn Python programming from scratch",
-          link: "/courses/python-foundations"
-        },
-        {
-          name: "ML with Python",
-          duration: "5 months",
-          students: "550+",
-          rating: 4.9,
-          description: "Implement machine learning algorithms using Python",
-          link: "/courses/ml-python"
-        },
-        {
-          name: "Advanced Python",
-          duration: "4 months",
-          students: "350+",
-          rating: 4.8,
-          description: "Master advanced Python concepts and frameworks",
-          link: "/courses/advanced-python"
-        }
-      ]
-    },
+    // python: {
+    //   title: "Python Courses",
+    //   courses: [
+    //     {
+    //       name: "Python Foundations",
+    //       duration: "3 months",
+    //       students: "800+",
+    //       rating: 4.8,
+    //       description: "Learn Python programming from scratch",
+    //       link: "/courses/python-foundations"
+    //     },
+    //     {
+    //       name: "ML with Python",
+    //       duration: "5 months",
+    //       students: "550+",
+    //       rating: 4.9,
+    //       description: "Implement machine learning algorithms using Python",
+    //       link: "/courses/ml-python"
+    //     },
+    //     {
+    //       name: "Advanced Python",
+    //       duration: "4 months",
+    //       students: "350+",
+    //       rating: 4.8,
+    //       description: "Master advanced Python concepts and frameworks",
+    //       link: "/courses/advanced-python"
+    //     }
+    //   ]
+    // },
     business: {
       title: "Business Courses",
       courses: [
@@ -108,6 +108,19 @@ const Courses = () => {
           description: "Learn business intelligence and analytics",
           link: "/courses/business-analytics"
         },
+        // {
+        //   name: "Project Management",
+        //   duration: "3 months",
+        //   students: "400+",
+        //   rating: 4.6,
+        //   description: "Master project management methodologies",
+        //   link: "/courses/project-management"
+        // }
+      ]
+    },
+     pmp: {
+      title: "Project Management",
+      courses: [
         {
           name: "Project Management",
           duration: "3 months",
@@ -124,7 +137,7 @@ const Courses = () => {
         {
           name: "AWS Solution Architect",
           duration: "6 months",
-          students: "700+",
+          students: "276+",
           rating: 4.9,
           description: "Become an AWS certified solution architect",
           link: "/courses/aws"
@@ -132,7 +145,7 @@ const Courses = () => {
         {
           name: "AWS DevOps Engineer",
           duration: "5 months",
-          students: "450+",
+          students: "648+",
           rating: 4.8,
           description: "Master AWS DevOps practices and tools",
           link: "/courses/aws-devOps"
@@ -172,20 +185,50 @@ const Courses = () => {
       title: "Full Stack Courses",
       courses: [
         {
+          name: "Full Stack Python",
+          duration: "8 months",
+          students: "650+",
+          rating: 4.9,
+          description: "Become a full stack python developer with modern frameworks",
+          link: "/courses/full-stack-python"
+        },
+        {
           name: "Full Stack Web Development",
           duration: "8 months",
           students: "650+",
           rating: 4.9,
-          description: "Become a full stack developer with modern frameworks",
-          link: "/courses/full-stack"
+          description: "Become a full stack web developer with modern frameworks",
+          link: "/courses/full-stack-web"
         },
+        // {
+        //   name: "MERN Stack Development",
+        //   duration: "6 months",
+        //   students: "520+",
+        //   rating: 4.8,
+        //   description: "Master MongoDB, Express, React, and Node.js",
+        //   link: "/courses/full-stack-mern"
+        // },
         {
-          name: "MERN Stack Development",
-          duration: "6 months",
-          students: "520+",
-          rating: 4.8,
-          description: "Master MongoDB, Express, React, and Node.js",
-          link: "/courses/full-stack"
+          name: "Full Stack JAVA",
+          duration: "8 months",
+          students: "650+",
+          rating: 4.9,
+          description: "Become a full stack java developer with modern frameworks",
+          link: "/courses/full-stack-java"
+        },
+      ]
+    },
+    DSA: {
+      title: "Data Structures Algorithms ",
+      courses: [
+       
+        {
+          name: "Data Structures Algorithms ",
+          duration: "3 months",
+          students: "380+",
+          rating: 4.6,
+          description: "Data Structures Algorithms  techniques",
+          link: "/courses/dsa"
         }
       ]
     },
@@ -214,11 +257,11 @@ const Courses = () => {
       title: "Salesforce",
       courses: [
         {
-          name: "Salesforce Administrator",
+          name: "Salesforce",
           duration: "4 months",
           students: "350+",
           rating: 4.7,
-          description: "Become a certified Salesforce administrator",
+          description: "Become a certified Master in Salesforce ",
           link: "/courses/salesforce"
         },
         // {
@@ -548,7 +591,7 @@ const Courses = () => {
               </AccordionItem>
 
               {/* Python Courses */}
-              <AccordionItem value="python" className="border rounded-lg px-6">
+              {/* <AccordionItem value="python" className="border rounded-lg px-6">
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline">
                   <div className="flex items-center gap-3">
                     <GraduationCap className="h-6 w-6 text-primary" />
@@ -558,7 +601,7 @@ const Courses = () => {
                 <AccordionContent>
                   {renderCourseCards(coursesData.python.courses)}
                 </AccordionContent>
-              </AccordionItem>
+              </AccordionItem> */}
 
               {/* Business Courses */}
               <AccordionItem value="business" className="border rounded-lg px-6">
@@ -572,6 +615,20 @@ const Courses = () => {
                   {renderCourseCards(coursesData.business.courses)}
                 </AccordionContent>
               </AccordionItem>
+
+              {/* PMP Courses */}
+              <AccordionItem value="pmp" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.pmp.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.pmp.courses)}
+                </AccordionContent>
+              </AccordionItem>
+
 
               {/* AWS */}
               <AccordionItem value="aws" className="border rounded-lg px-6">
@@ -611,7 +668,18 @@ const Courses = () => {
                   {renderCourseCards(coursesData.fullStack.courses)}
                 </AccordionContent>
               </AccordionItem>
-
+              {/* DSA */}
+              <AccordionItem value="DSA" className="border rounded-lg px-6">
+                <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                    {coursesData.DSA.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {renderCourseCards(coursesData.DSA.courses)}
+                </AccordionContent>
+              </AccordionItem>
               {/* Testing Automation/Manual */}
               <AccordionItem value="testing" className="border rounded-lg px-6">
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline">

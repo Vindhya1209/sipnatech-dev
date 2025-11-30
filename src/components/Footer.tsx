@@ -9,15 +9,19 @@ const Footer = () => {
       <div className="container mx-auto px-20 py-12">
         <div className="grid md:grid-cols-4 gap-10 md:gap-8 items-start">
           
-          <div>
+          <div> 
             <div className="bg-blue p-2 rounded-lg inline-block mb-2">
               <img 
                 src={sipnatechLogo} 
                 alt="Sipnatech IT Training & Consulting" 
                 className="h-15 w-auto"
+                style={{marginLeft:'-30%'}}
               />
             </div>
-            <p className="text-secondary-foreground/80 mb-2">
+
+          
+
+            <p className="text-secondary-foreground/80 mb-3 leading-relaxed text-justify md:text-left">
               Leading software training institute offering expert courses in AI, AWS, Data Science, and more.
             </p>
             <div className="flex gap-3">

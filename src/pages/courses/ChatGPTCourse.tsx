@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -6,11 +6,26 @@ import EnrollmentDialog from "@/components/EnrollmentDialog";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Check, Clock, Award, BookOpen } from "lucide-react";
+import { Check, Clock, Award, BookOpen, Users } from "lucide-react";
 import heroImage from "@/assets/course-chatgpt-hero.jpg";
 import CourseNavigation from "@/components/CourseNavigation";
 const ChatGPTCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+
+  
+  // ✅ Handle automatic download after popup closes
+  useEffect(() => {
+    if (!downloadDialogOpen && shouldDownloadAfterClose) {
+      const link = document.createElement("a");
+      //link.href = "/courses/datascience/datascience-curriculum.pdf";
+      link.href = "/datascience-curriculum.pdf"; // ✅ Path from public folder
+      link.download = "DataScience-Curriculum.pdf";
+      link.click();
+      setShouldDownloadAfterClose(false);
+    }
+  }, [downloadDialogOpen, shouldDownloadAfterClose]);
 
   const highlights = [
     "Master ChatGPT from basics to advanced",
@@ -74,7 +89,7 @@ const ChatGPTCourse = () => {
         <CourseNavigation courseName="ChatGPT Mastery " />
         <WhatsAppButton />
 
-        <section className="pt-24 pb-12 bg-muted">
+        <section className="pt-16 pb-8 bg-muted">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="grid md:grid-cols-2 gap-8 items-center">
@@ -87,21 +102,39 @@ const ChatGPTCourse = () => {
                   </p>
                   <div className="flex flex-wrap gap-4 mb-8">
                     <div className="flex items-center gap-2 text-muted-foreground">
-                      <Clock className="w-5 h-5" />
-                      <span>3 Months</span>
+                      <Users className="w-5 h-5" />
+                      <span>450+ Students</span>
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    {/* <div className="flex items-center gap-2 text-muted-foreground">
                       <BookOpen className="w-5 h-5" />
                       <span>Live Online Classes</span>
-                    </div>
+                    </div> */}
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <Award className="w-5 h-5" />
                       <span>Industry Certification</span>
                     </div>
                   </div>
-                  <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
+                  {/* <Button size="lg" onClick={() => setEnrollmentOpen(true)}>
+                    Enroll Now
+                  </Button> */}
+                  <div className="flex flex-wrap items-center gap-4">
+                  <Button
+                    size="lg"
+                    className="text-lg px-8"
+                    onClick={() => setEnrollmentOpen(true)}
+                  >
                     Enroll Now
                   </Button>
+
+                  {/* <Button
+                    size="lg"
+                    // variant="outline"
+                    className="text-lg px-8"
+                    onClick={() => setDownloadDialogOpen(true)}
+                  >
+                    Download Curriculum
+                  </Button> */}
+                </div>
                 </div>
                 <div className="relative">
                   <img 
@@ -155,7 +188,7 @@ const ChatGPTCourse = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-primary text-primary-foreground">
+        <section className="py-16 ">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Ready to Master ChatGPT?</h2>
             <p className="text-xl mb-8 opacity-90">Transform your productivity and business with AI</p>
@@ -165,12 +198,19 @@ const ChatGPTCourse = () => {
           </div>
         </section>
 
-        <Footer />
         <EnrollmentDialog 
           open={enrollmentOpen} 
           onOpenChange={setEnrollmentOpen}
           courseName="ChatGPT Mastery Course"
         />
+        <EnrollmentDialog
+        open={downloadDialogOpen}
+        onOpenChange={setDownloadDialogOpen}
+        courseName="Certified Data Science"
+        isDownloadMode={true} // ✅ this enables automatic PDF download
+        onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+      />
+    {/* <Footer /> */}
       </div>
     </>
   );

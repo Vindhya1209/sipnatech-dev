@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -13,6 +13,21 @@ import { Helmet } from "react-helmet";
 
 const AwsCourse = () => {
   const [enrollDialogOpen, setEnrollDialogOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+
+  // ✅ Handle automatic download after popup closes
+    useEffect(() => {
+      if (!downloadDialogOpen && shouldDownloadAfterClose) {
+        const link = document.createElement("a");
+        //link.href = "/courses/datascience/datascience-curriculum.pdf";
+        link.href = "/datascience-ai-curriculum.pdf"; // ✅ Path from public folder
+        link.download = "SipnaTech-DataScience-AI-Curriculum.pdf"; // optional custom name
+        link.click();
+        setShouldDownloadAfterClose(false);
+      }
+    }, [downloadDialogOpen, shouldDownloadAfterClose]);
+
   const highlights = [
     {
       title: "AWS Cloud Fundamentals",
@@ -51,8 +66,8 @@ const AwsCourse = () => {
   return (
     <>
       <Helmet>
-        <title>AWS Solution Architect Course | Training Institute in Vijayawada - Sipnatech</title>
-        <meta name="description" content="Master AWS cloud architecture with comprehensive training in Vijayawada. Learn to design scalable systems, security, and cloud migration strategies." />
+        <title>AWS Solutions Architect Training in Vijayawada | Get Certified with 100% Placement</title>
+        <meta name="description" content="Master AWS Solutions Architect Certification in Vijayawada! 🏆 Best-in-class, live project-based AWS Course. Enroll now for guaranteed job assistance and expert-led training." />
       </Helmet>
 
       <Navbar />
@@ -75,14 +90,14 @@ const AwsCourse = () => {
                 </p>
                 
                 <div className="flex flex-wrap gap-6 mb-8">
-                  <div className="flex items-center gap-2">
+                  {/* <div className="flex items-center gap-2">
                     <Clock className="w-5 h-5 text-primary" />
                     <span className="text-foreground">10 Weeks</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <BookOpen className="w-5 h-5 text-primary" />
                     <span className="text-foreground">10 Lessons</span>
-                  </div>
+                  </div> */}
                   <div className="flex items-center gap-2">
                     <Users className="w-5 h-5 text-primary" />
                     <span className="text-foreground">276 Students</span>
@@ -93,10 +108,20 @@ const AwsCourse = () => {
                   </div>
                 </div>
 
-                <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
-                  Enroll Now
-                </Button>
-              </div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
+                    Enroll Now
+                  </Button>
+                  {/* <Button
+                    size="lg"
+                    // variant="outline"
+                    className="text-lg px-8"
+                    onClick={() => setDownloadDialogOpen(true)}
+                  >
+                    Download Curriculum
+                  </Button> */}
+                </div>
+              </div>  
 
               <div className="relative">
                 <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
@@ -112,7 +137,7 @@ const AwsCourse = () => {
         </section>
 
         {/* Course Highlights */}
-        <section className="py-16 lg:py-24 bg-background">
+        <section className="py-8 lg:py-16 bg-background">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -144,7 +169,7 @@ const AwsCourse = () => {
         </section>
 
         {/* Curriculum */}
-        <section className="py-16 lg:py-24 bg-muted/30">
+        <section className="py-8 lg:py-16 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -232,7 +257,7 @@ const AwsCourse = () => {
         </section>
 
         {/* Learning Outcomes */}
-        <section className="py-16 lg:py-24 bg-muted/30">
+        <section className="py-8 lg:py-16 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-8 text-center">
@@ -274,16 +299,23 @@ const AwsCourse = () => {
         </section>
 
         {/* Related Courses */}
-        <PopularCourses />
       </main>
 
-      <Footer />
+      
       
       <EnrollmentDialog 
         open={enrollDialogOpen} 
         onOpenChange={setEnrollDialogOpen}
         courseName="AWS Solution Architect"
       />
+      <EnrollmentDialog
+        open={downloadDialogOpen}
+        onOpenChange={setDownloadDialogOpen}
+        courseName="Certified Data Science"
+        isDownloadMode={true} // ✅ this enables automatic PDF download
+        onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+      />
+      {/* <Footer /> */}
     </>
   );
 };

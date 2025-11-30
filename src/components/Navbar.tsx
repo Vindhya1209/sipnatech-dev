@@ -31,15 +31,15 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <img 
-              src={sipnatechLogo} 
-              alt="Sipnatech IT Training & Consulting" 
+            <img
+              src={sipnatechLogo}
+              alt="Sipnatech IT Training & Consulting"
               className="h-12 w-auto"
             />
           </Link>
 
           {/* Desktop Search */}
-          <div className="hidden lg:flex items-center flex-1 max-w-md mx-8">
+          <div className="hidden xl:flex items-center flex-1 max-w-md mx-8">
             <form onSubmit={handleSearch} className="relative w-full">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input 
@@ -50,6 +50,20 @@ const Navbar = () => {
               />
             </form>
           </div>
+
+          {/* Search Bar Responsive */}
+          {/* <div className="flex flex-1 mx-0 lg:max-w-md lg:mx-8">
+            <form onSubmit={handleSearch} className="relative w-full hidden lg:block">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
+              <Input
+                placeholder="Search for courses, services..."
+                className="pl-10 bg-muted border-0"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </form>
+          </div> */}
+
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
@@ -78,9 +92,9 @@ const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem asChild>
-                  {/* <Link to="/ibm-certification" className="cursor-pointer">
+                  <Link to="/ibm-certification" className="cursor-pointer">
                     IBM Certification
-                  </Link> */}
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link to="/microsoft-certification" className="cursor-pointer">
@@ -111,12 +125,12 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="lg:hidden py-4 border-t">
+          <div className="xl:hidden py-4 border-t">
             <div className="flex flex-col gap-4">
               <form onSubmit={handleSearch} className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-                <Input 
-                  placeholder="Search for courses, services..." 
+                <Input
+                  placeholder="Search for courses, services..."
                   className="pl-10 bg-muted border-0"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -143,9 +157,9 @@ const Navbar = () => {
               <div className="py-2">
                 <div className="text-foreground font-medium mb-2">Certifications</div>
                 <div className="pl-4 flex flex-col gap-2">
-                  {/* <Link to="/ibm-certification" className="text-foreground hover:text-primary transition-colors">
+                  <Link to="/ibm-certification" className="text-foreground hover:text-primary transition-colors">
                     IBM Certification
-                  </Link> */}
+                  </Link>
                   <Link to="/microsoft-certification" className="text-foreground hover:text-primary transition-colors">
                     Microsoft Certification
                   </Link>
@@ -158,8 +172,8 @@ const Navbar = () => {
                 <Link to="/contact">Login/Register</Link>
               </Button> */}
               <Link to="/crt" className="text-foreground hover:text-primary transition-colors font-medium">
-              CRT Program
-            </Link>
+                CRT Program
+              </Link>
             </div>
           </div>
         )}

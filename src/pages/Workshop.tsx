@@ -6,7 +6,7 @@ import gaianLogo from "@/assets/workshop-gaian.png";
 import talentLogo from "@/assets/workshop-talent.png";
 import mietLogo from "@/assets/workshop-miet.png";
 import prabhasLogo from "@/assets/workshop-prabhas.png";
-
+import { Link } from "react-router-dom";
 const Workshop = () => {
   const partners = [
     {
@@ -94,12 +94,15 @@ const Workshop = () => {
               <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
                 Join our network of esteemed partners and collaborate to provide world-class training and workshops
               </p>
-              <a 
+              {/* <a 
                 href="/contact" 
                 className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
               >
                 Get in Touch
-              </a>
+              </a> */}
+              <Link to="/contact" className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+              Get in Touch
+            </Link>
             </div>
           </section>
         </main>

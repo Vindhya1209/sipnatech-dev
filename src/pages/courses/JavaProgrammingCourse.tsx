@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -13,6 +13,20 @@ const JavaProgrammingCourse = () => {
   const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
 
   const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+
+
+  // ✅ Handle automatic download after popup closes
+  useEffect(() => {
+    if (!downloadDialogOpen && shouldDownloadAfterClose) {
+      const link = document.createElement("a");
+      link.href = "/java.doc";
+      link.download = "SipnaTech-Java-Curriculum.doc";
+      link.click();
+      setShouldDownloadAfterClose(false);
+    }
+  }, [downloadDialogOpen, shouldDownloadAfterClose]);
+
   const courseHighlights = [
     "Complete Java programming from fundamentals to advanced",
     "Object-oriented programming mastery",
@@ -136,36 +150,35 @@ const JavaProgrammingCourse = () => {
         "Connection pooling"
       ]
     },
-    {
-      title: "Module 11: Advanced Java Concepts",
-      topics: [
-        "Generics",
-        "Annotations",
-        "Lambda expressions",
-        "Stream API",
-        "Optional class",
-        "Date and Time API"
-      ]
-    },
-    {
-      title: "Module 12: Web Development",
-      topics: [
-        "Servlet fundamentals",
-        "JSP (JavaServer Pages)",
-        "Session management",
-        "Filters and listeners",
-        "MVC architecture",
-        "Final project development"
-      ]
-    }
+    // {
+    //   title: "Module 11: Advanced Java Concepts",
+    //   topics: [
+    //     "Generics",
+    //     "Annotations",
+    //     "Lambda expressions",
+    //     "Stream API",
+    //     "Optional class",
+    //     "Date and Time API"
+    //   ]
+    // },
+    // {
+    //   title: "Module 12: Web Development",
+    //   topics: [
+    //     "Servlet fundamentals",
+    //     "JSP (JavaServer Pages)",
+    //     "Session management",
+    //     "Filters and listeners",
+    //     "MVC architecture",
+    //     "Final project development"
+    //   ]
+    // }
   ];
 
   return (
     <>
       <Helmet>
-        <title>Java Programming Course - Complete Full-Stack Development | Sipnatech</title>
-        <meta name="description" content="Master Java programming from basics to advanced. Learn OOP, collections, multi-threading, JDBC, servlets, and web development with expert guidance." />
-        <meta name="keywords" content="Java programming, OOP, collections framework, multi-threading, JDBC, servlets, JSP, web development, Java course" />
+        <title>Best Java Training in Vijayawada with 100% Placement</title>
+        <meta name="description" content="Master Core & Full Stack Java with hands-on projects in Vijayawada. Get guaranteed job placement support and real-time training from industry experts." />
       </Helmet>
 
       <div className="min-h-screen bg-background">
@@ -173,36 +186,35 @@ const JavaProgrammingCourse = () => {
         <CourseNavigation courseName="Java Programming" />
 
         {/* Hero Section */}
-        {/* Hero Section */}
-<section className="relative py-16 lg:py-24 bg-muted">
-  <div className="container mx-auto px-4">
-    <div className="grid lg:grid-cols-2 gap-12 items-center">
-      {/* Left Column (Text Content) */}
-      <div>
-        <div className="inline-block px-4 py-2 bg-primary/10 rounded-full mb-4">
-          <span className="text-primary font-semibold">Professional Certification</span>
-        </div>
+        <section className="relative py-8 lg:py-16 bg-muted">
+          <div className="container mx-auto px-4">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Left Column (Text Content) */}
+              <div>
+                <div className="inline-block px-4 py-2 bg-primary/10 rounded-full mb-4">
+                  <span className="text-primary font-semibold">Professional Certification</span>
+                </div>
 
-        <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-          Complete Java Programming Mastery
-        </h1>
+                <h1 className="text-3xl md:text-4xl font-bold mb-6 text-foreground">
+                   Java Programming 
+                </h1>
 
-        <p className="text-lg text-muted-foreground mb-8">
-          Master Java from fundamentals to full-stack web development and build enterprise-grade applications.
-        </p>
+                <p className="text-lg text-muted-foreground mb-8">
+                  Build a strong foundation in Java programming and essential OOP concepts used in real-world applications.
+                </p>
 
-        <div className="flex flex-wrap gap-6 mb-8">
-          <div className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-primary" />
-            <span className="text-foreground">650+ Students Enrolled</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Award className="h-5 w-5 text-primary" />
-            <span className="text-foreground">Certificate Included</span>
-          </div>
-        </div>
+                <div className="flex flex-wrap gap-6 mb-8">
+                  <div className="flex items-center gap-2">
+                    <Users className="h-5 w-5 text-primary" />
+                    <span className="text-foreground">650+ Students Enrolled</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Award className="h-5 w-5 text-primary" />
+                    <span className="text-foreground">Certificate Included</span>
+                  </div>
+                </div>
 
-        <div className="flex flex-wrap items-center gap-4">
+                {/* <div className="flex flex-wrap items-center gap-4">
           <Button
             size="lg"
             onClick={() => setIsEnrollmentOpen(true)}
@@ -223,22 +235,40 @@ const JavaProgrammingCourse = () => {
           >
             Download Curriculum
           </Button>
-        </div>
-      </div>
+        </div> */}
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button
+                    size="lg"
+                    className="text-lg px-8"
+                    onClick={() => setIsEnrollmentOpen(true)}
+                  >
+                    Enroll Now
+                  </Button>
 
-      {/* Right Column (Image) */}
-      <div className="relative">
-        <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
-          <img
-            src={courseJava}
-            alt="Java Programming Course"
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+                  <Button
+                    size="lg"
+                    // variant="outline"
+                    className="text-lg px-8"
+                    onClick={() => setDownloadDialogOpen(true)}
+                  >
+                    Download Curriculum
+                  </Button>
+                </div>
+              </div>
+
+              {/* Right Column (Image) */}
+              <div className="relative">
+                <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
+                  <img
+                    src={courseJava}
+                    alt="Java Programming Course"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
 
         {/* Course Highlights */}
@@ -297,12 +327,12 @@ const JavaProgrammingCourse = () => {
               Join 650+ students mastering Java and launch your career in software development
             </p>
             <Button size="lg" onClick={() => setIsEnrollmentOpen(true)} className="text-lg px-8">
-              Enroll Now 
+              Enroll Now
             </Button>
           </div>
         </section>
 
-        
+
       </div>
 
       <EnrollmentDialog
@@ -315,8 +345,9 @@ const JavaProgrammingCourse = () => {
         onOpenChange={setDownloadDialogOpen}
         courseName="Certified Data Science"
         isDownloadMode={true} // ✅ this enables automatic PDF download
+        onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
       />
-    <Footer />
+      {/* <Footer /> */}
     </>
   );
 };

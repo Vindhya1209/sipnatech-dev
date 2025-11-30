@@ -1,9 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import heroBanner from "@/assets/hero-banner.jpg";
+import { Helmet } from "react-helmet";
 
 const Hero = () => {
   return (
+    <>
+    <Helmet>
+        <title>Sipnatech - Leading Software Training Institute</title>
+        <meta name="description" content="Master Data Science & AI in Vijayawada! Get certified with our industry-led, hands-on training (IBM & Microsoft Partner). 100% job-ready skills guaranteed. Enroll now!" />
+      </Helmet>
     <section className="relative min-h-[600px] lg:min-h-[700px] flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
       <div 
@@ -26,10 +32,9 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Decorative Shapes */}
-      <div className="absolute top-10 right-10 w-20 h-20 border-4 border-primary/30 rounded-full animate-pulse hidden lg:block"></div>
-      <div className="absolute bottom-20 right-40 w-16 h-16 border-4 border-primary/20 rounded-full hidden lg:block"></div>
+     
     </section>
+    </>
   );
 };
 

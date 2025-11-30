@@ -5,53 +5,49 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Award, BookOpen, Users, TrendingUp } from "lucide-react";
 import heroImage from "@/assets/microsoft-certification-hero.jpg";
-
+import { Link } from "react-router-dom";
+import azureDatafundamentals from "@/assets/azure-data-fundamentals.png"
+import microsoftfundamentals from "@/assets/microsoft-fundamentals.webp"
+import azureSolution from "@/assets/Azure-Solutions-Architect-Expert.jpg"
+ import azurefundamentals from "@/assets/azurefundamentals.webp"
+ import azureAdministartion from "@/assets/azureadministartion.png"
+ import powerPlatform from "@/assets/CERT-Fundamentals-Power-Platform.png"
 const MicrosoftCertification = () => {
   const certificationPaths = [
     {
       title: "Azure Fundamentals",
-      code: "AZ-900",
+     
       description: "Demonstrate foundational knowledge of cloud services and how those services are provided with Microsoft Azure.",
-      level: "Fundamentals",
-      icon: <BookOpen className="h-8 w-8" />
+      image: azurefundamentals
     },
     {
       title: "Azure Administrator",
-      code: "AZ-104",
       description: "Implement, manage, and monitor an organization's Microsoft Azure environment.",
-      level: "Associate",
-      icon: <Users className="h-8 w-8" />
+      image: azureAdministartion
     },
     {
       title: "Azure Solutions Architect",
-      code: "AZ-305",
       description: "Design and implement solutions that run on Microsoft Azure.",
-      level: "Expert",
-      icon: <Award className="h-8 w-8" />
+      image: azureSolution
     },
     {
       title: "Power Platform Fundamentals",
-      code: "PL-900",
       description: "Demonstrate foundational knowledge of Power Platform components.",
-      level: "Fundamentals",
-      icon: <TrendingUp className="h-8 w-8" />
+      image: powerPlatform
     },
     {
       title: "Microsoft 365 Fundamentals",
-      code: "MS-900",
       description: "Demonstrate foundational knowledge on the considerations and benefits of adopting cloud services.",
-      level: "Fundamentals",
-      icon: <BookOpen className="h-8 w-8" />
+      image: microsoftfundamentals
     },
     {
       title: "Data Fundamentals",
-      code: "DP-900",
       description: "Demonstrate foundational knowledge of core data concepts and how they are implemented.",
-      level: "Fundamentals",
-      icon: <Award className="h-8 w-8" />
+      image: azureDatafundamentals
     }
   ];
 
+  
   const benefits = [
     {
       title: "Industry Recognition",
@@ -94,7 +90,7 @@ const MicrosoftCertification = () => {
       </section>
 
       {/* Introduction Section */}
-      <section className="py-16 px-4">
+      <section className="py-4 px-4">
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
@@ -123,20 +119,12 @@ const MicrosoftCertification = () => {
             {certificationPaths.map((cert, index) => (
               <Card key={index} className="group hover:shadow-lg transition-all hover:-translate-y-1">
                 <CardContent className="p-6">
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                      {cert.icon}
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded">
-                          {cert.level}
-                        </span>
-                        <span className="text-xs font-mono text-muted-foreground">
-                          {cert.code}
-                        </span>
-                      </div>
-                    </div>
+                  <div className="w-full mb-4">
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="w-full h-40 object-contain rounded-lg"
+                    />
                   </div>
                   <h3 className="text-xl font-bold text-foreground mb-3">
                     {cert.title}
@@ -144,9 +132,9 @@ const MicrosoftCertification = () => {
                   <p className="text-muted-foreground text-sm mb-4">
                     {cert.description}
                   </p>
-                  <Button className="w-full" variant="outline">
+                  {/* <Button className="w-full" variant="outline">
                     Learn More
-                  </Button>
+                  </Button> */}
                 </CardContent>
               </Card>
             ))}
@@ -190,12 +178,15 @@ const MicrosoftCertification = () => {
             Join thousands of professionals who have advanced their careers with Microsoft certifications
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="outline" className="bg-white text-secondary hover:bg-white/90">
+            {/* <Button size="lg" variant="outline" className="bg-white text-secondary hover:bg-white/90">
               Enroll Now
             </Button>
             <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
               Contact Us
-            </Button>
+            </Button> */}
+            <Link to="/contact" className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+              Enroll Now
+            </Link>
           </div>
         </div>
       </section>

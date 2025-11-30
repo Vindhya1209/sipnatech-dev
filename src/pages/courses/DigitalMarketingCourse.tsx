@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -13,6 +13,22 @@ import { Helmet } from "react-helmet";
 
 const DigitalMarketingCourse = () => {
   const [enrollDialogOpen, setEnrollDialogOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+    const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+  
+    
+    // ✅ Handle automatic download after popup closes
+    useEffect(() => {
+      if (!downloadDialogOpen && shouldDownloadAfterClose) {
+        const link = document.createElement("a");
+        //link.href = "/courses/datascience/datascience-curriculum.pdf";
+        link.href = "/datascience-curriculum.pdf"; // ✅ Path from public folder
+        link.download = "DataScience-Curriculum.pdf";
+        link.click();
+        setShouldDownloadAfterClose(false);
+      }
+    }, [downloadDialogOpen, shouldDownloadAfterClose]);
+
   const highlights = [
     {
       title: "SEO & SEM Mastery",
@@ -51,8 +67,8 @@ const DigitalMarketingCourse = () => {
   return (
     <>
       <Helmet>
-        <title>Digital Marketing with AI Tools Course | Training Institute in Vijayawada - Sipnatech</title>
-        <meta name="description" content="Master digital marketing with AI tools in Vijayawada. Learn SEO, social media marketing, content strategy, and analytics with hands-on campaigns." />
+        <title>Digital Marketing Course with AI Tools | Vijayawada | Sipnatech</title>
+        <meta name="description" content="Get Job Ready! Advanced Digital Marketing Course with AI Tools & ChatGPT in Vijayawada. Practical Training, 100% Placement Support. Enroll Now!" />
       </Helmet>
 
       <Navbar />
@@ -75,14 +91,14 @@ const DigitalMarketingCourse = () => {
                 </p>
                 
                 <div className="flex flex-wrap gap-6 mb-8">
-                  <div className="flex items-center gap-2">
+                  {/* <div className="flex items-center gap-2">
                     <Clock className="w-5 h-5 text-primary" />
                     <span className="text-foreground">12 Weeks</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <BookOpen className="w-5 h-5 text-primary" />
                     <span className="text-foreground">10 Lessons</span>
-                  </div>
+                  </div> */}
                   <div className="flex items-center gap-2">
                     <Users className="w-5 h-5 text-primary" />
                     <span className="text-foreground">673 Students</span>
@@ -93,9 +109,27 @@ const DigitalMarketingCourse = () => {
                   </div>
                 </div>
 
-                <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
+                {/* <Button size="lg" className="text-lg px-8" onClick={() => setEnrollDialogOpen(true)}>
                   Enroll Now
-                </Button>
+                </Button> */}
+                 <div className="flex flex-wrap items-center gap-4">
+                                  <Button
+                                    size="lg"
+                                    className="text-lg px-8"
+                                    onClick={() => setEnrollDialogOpen(true)}
+                                  >
+                                    Enroll Now
+                                  </Button>
+                
+                                  {/* <Button
+                                    size="lg"
+                                    // variant="outline"
+                                    className="text-lg px-8"
+                                    onClick={() => setDownloadDialogOpen(true)}
+                                  >
+                                    Download Curriculum
+                                  </Button> */}
+                                </div>
               </div>
 
               <div className="relative">
@@ -112,7 +146,7 @@ const DigitalMarketingCourse = () => {
         </section>
 
         {/* Course Highlights */}
-        <section className="py-3 lg:py-6 bg-background">
+        <section className="py-8 lg:py-16 bg-background">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -273,17 +307,22 @@ const DigitalMarketingCourse = () => {
           </div>
         </section>
 
-        {/* Related Courses */}
-        <PopularCourses />
       </main>
 
-      <Footer />
       
       <EnrollmentDialog 
         open={enrollDialogOpen} 
         onOpenChange={setEnrollDialogOpen}
         courseName="Digital Marketing With AI Tools"
       />
+      <EnrollmentDialog
+        open={downloadDialogOpen}
+        onOpenChange={setDownloadDialogOpen}
+        courseName="Certified Data Science"
+        isDownloadMode={true} // ✅ this enables automatic PDF download
+        onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+      />
+    {/* <Footer /> */}
     </>
   );
 };

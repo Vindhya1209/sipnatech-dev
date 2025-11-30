@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState ,useEffect} from "react";
 import { Helmet } from "react-helmet";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,8 +7,24 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CheckCircle, Clock, Users, Award, BookOpen, TrendingUp, Target } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
 import CourseNavigation from "@/components/CourseNavigation";
+import sixSigmaImg from "@/assets/sixsigma-black.webp"
 const SixSigmaBlackBeltCourse = () => {
   const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+  
+    
+    // ✅ Handle automatic download after popup closes
+    useEffect(() => {
+      if (!downloadDialogOpen && shouldDownloadAfterClose) {
+        const link = document.createElement("a");
+        //link.href = "/courses/datascience/datascience-curriculum.pdf";
+        link.href = "/datascience-curriculum.pdf"; // ✅ Path from public folder
+        link.download = "DataScience-Curriculum.pdf";
+        link.click();
+        setShouldDownloadAfterClose(false);
+      }
+    }, [downloadDialogOpen, shouldDownloadAfterClose]);
 
   const highlights = [
     "Advanced DMAIC Methodology Implementation",
@@ -151,40 +167,77 @@ const SixSigmaBlackBeltCourse = () => {
       <Navbar />
 <CourseNavigation courseName="  Lean Six Sigma Black Belt  " />
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-muted py-6">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="flex items-center gap-2 mb-4">
-                <Award className="h-8 w-8 text-primary" />
-                <span className="text-sm font-semibold text-primary">Advanced Quality Leadership</span>
-              </div>
-              <h1 className="text-4xl md:text-4xl font-bold mb-4">
-                Lean Six Sigma Black Belt Certification
-              </h1>
-              <p className="text-xl text-muted-foreground mb-6">
-                Master advanced Six Sigma concepts including DMAIC, DFSS methodologies, and statistical analysis to lead organizational transformation
-              </p>
-              <div className="flex flex-wrap gap-6 mb-8">
-                <div className="flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-primary" />
-                  <span>12 Weeks (60 Hours)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-primary" />
-                  <span>78+ Students Enrolled</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Award className="h-5 w-5 text-primary" />
-                  <span>TUV Accredited Partner</span>
-                </div>
-              </div>
-              <Button size="lg" onClick={() => setIsEnrollmentOpen(true)}>
-                Enroll Now
-              </Button>
-            </div>
+       {/* Hero / Header Section */}
+<section className="relative py-4 lg:py-8 bg-muted rounded-2xl shadow-sm mb-16">
+  <div className="container mx-auto px-4">
+    <div className="grid lg:grid-cols-2 gap-12 items-center">
+
+      {/* Left: Text Section */}
+      <div className="text-center lg:text-left animate-fade-in">
+        <div className="flex items-center justify-center lg:justify-start gap-2 mb-4">
+          <Award className="h-8 w-8 text-primary" />
+          <span className="text-sm font-semibold text-primary uppercase tracking-wide">
+            Advanced Quality Leadership
+          </span>
+        </div>
+
+        <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+          Lean Six Sigma Black Belt 
+        </h1>
+
+        <p className="text-xl text-muted-foreground mb-6">
+          Master advanced Six Sigma concepts including DMAIC, DFSS methodologies, and
+          statistical analysis to lead organizational transformation. Gain the skills
+          to improve processes, enhance quality, and drive measurable results across teams.
+        </p>
+
+        <div className="flex flex-wrap justify-center lg:justify-start gap-6 mb-8">
+          <div className="flex items-center gap-2">
+            <Users className="h-5 w-5 text-primary" />
+            <span>78+ Students Enrolled</span>
           </div>
-        </section>
+          <div className="flex items-center gap-2">
+            <Award className="h-5 w-5 text-primary" />
+            <span>TUV Accredited Partner</span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+          <Button
+            size="lg"
+            className="text-lg px-8"
+            onClick={() => setIsEnrollmentOpen(true)}
+          >
+            Enroll Now
+          </Button>
+
+          {/* <Button
+            size="lg"
+            className="text-lg px-8"
+            onClick={() => setDownloadDialogOpen(true)}
+          >
+            Download Curriculum
+          </Button> */}
+        </div>
+      </div>
+
+      {/* Right: Image Section */}
+      <div className="relative">
+        <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
+          <img
+            src={sixSigmaImg}
+            alt="Lean Six Sigma Black Belt Certification Course"
+            className="w-full h-full"
+          />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+        
+        
 
         {/* Overview Section */}
         <section className="py-16">
@@ -311,7 +364,7 @@ const SixSigmaBlackBeltCourse = () => {
         {/* CTA Section */}
         <section className="py-16 bg-secondary/10">
           <div className="container mx-auto px-4">
-            <Card className="max-w-4xl mx-auto bg-primary text-primary-foreground">
+            <Card className="max-w-4xl mx-auto bg-muted">
               <CardHeader>
                 <CardTitle className="text-3xl">Become a Six Sigma Black Belt Leader</CardTitle>
                 <CardDescription className="text-primary-foreground/80 text-lg">
@@ -332,12 +385,19 @@ const SixSigmaBlackBeltCourse = () => {
         </section>
       </main>
 
-      <Footer />
       <EnrollmentDialog 
         open={isEnrollmentOpen} 
         onOpenChange={setIsEnrollmentOpen}
         courseName="Lean Six Sigma Black Belt"
       />
+       <EnrollmentDialog
+        open={downloadDialogOpen}
+        onOpenChange={setDownloadDialogOpen}
+        courseName="Certified Data Science"
+        isDownloadMode={true} // ✅ this enables automatic PDF download
+        onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+      />
+    {/* <Footer /> */}
     </div>
   );
 };

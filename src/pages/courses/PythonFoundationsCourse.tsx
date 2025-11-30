@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CourseNavigation from "@/components/CourseNavigation";
@@ -7,9 +7,25 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, Clock, Users, Award, BookOpen } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
 import { Helmet } from "react-helmet";
-
+import pythonFoundationImg from "@/assets/Python-Foundation-Course.webp"
 const PythonFoundationsCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+
+
+  // ✅ Handle automatic download after popup closes
+  useEffect(() => {
+    if (!downloadDialogOpen && shouldDownloadAfterClose) {
+      const link = document.createElement("a");
+      //link.href = "/courses/datascience/datascience-curriculum.pdf";
+      link.href = "/python_core_sipnatech.pdf"; // ✅ Path from public folder
+      link.download = "python_core_sipnatech.pdf";
+      link.click();
+      setShouldDownloadAfterClose(false);
+    }
+  }, [downloadDialogOpen, shouldDownloadAfterClose]);
+
   const courseHighlights = [
     "Learn Python from absolute basics to advanced",
     "Object-Oriented Programming concepts",
@@ -52,42 +68,74 @@ const PythonFoundationsCourse = () => {
         <title>Python Foundations Course in Vijayawada | Learn Python - Sipnatech</title>
         <meta name="description" content="Master Python programming from scratch at Sipnatech Vijayawada. Comprehensive training covering basics to advanced concepts with hands-on projects." />
       </Helmet>
-      
+
       <div className="min-h-screen flex flex-col">
         <Navbar />
         <CourseNavigation courseName="Python Foundations" />
-        
+
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="bg-muted py-16">
+          <section className="relative py-4 lg:py-8 bg-muted rounded-2xl shadow-sm mb-16">
             <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                  Python Foundations Course
-                </h1>
-                <p className="text-xl text-muted-foreground mb-6">
-                  Start your programming journey with Python - the most versatile language
-                </p>
-                <div className="flex flex-wrap gap-4 mb-6">
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-5 w-5 text-primary" />
-                    <span>3 Months</span>
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+
+                {/* Left: Text Section */}
+                <div className="text-center lg:text-left animate-fade-in">
+                  <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+                    Python Foundations Course
+                  </h1>
+
+                  <p className="text-xl text-muted-foreground mb-6">
+                    Start your programming journey with Python — the most versatile and beginner-friendly
+                    language. Learn the fundamentals of coding, data handling, and problem-solving to
+                    build a strong foundation for data science, AI, and full-stack development.
+                  </p>
+
+                  <div className="flex flex-wrap justify-center lg:justify-start gap-6 mb-8">
+                    <div className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-primary" />
+                      <span>800+ Students</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Award className="h-5 w-5 text-primary" />
+                      <span>Certification Included</span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Users className="h-5 w-5 text-primary" />
-                    <span>800+ Students</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Award className="h-5 w-5 text-primary" />
-                    <span>Certification Included</span>
+
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                    <Button
+                      size="lg"
+                      className="text-lg px-8"
+                      onClick={() => setEnrollmentOpen(true)}
+                    >
+                      Enroll Now
+                    </Button>
+
+                    <Button
+                      size="lg"
+                      className="text-lg px-8"
+                      onClick={() => setDownloadDialogOpen(true)}
+                    >
+                      Download Curriculum
+                    </Button>
                   </div>
                 </div>
-                <Button onClick={() => setEnrollmentOpen(true)} size="lg">
-                  Enroll Now
-                </Button>
+
+                {/* Right: Image Section */}
+                <div className="relative">
+                  <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
+                    <img
+                      src={pythonFoundationImg}
+                      alt="Python Foundations Course"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+
               </div>
             </div>
           </section>
+
 
           {/* Course Highlights */}
           <section className="py-16">
@@ -138,7 +186,7 @@ const PythonFoundationsCourse = () => {
           </section>
 
           {/* CTA Section */}
-          <section className="py-16">
+          <section className="py-16 bg-muted">
             <div className="container mx-auto px-4">
               <div className="max-w-2xl mx-auto text-center">
                 <h2 className="text-3xl font-bold mb-4">Ready to Learn Python?</h2>
@@ -152,14 +200,21 @@ const PythonFoundationsCourse = () => {
             </div>
           </section>
         </main>
-        
-        <Footer />
-        
-        <EnrollmentDialog 
+
+
+        <EnrollmentDialog
           open={enrollmentOpen}
           onOpenChange={setEnrollmentOpen}
           courseName="Python Foundations"
         />
+        <EnrollmentDialog
+          open={downloadDialogOpen}
+          onOpenChange={setDownloadDialogOpen}
+          courseName="Certified Data Science"
+          isDownloadMode={true} // ✅ this enables automatic PDF download
+          onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+        />
+        {/* <Footer /> */}
       </div>
     </>
   );

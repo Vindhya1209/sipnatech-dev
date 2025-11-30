@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CourseNavigation from "@/components/CourseNavigation";
@@ -7,9 +7,26 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, Clock, Users, Award, BookOpen } from "lucide-react";
 import EnrollmentDialog from "@/components/EnrollmentDialog";
 import { Helmet } from "react-helmet";
+import projectManagementImg from "@/assets/pmp.webp"
 
 const ProjectManagementCourse = () => {
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
+  
+    
+    // ✅ Handle automatic download after popup closes
+    useEffect(() => {
+      if (!downloadDialogOpen && shouldDownloadAfterClose) {
+        const link = document.createElement("a");
+        //link.href = "/courses/datascience/datascience-curriculum.pdf";
+        link.href = "/datascience-curriculum.pdf"; // ✅ Path from public folder
+        link.download = "DataScience-Curriculum.pdf";
+        link.click();
+        setShouldDownloadAfterClose(false);
+      }
+    }, [downloadDialogOpen, shouldDownloadAfterClose]);
+
   const courseHighlights = [
     "Project management methodologies (Agile, Waterfall, Scrum)",
     "PMP certification preparation",
@@ -59,35 +76,68 @@ const ProjectManagementCourse = () => {
         
         <main className="flex-1">
           {/* Hero Section */}
-          <section className="bg-muted">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                  Project Management Course
-                </h1>
-                <p className="text-xl text-muted-foreground mb-6">
-                  Master project management methodologies and lead successful projects
-                </p>
-                <div className="flex flex-wrap gap-4 mb-6">
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-5 w-5 text-primary" />
-                    <span>3 Months</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Users className="h-5 w-5 text-primary" />
-                    <span>400+ Students</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Award className="h-5 w-5 text-primary" />
-                    <span>PMP Preparation</span>
-                  </div>
-                </div>
-                <Button onClick={() => setEnrollmentOpen(true)} size="lg">
-                  Enroll Now
-                </Button>
-              </div>
-            </div>
-          </section>
+          
+<section className="relative py-4 lg:py-8 bg-muted rounded-2xl shadow-sm mb-16">
+  <div className="container mx-auto px-4">
+    <div className="grid lg:grid-cols-2 gap-12 items-center">
+      
+      {/* Left: Text Section */}
+      <div className="text-center lg:text-left animate-fade-in">
+        <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+          Project Management Course
+        </h1>
+
+        <p className="text-xl text-muted-foreground mb-6">
+          Master project management methodologies and lead successful projects.
+          Gain expertise in Agile, Scrum, and PMP-aligned frameworks to plan,
+          execute, and deliver projects efficiently with effective leadership skills.
+        </p>
+
+        <div className="flex flex-wrap justify-center lg:justify-start gap-6 mb-8">
+          <div className="flex items-center gap-2">
+            <Users className="h-5 w-5 text-primary" />
+            <span>400+ Students</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Award className="h-5 w-5 text-primary" />
+            <span>PMP Preparation</span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+          <Button
+            size="lg"
+            className="text-lg px-8"
+            onClick={() => setEnrollmentOpen(true)}
+          >
+            Enroll Now
+          </Button>
+
+          {/* <Button
+            size="lg"
+            className="text-lg px-8"
+            onClick={() => setDownloadDialogOpen(true)}
+          >
+            Download Curriculum
+          </Button> */}
+        </div>
+      </div>
+
+      {/* Right: Image Section */}
+      <div className="relative">
+        <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
+          <img
+            src={projectManagementImg}
+            alt="Project Management Course"
+            className="w-full h-full "
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+     
 
           {/* Course Highlights */}
           <section className="py-16">
@@ -138,7 +188,7 @@ const ProjectManagementCourse = () => {
           </section>
 
           {/* CTA Section */}
-          <section className="py-16">
+          <section className="py-16 bg-muted">
             <div className="container mx-auto px-4">
               <div className="max-w-2xl mx-auto text-center">
                 <h2 className="text-3xl font-bold mb-4">Ready to Lead Projects?</h2>
@@ -153,13 +203,21 @@ const ProjectManagementCourse = () => {
           </section>
         </main>
         
-        <Footer />
         
         <EnrollmentDialog 
           open={enrollmentOpen}
           onOpenChange={setEnrollmentOpen}
           courseName="Project Management"
         />
+        
+      <EnrollmentDialog
+        open={downloadDialogOpen}
+        onOpenChange={setDownloadDialogOpen}
+        courseName="Certified Data Science"
+        isDownloadMode={true} // ✅ this enables automatic PDF download
+        onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
+      />
+    {/* <Footer /> */}
       </div>
     </>
   );

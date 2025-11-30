@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -16,7 +16,20 @@ const DataScienceCourse = () => {
   const [enrollDialogOpen, setEnrollDialogOpen] = useState(false);
   const [showQueryPopup, setShowQueryPopup] = useState(false);
   const [downloadDialogOpen, setDownloadDialogOpen] = useState(false);
+  const [shouldDownloadAfterClose, setShouldDownloadAfterClose] = useState(false);
 
+  
+  // ✅ Handle automatic download after popup closes
+  useEffect(() => {
+    if (!downloadDialogOpen && shouldDownloadAfterClose) {
+      const link = document.createElement("a");
+      //link.href = "/courses/datascience/datascience-curriculum.pdf";
+      link.href = "/datascience-curriculum.pdf"; // ✅ Path from public folder
+      link.download = "DataScience-Curriculum.pdf";
+      link.click();
+      setShouldDownloadAfterClose(false);
+    }
+  }, [downloadDialogOpen, shouldDownloadAfterClose]);
 
   const highlights = [
     {
@@ -56,8 +69,8 @@ const DataScienceCourse = () => {
   return (
     <>
       <Helmet>
-        <title>Best Data Science Course | Training Institute in Vijayawada - Sipnatech</title>
-        <meta name="description" content="Comprehensive data science training in Vijayawada. Learn Python, Machine Learning, AI, SQL, Power BI, and Tableau. Get certified and job-ready with hands-on projects." />
+        <title>Certified Data Science Course in Vijayawada | 100% Placement</title>
+        <meta name="description" content="Get certified in Data Science in Vijayawada! Learn Python, ML, and AI with 100% placement support. Enroll at the Best Data Science Institute today!" />
       </Helmet>
 
       <Navbar />
@@ -65,7 +78,7 @@ const DataScienceCourse = () => {
       
       <main>
         {/* Hero Section */}
-        <section className="relative py-16 lg:py-24 bg-muted">
+        <section className="relative py-8 lg:py-16 bg-muted">
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -80,10 +93,10 @@ const DataScienceCourse = () => {
                 </p>
                 
                 <div className="flex flex-wrap gap-6 mb-8">
-                  <div className="flex items-center gap-2">
+                  {/* <div className="flex items-center gap-2">
                     <Clock className="w-5 h-5 text-primary" />
                     <span className="text-foreground">120 Hours</span>
-                  </div>
+                  </div> */}
                   {/* <div className="flex items-center gap-2">
                     <BookOpen className="w-5 h-5 text-primary" />
                     <span className="text-foreground">32 Lessons</span>
@@ -107,27 +120,14 @@ const DataScienceCourse = () => {
                     Enroll Now
                   </Button>
 
-                  {/* <Button
+                  <Button
                     size="lg"
                     // variant="outline"
                     className="text-lg px-8"
                     onClick={() => setDownloadDialogOpen(true)}
                   >
                     Download Curriculum
-                  </Button> */}
-                  <Button
-                    size="lg"
-                    className="text-lg px-8"
-                    onClick={() => {
-                      const link = document.createElement("a");
-                      link.href = "/datascience-curriculum.pdf"; // ✅ Path from public folder
-                      link.download = "SipnaTech-DataScience-Curriculum.pdf"; // optional custom name
-                      link.click();
-                    }}
-                  >
-                    Download Curriculum
                   </Button>
-
                 </div>
 
               </div>
@@ -146,7 +146,7 @@ const DataScienceCourse = () => {
         </section>
 
         {/* Course Highlights */}
-        <section className="py-16 lg:py-24 bg-background">
+        <section className="py-8 lg:py-16 bg-background">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -178,7 +178,7 @@ const DataScienceCourse = () => {
         </section>
 
         {/* Curriculum */}
-        <section className="py-16 lg:py-24 bg-muted/30">
+        <section className="py-8 lg:py-16 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -266,7 +266,7 @@ const DataScienceCourse = () => {
         </section>
 
         {/* Learning Outcomes */}
-        <section className="py-16 lg:py-24 bg-muted/30">
+        <section className="py-4 lg:py-8 bg-muted/30">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-8 text-center">
@@ -290,7 +290,7 @@ const DataScienceCourse = () => {
 
                   <Separator className="my-8" />
 
-                  <div className="text-center">
+                  <div className="text-center bg-muted">
                     <h3 className="text-2xl font-bold text-foreground mb-4">
                       Take Charge of Your Career
                     </h3>
@@ -324,8 +324,9 @@ const DataScienceCourse = () => {
         onOpenChange={setDownloadDialogOpen}
         courseName="Certified Data Science"
         isDownloadMode={true} // ✅ this enables automatic PDF download
+        onDownloadSuccess={() => setShouldDownloadAfterClose(true)} // ✅ trigger download flag
       />
-    <Footer />
+    {/* <Footer /> */}
     </>
   );
 };

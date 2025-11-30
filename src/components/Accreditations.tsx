@@ -7,28 +7,29 @@ import ibmLogo from "../assets/ibm-lg1-1.png";
 import ic3Logo from "../assets/ic3-logo-smaller-1.png";
 import intuitLogo from "../assets/intuit-logo-2203-1.png";
 import itsLogo from "../assets/ITS-Logo-Wide-1.png";
-import microsoftLogo from "../assets/microsoft-logo-1.png";
+import microsoftLogo from "../assets/microsoft-accrediations.webp";
 import pmiLogo from "../assets/pmi_logo-1.png";
 import swiftLogo from "../assets/Swift_logo_Apple-1.png";
 
 const Accreditations = () => {
   const accreditations = [
+    { name: "Microsoft", logo: microsoftLogo },
+    { name: "IBM", logo: ibmLogo },
     { name: "Adobe", logo: adobeLogo},
     { name: "Apple", logo: appleLogo },
     { name: "Autodesk", logo: autodeskLogo },
     { name: "CSB", logo: csbLogo },
     { name: "EC Council", logo: ecCouncilLogo },
-    { name: "IBM", logo: ibmLogo },
+    
     { name: "IC3", logo: ic3Logo },
     { name: "Intuit", logo: intuitLogo },
     { name: "ITS", logo: itsLogo },
-    { name: "Microsoft", logo: microsoftLogo },
     { name: "PMI", logo: pmiLogo },
     { name: "Swift", logo: swiftLogo },
   ];
 
   return (
-    <section className="py-16 lg:py-24 bg-muted">
+    <section className="py-8 lg:py-16 bg-muted">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 animate-fade-in">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">

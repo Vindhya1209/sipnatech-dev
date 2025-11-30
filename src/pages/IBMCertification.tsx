@@ -3,7 +3,17 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { Card, CardContent } from "@/components/ui/card";
 import heroImage from "@/assets/ibm-certification-hero.jpg";
-
+import c from "@/assets/cImage.webp"
+import cplus from "@/assets/cplus.png"
+import devOps from "@/assets/azure-devops-hero.png"
+import html from "@/assets/html.webp"
+import js from "@/assets/javascript.jpg"
+import java from "@/assets/java.webp"
+import node from "@/assets/node.webp"
+import scala from "@/assets/scala.webp"
+import python from "@/assets/Python-Foundation-Course.webp"
+import sql from "@/assets/sql.jpg"
+import cpro from "@/assets/cpro.png"
 const IBMCertification = () => {
   const certificationImages = [
     {
@@ -39,17 +49,17 @@ const IBMCertification = () => {
   ];
 
   const courseLogos = [
-    { name: "C Programming", url: "https://sipnatech.com/wp-content/uploads/2024/09/C-e1650265205936-324x324-1.png" },
-    { name: "C++", url: "https://sipnatech.com/wp-content/uploads/2024/09/cpp.jpg" },
-    { name: "C Pro", url: "https://sipnatech.com/wp-content/uploads/2024/09/c-pro.jpg" },
-    { name: "DevOps", url: "https://sipnatech.com/wp-content/uploads/2024/09/devops.png" },
-    { name: "HTML", url: "https://sipnatech.com/wp-content/uploads/2024/09/html.png" },
-    { name: "Java Fundamentals", url: "https://sipnatech.com/wp-content/uploads/2024/09/java-fund.png" },
-    { name: "JavaScript", url: "https://sipnatech.com/wp-content/uploads/2024/09/js-s.png" },
-    { name: "Node.js", url: "https://sipnatech.com/wp-content/uploads/2024/09/node-js-324x324-1.jpg" },
-    { name: "Python", url: "https://sipnatech.com/wp-content/uploads/2024/09/python.png" },
-    { name: "Scala", url: "https://sipnatech.com/wp-content/uploads/2024/09/scala.png" },
-    { name: "SQL Database", url: "https://sipnatech.com/wp-content/uploads/2024/09/sql-database.jpg" }
+    { name: "C Programming", url: c },
+    { name: "C++", url: cplus},
+    { name: "C Pro", url: cpro },
+    { name: "DevOps", url: devOps},
+    { name: "HTML", url: html },
+    { name: "Java Fundamentals", url: java },
+    { name: "JavaScript", url: js },
+    { name: "Node.js", url: node },
+    { name: "Python", url: python },
+    { name: "Scala", url: scala },
+    { name: "SQL Database", url: sql }
   ];
 
   return (
@@ -75,7 +85,7 @@ const IBMCertification = () => {
       </section>
 
       {/* Certification Gallery Section */}
-      <section className="py-16 px-4">
+      {/* <section className="py-16 px-4">
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -103,7 +113,7 @@ const IBMCertification = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Course Logos Section */}
       <section className="py-16 px-4 bg-muted/30">
@@ -124,7 +134,7 @@ const IBMCertification = () => {
                   <img
                     src={course.url}
                     alt={course.name}
-                    className="w-20 h-20 object-contain mb-3 transition-transform group-hover:scale-110"
+                    className="w-30 h-20 object-cover mb-3 transition-transform group-hover:scale-110"
                     loading="lazy"
                   />
                   <p className="text-xs text-center font-medium text-foreground">

@@ -14,8 +14,8 @@ const Index = () => {
     <>
       <SEO 
         title="Sipnatech - Leading Software Training Institute | IBM & Microsoft Partner"
-        description="Expert courses in AI, Machine Learning, AWS, Data Science, and Digital Marketing. Official certificate partner with IBM and Microsoft. Learn from industry experts with flexible online training."
-        keywords="software training, AI courses, machine learning, AWS certification, data science, digital marketing, IBM certification, Microsoft certification, online training, programming courses"
+        description="Expert courses in Data science with AI,  Data Analytics, Business Analytics,Gen AI, ChatGPT,Prommpt Engineering, Robotics with ML,Machine Learning, AWS, Data Science,  Digital Marketing,Azure Data Engineering, Azure Data Bricks, Azure DevOps, AWS solution Architect,C, C++, JAVA,Tally, Embedded Systems, PCB Designing. Official certificate partner with IBM and Microsoft. Learn from industry experts with flexible online training."
+        keywords="software training in Vijayawada, AI courses, machine learning, AWS certification, data science, digital marketing, IBM certification, Microsoft certification, online training, programming courses"
       />
       <div className="min-h-screen">
         <Navbar />

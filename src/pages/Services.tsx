@@ -4,7 +4,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Code, Globe, Smartphone, ShoppingCart, Palette } from "lucide-react";
 import { Helmet } from "react-helmet";
-
+import { Link } from "react-router-dom";
 const Services = () => {
   const services = [
     {
@@ -188,13 +188,16 @@ const Services = () => {
               <p className="text-muted-foreground mb-8 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.1s" }}>
                 Let's discuss how our services can help transform your business and achieve your goals.
               </p>
-              <a 
+              {/* <a 
                 href="/contact" 
                 className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 h-11 px-8 animate-fade-in shadow-lg hover:shadow-xl"
                 style={{ animationDelay: "0.2s" }}
               >
                 Contact Us
-              </a>
+              </a> */}
+              <Link to="/contact" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 h-11 px-8 animate-fade-in shadow-lg hover:shadow-xl">
+                Contact Us
+              </Link>
             </div>
           </section>
         </main>

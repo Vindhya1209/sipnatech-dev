@@ -40,3 +40,19 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Hide ANY text that looks like a date */
+.eapps-google-reviews__review-date,
+.eapps-review__date,
+.eapps-review__published,
+[class*="date"],
+[class*="published"],
+span[style*="color"][style*="opacity"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+

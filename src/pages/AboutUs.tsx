@@ -65,7 +65,7 @@ const AboutUs = () => {
         </section>
 
         {/* Why Choose Us Section */}
-        <section className="py-16 md:py-24">
+        <section className="py-4 md:py-8">
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="animate-fade-in">
@@ -131,11 +131,11 @@ const AboutUs = () => {
         </section>
 
         {/* Company Info Section (adjusted layout) */}
-        <section className="py-16 md:py-24">
+        <section className="py-4 md:py-8">
           <div className="container mx-auto px-4">
             <div className="bg-card rounded-2xl shadow-[var(--card-shadow-hover)] overflow-hidden grid md:grid-cols-2">
               {/* Image */}
-              <div className="relative h-80 md:h-auto">
+              <div className="relative h-60 md:h-auto">
                 <img
                   src={aboutCompany}
                   alt="About Sipnatech"

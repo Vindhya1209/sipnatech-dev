@@ -92,7 +92,7 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Our Address",
-      content: "# 40-7-12/A, 3rd Floor, Datta Lords House, Beside PVP Square Mall, Moghalrajpuram Road, Vijayawada - 520010.",
+      content: "# 40-7-12/A, 2rd Floor, Datta Lords House, Beside PVP Square Mall, Moghalrajpuram Road, Vijayawada - 520010.",
     },
     {
       icon: Mail,
@@ -116,7 +116,7 @@ const Contact = () => {
       <Navbar />
 
       {/* Header */}
-      <section className="bg-muted py-16 text-center">
+      <section className="bg-muted py-8 text-center">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Contact</h1>
           <p className="text-muted-foreground">
@@ -126,7 +126,7 @@ const Contact = () => {
       </section>
 
       {/* Main Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-8 md:py-16">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12">
 
@@ -288,6 +288,21 @@ const Contact = () => {
           </div>
         </div>
       </section>
+      {/* Google Maps Section */}
+      <section className="w-full h-[200px] md:h-[500px]">
+        <iframe
+          title="Sipnatech Location Map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3826.308304988278!2d80.64738087468443!3d16.515093029701233!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a35effbd55eabdb%3A0x86a0639b10b7a3b0!2sPVP%20Square%20Mall!5e0!3m2!1sen!2sin!4v1708232709001!5m2!1sen!2sin"
+          width="100%"
+          height="100%"
+          style={{ border: 0 }}
+          allowFullScreen={true}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="rounded-lg shadow-lg"
+        ></iframe>
+      </section>
+
 
       <Footer />
       <WhatsAppButton />

@@ -4,42 +4,42 @@ export const searchData = [
   {
     type: "course",
     title: "AI & Machine Learning",
-    description: "Master AI and Machine Learning with comprehensive training. Learn deep learning, neural networks, NLP, and computer vision with hands-on projects.",
+    description: "Master AI and ML with the top-rated institute in Vijayawada. Job-oriented courses, 100% Placement Assistance, & Expert-led training. Enroll Now!",
     link: "/courses/ai-ml",
     keywords: ["ai", "ml", "machine learning", "artificial intelligence", "deep learning", "neural networks", "nlp", "computer vision", "python", "tensorflow", "pytorch"]
   },
   {
     type: "course",
     title: "AWS Solution Architect",
-    description: "Become an AWS certified solution architect. Learn to design scalable systems, security, and cloud migration strategies.",
+    description: "Master AWS Solutions Architect Certification in Vijayawada! 🏆 Best-in-class, live project-based AWS Course. Enroll now for guaranteed job assistance and expert-led training.",
     link: "/courses/aws",
     keywords: ["aws", "amazon", "cloud", "solution architect", "ec2", "s3", "vpc", "iam", "cloud computing", "devops"]
   },
   {
     type: "course",
     title: "AWS DevOps Engineer",
-    description: "Become an AWS certified solution architect. Learn to design scalable systems, security, and cloud migration strategies.",
+    description: "Master the AWS DevOps Course in Vijayawada with 100% placement assistance and real-time projects. Certified instructors. Enroll for a free demo today!",
     link: "/courses/aws-devOps",
     keywords: ["aws", "amazon", "cloud", "solution architect", "ec2", "s3", "vpc", "iam", "cloud computing", "devops"]
   },
   {
     type: "course",
     title: "Certified Data Science",
-    description: "Comprehensive data science training. Learn Python, Machine Learning, AI, SQL, Power BI, and Tableau.",
+    description: "Get certified in Data Science in Vijayawada! Learn Python, ML, and AI with 100% placement support. Enroll at the Best Data Science Institute today!",
     link: "/courses/data-science",
     keywords: ["data science", "python", "machine learning", "ai", "sql", "power bi", "tableau", "analytics", "data analysis", "pandas", "numpy"]
   },
   {
     type: "course",
     title: "Certified Data Science with AI",
-    description: "Comprehensive data science training. Learn Python, Machine Learning, AI, SQL, Power BI, and Tableau.",
+    description: "Master Data Science and AI with our certified course in Vijayawada. 100% placement support, real-time projects, and expert training. Enroll for a free demo!",
     link: "/courses/data-science-ai",
     keywords: ["data science", "python", "machine learning", "ai", "sql", "power bi", "tableau", "analytics", "data analysis", "pandas", "numpy"]
   },
   {
     type: "course",
     title: "Digital Marketing with AI Tools",
-    description: "Master digital marketing with AI tools. Learn SEO, social media marketing, content strategy, and analytics.",
+    description: "Get Job Ready! Advanced Digital Marketing Course with AI Tools & ChatGPT in Vijayawada. Practical Training, 100% Placement Support. Enroll Now!",
     link: "/courses/digital-marketing",
     keywords: ["digital marketing", "seo", "sem", "social media", "marketing", "ai tools", "content marketing", "analytics", "email marketing"]
   },
@@ -49,6 +49,34 @@ export const searchData = [
     description: "Learn Python programming from scratch with comprehensive training covering basics to advanced concepts",
     link: "/courses/python-foundations",
     keywords: ["python", "programming", "coding", "beginner", "oop", "functions", "data structures"]
+  },
+  {
+    type: "course",
+    title: "FullStack Python",
+    description: "Master Advanced Python with our top-rated training in Vijayawada. 100% Placement Assurance, Live Projects, and Industry Expert Trainers. Enroll Now!",
+    link: "/courses/full-stack-python",
+    keywords: ["python", "programming", "coding", "beginner", "oop", "functions", "data structures"]
+  },
+  {
+    type: "course",
+    title: "FullStack WEB",
+    description: "Learn Python programming from scratch with comprehensive training covering basics to advanced concepts",
+    link: "/courses/full-stack-web",
+    keywords: ["web", "programming", "coding", "beginner", "oop", "functions", "data structures"]
+  },
+  {
+    type: "course",
+    title: "FullStack JAVA",
+    description: "Learn Python programming from scratch with comprehensive training covering basics to advanced concepts",
+    link: "/courses/full-stack-java",
+    keywords: ["java", "programming", "coding", "beginner", "oop", "functions", "data structures"]
+  },
+  {
+    type: "course",
+    title: "DSA",
+    description: "Learn Python programming from scratch with comprehensive training covering basics to advanced concepts",
+    link: "/courses/dsa",
+    keywords: [ "programming", "coding", "beginner", "oop", "functions", "data structures"]
   },
   {
     type: "course",
@@ -67,7 +95,7 @@ export const searchData = [
   {
     type: "course",
     title: "Data Analytics",
-    description: "Master data analysis, visualization, and statistical techniques with Excel, SQL, and Python",
+    description: "Master Data Analytics Training in Vijayawada with 100% Job Assistence. Learn Python, SQL, Tableau & Power BI from industry experts. Enroll now for a free demo!",
     link: "/courses/data-analytics",
     keywords: ["data analytics", "data analysis", "visualization", "statistics", "excel", "sql", "reporting", "eda"]
   },
@@ -88,21 +116,21 @@ export const searchData = [
   {
     type: "course",
     title: "Power BI",
-    description: "Master Microsoft Power BI - learn DAX, data modeling, and create interactive dashboards",
+    description: "Master Power BI in Vijayawada with our expert-led, job-oriented course. Get hands-on training, guaranteed placement assistance, and industry-recognized certification. Enroll now!",
     link: "/courses/power-bi",
     keywords: ["power bi", "microsoft", "business intelligence", "dashboards", "reporting", "dax", "data modeling"]
   },
   {
     type: "course",
     title: "Tableau",
-    description: "Create stunning data visualizations and interactive dashboards with Tableau",
+    description: "Master Tableau with the Top-Rated Institute in Vijayawada. Get 100% job-oriented training, real-time projects, and guaranteed certification. Enroll now for a free demo!",
     link: "/courses/tableau",
     keywords: ["tableau", "visualization", "data viz", "dashboards", "analytics", "reporting"]
   },
   {
     type: "course",
     title: "Business Analytics",
-    description: "Transform data into actionable business insights with predictive analytics and visualization",
+    description: "Launch your career as a Business Analyst! Join our job-oriented course in Vijayawada. Real-time projects, expert faculty, and assured job assistance.",
     link: "/courses/business-analytics",
     keywords: ["business analytics", "bi", "intelligence", "analysis", "predictive analytics", "dashboard design"]
   },
@@ -115,22 +143,22 @@ export const searchData = [
   },
   {
     type: "course",
-    title: "Microsoft Azure Cloud",
-    description: "Master Microsoft Azure cloud platform including compute, storage, networking, and DevOps",
+    title: "Microsoft Azure Data Engineering",
+    description: "Master Azure Data Engineering (ADF, Databricks, Synapse) in Vijayawada. Industry Expert-led, 100% Job-focused training & DP-203 Certification prep. Enroll Now!",
     link: "/courses/azure",
     keywords: ["azure", "microsoft", "cloud", "devops", "virtual machines", "app services"]
   },
   {
     type: "course",
-    title: "Microsoft Azure Cloud",
-    description: "Master Microsoft Azure cloud platform including compute, storage, networking, and DevOps",
+    title: "Microsoft Azure Data Bricks",
+    description: "Master Azure Databricks with hands-on, real-time training in Vijayawada. Get certified by industry experts & secure 100% job placement. Enroll now!",
     link: "/courses/azure-bricks",
     keywords: ["azure", "microsoft", "cloud", "devops", "virtual machines", "app services"]
   },
     {
     type: "course",
-    title: "Microsoft Azure Cloud",
-    description: "Master Microsoft Azure cloud platform including compute, storage, networking, and DevOps",
+    title: "Microsoft Azure Devops",
+    description: "Master Azure DevOps Engineer skills in Vijayawada. Get Job-Oriented AZ-400 Certification Training with 100% Placement Assistance and Real-Time Projects. Enroll now!",
     link: "/courses/azure-devOps",
     keywords: ["azure", "microsoft", "cloud", "devops", "virtual machines", "app services"]
   },
@@ -144,21 +172,21 @@ export const searchData = [
   {
     type: "course",
     title: "Testing Automation",
-    description: "Automated and manual testing with Selenium and QA techniques",
+    description: "Master Manual & Automation Testing (Selenium, JIRA, ISTQB) in Vijayawada. Get 100% Job Placement assistance & real-time projects. Enroll now!",
     link: "/courses/testing",
     keywords: ["testing", "selenium", "qa", "automation", "manual testing"]
   },
   {
     type: "course",
     title: "Salesforce",
-    description: "Become a certified Salesforce administrator and developer",
+    description: "et Job Oriented Salesforce Admin & Developer Training in Vijayawada. 100% Placement Assistance, Real-Time Projects, and Certification Support. Enroll for a free demo!",
     link: "/courses/salesforce",
     keywords: ["salesforce", "crm", "administrator", "developer"]
   },
   {
     type: "course",
-    title: "Cyber Security & Ethical Hacking",
-    description: "Master ethical hacking and penetration testing techniques",
+    title: "Best CEH Training in Vijayawada with 100% Job Assistence",
+    description: "Master Cyber Security & Ethical Hacking in Vijayawada. Get 100% Job Placement support, CEH certification training, and hands-on labs. Enroll today!",
     link: "/courses/cyber-security",
     keywords: ["cybersecurity", "ethical hacking", "penetration testing", "security", "hacking"]
   },
@@ -186,14 +214,14 @@ export const searchData = [
   {
     type: "course",
     title: "Generative AI",
-    description: "Master LLMs, GPT models, Stable Diffusion, and build cutting-edge AI applications with RAG and prompt engineering",
+    description: "Master Gen AI & Prompt Engineering in Vijayawada! Hands-on LLM training with 100% placement support. Get certified and start your high-paying AI career. Enroll now!",
     link: "/courses/gen-ai",
     keywords: ["generative ai", "gen ai", "llm", "gpt", "stable diffusion", "dall-e", "rag", "large language models"]
   },
   {
     type: "course",
     title: "Prompt Engineering",
-    description: "Master the art of crafting effective prompts for AI models including GPT-4, Claude, and advanced techniques",
+    description: "Get certified in the in-demand skill of Prompt Engineering. Master LLM Prompting, ChatGPT, & Generative AI for developers and business use cases. Enroll in the top Prompt Engineering course in Vijayawada today!",
     link: "/courses/prompt-engineering",
     keywords: ["prompt engineering", "prompting", "chain of thought", "few shot", "zero shot", "gpt-4", "claude"]
   },
@@ -207,42 +235,42 @@ export const searchData = [
   {
     type: "course",
     title: "Tally",
-    description: "Master Tally ERP 9 and Tally Prime for accounting, GST, inventory management, and financial reporting",
+    description: "Learn Advanced Tally Prime, Financial Accounting, and GST at Vijayawada's top-rated institute. Hands-on projects and globally recognized certification.",
     link: "/courses/tally",
     keywords: ["tally", "tally erp", "tally prime", "accounting", "gst", "inventory", "finance", "bookkeeping"]
   },
   {
     type: "course",
     title: "MATLAB",
-    description: "Master MATLAB for scientific computing, signal processing, Simulink, and machine learning applications",
+    description: "Top-rated MATLAB Course in Vijayawada for Engineering & Data Science. Learn Simulation, Data Analysis, and Algorithm Development. Free Demo Class!",
     link: "/courses/matlab",
     keywords: ["matlab", "simulink", "signal processing", "scientific computing", "engineering", "data visualization"]
   },
   {
     type: "course",
     title: "IoT",
-    description: "Master Internet of Things with Arduino, Raspberry Pi, cloud platforms, and IoT protocols",
+    description: "Launch your career with the top IoT Certification Course in Vijayawada. Learn Embedded Systems, Python, and AWS/Azure IoT from industry experts.",
     link: "/courses/iot",
     keywords: ["iot", "internet of things", "arduino", "raspberry pi", "mqtt", "sensors", "smart devices"]
   },
   {
     type: "course",
     title: "PCB Designing",
-    description: "Master PCB design with Altium Designer and Eagle CAD from schematic to manufacturing",
+    description: "Master PCB Designing with 100% Placement Support in Vijayawada. Hands-on training in OrCAD, Altium & Cadence on real-time projects. Get certified & launch your electronics career.",
     link: "/courses/pcb-design",
     keywords: ["pcb", "pcb design", "altium", "eagle cad", "schematic", "layout", "circuit design"]
   },
   {
     type: "course",
     title: "Embedded Systems",
-    description: "Master microcontrollers, ARM architecture, RTOS, and embedded programming",
+    description: "Top-rated Embedded Systems Institute in Vijayawada. Get certified in Microcontrollers, Embedded Linux, and Real-Time Projects. Free demo class available.",
     link: "/courses/embedded-systems",
     keywords: ["embedded", "microcontroller", "arm", "rtos", "embedded c", "firmware"]
   },
   {
     type: "course",
     title: "Robotics with ML",
-    description: "Master robotics and machine learning to build intelligent autonomous systems with ROS",
+    description: "Start your career in Robotics & AI! Enroll in our Machine Learning for Robotics course in Vijayawada. Real-time projects and expert trainers. Free Demo.",
     link: "/courses/robotics-ml",
     keywords: ["robotics", "ros", "machine learning", "autonomous", "computer vision", "slam", "navigation"]
   },
@@ -263,21 +291,21 @@ export const searchData = [
   {
     type: "course",
     title: "C Programming",
-    description: "Master C programming from basics to advanced. Learn data structures, pointers, memory management, and system programming.",
+    description: "Learn C Programming in Vijayawada from expert faculty. Get 100% placement assistance, live projects, and ISO certification. Enroll now for a free demo!",
     link: "/courses/c-programming",
     keywords: ["c programming", "programming fundamentals", "data structures", "pointers", "memory management", "system programming", "coding"]
   },
   {
     type: "course",
     title: "C++ Programming",
-    description: "Master object-oriented programming with C++. Learn OOP concepts, STL, modern C++ features, and build high-performance applications.",
+    description: "Master C++ Programming with Real-Time Projects in Vijayawada. Get hands-on OOPs training from experts and dedicated placement support. Enroll for a free demo!",
     link: "/courses/cpp-programming",
     keywords: ["c++", "cpp", "object oriented", "oop", "stl", "modern c++", "programming", "coding"]
   },
   {
     type: "course",
     title: "Java Programming",
-    description: "Complete Java programming from fundamentals to full-stack web development. Master OOP, collections, multi-threading, JDBC, and servlets.",
+    description: "Master Core & Full Stack Java with hands-on projects in Vijayawada. Get guaranteed job placement support and real-time training from industry experts.",
     link: "/courses/java-programming",
     keywords: ["java", "programming", "oop", "collections", "multi-threading", "jdbc", "servlets", "jsp", "web development"]
   },
